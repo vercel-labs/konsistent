@@ -82,6 +82,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Update latest dist-tags
+        if: inputs.snapshot != true && steps.changesets.outputs.published == 'true'
+        run: pnpm set-latest-dist-tags
+
       # Snapshot release path
       - name: Add SHORT_SHA env property with commit short sha
         if: inputs.snapshot == true
