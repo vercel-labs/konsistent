@@ -474,6 +474,31 @@ describe("generateConventionName", () => {
     });
   });
 
+  describe("callMethods", () => {
+    it("generates descriptive names for positive and negative checks", () => {
+      expect(
+        generateConventionName({
+          must: { callMethods: ["initializeApp"] },
+        })
+      ).toBe("must-call-initialize-app-method");
+      expect(
+        generateConventionName({
+          must: { callMethods: ["console.log"] },
+        })
+      ).toBe("must-call-console-log-method");
+      expect(
+        generateConventionName({
+          must: { callMethods: [{ name: "send", on: "mailClient" }] },
+        })
+      ).toBe("must-call-mail-client-send-method");
+      expect(
+        generateConventionName({
+          mustNot: { callMethods: ["console.log"] },
+        })
+      ).toBe("must-not-call-console-log-method");
+    });
+  });
+
   describe("beBarrelFiles and deprecated areBarrelFiles", () => {
     it("generates descriptive names for positive and negative checks", () => {
       expect(generateConventionName({ must: { beBarrelFiles: true } })).toBe(

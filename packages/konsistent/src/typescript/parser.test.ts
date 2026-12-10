@@ -959,8 +959,46 @@ describe("parseFileStructure", () => {
         "outer",
         "inner",
       ]);
+      expect(result.calls.map((call) => call.receiver)).toEqual([
+        undefined,
+        undefined,
+        "client",
+        undefined,
+        undefined,
+        undefined,
+      ]);
       expect(result.calls[0]?.arguments).toEqual(['"x"', "options"]);
       expect(result.calls[1]?.arguments).toEqual(["'email'"]);
+    });
+
+    it("extracts receivers for chained, optional, asserted, private, and constructed method calls", () => {
+      const result = parseFileStructure({
+        source: [
+          "class Service {",
+          "  #validate() {}",
+          "  run() {",
+          "    this.client.send();",
+          "    client?.notify();",
+          "    (client as Api).flush();",
+          "    this.#validate();",
+          "    new Client().connect();",
+          "  }",
+          "}",
+        ].join("\n"),
+      });
+
+      expect(
+        result.calls.map((call) => ({
+          name: call.name,
+          receiver: call.receiver,
+        }))
+      ).toEqual([
+        { name: "send", receiver: "this.client" },
+        { name: "notify", receiver: "client" },
+        { name: "flush", receiver: "client" },
+        { name: "#validate", receiver: "this" },
+        { name: "connect", receiver: "new Client()" },
+      ]);
     });
 
     it("ignores computed member calls and constructor calls", () => {

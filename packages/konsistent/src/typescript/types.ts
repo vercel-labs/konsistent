@@ -100,6 +100,7 @@ export interface CallInfo {
   arguments: string[];
   name: string;
   pos: SourcePosition;
+  receiver?: string;
 }
 
 export interface ConstantInfo {

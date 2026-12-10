@@ -910,6 +910,60 @@ describe("validatePlaceholders", () => {
     }
   });
 
+  it("validates placeholders in callMethods strings, names, receivers, and arguments", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          callMethods: [
+            "${providerId.toCamelCase()}.send",
+            {
+              arguments: ["'${providerId}'"],
+              name: "send${providerId}",
+              on: "${providerId}Client",
+            },
+          ],
+        },
+        name: "call-methods",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["call-methods"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            callMethods: [
+              "${missingShorthand}.send",
+              {
+                arguments: ["'${missingArg}'"],
+                name: "send${missingName}",
+                on: "${missingReceiver}",
+              },
+            ],
+          },
+        },
+      ],
+      identifiers: ["call-methods"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingShorthand}"');
+      expect(invalidResult.error).toContain('"${missingName}"');
+      expect(invalidResult.error).toContain('"${missingReceiver}"');
+      expect(invalidResult.error).toContain('"${missingArg}"');
+      expect(invalidResult.error).toContain("must.callMethods");
+    }
+  });
+
   it("rejects a name declared in both paths and placeholders", () => {
     const conventions: ConventionV1[] = [
       {

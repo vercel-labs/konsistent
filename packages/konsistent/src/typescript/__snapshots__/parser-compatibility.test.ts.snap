@@ -4640,7 +4640,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "client"
       }
     ],
     "classes": [],
@@ -4733,6 +4734,184 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 5
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "call-methods-broken/src/index.ts": {
+    "calls": [
+      {
+        "arguments": [],
+        "name": "validate",
+        "pos": {
+          "column": 3,
+          "line": 2
+        }
+      },
+      {
+        "arguments": [],
+        "name": "connect",
+        "pos": {
+          "column": 3,
+          "line": 3
+        },
+        "receiver": "this.client"
+      },
+      {
+        "arguments": [
+          "\\"sms\\"",
+          "options"
+        ],
+        "name": "send",
+        "pos": {
+          "column": 3,
+          "line": 4
+        },
+        "receiver": "client"
+      },
+      {
+        "arguments": [
+          "\\"debug\\""
+        ],
+        "name": "log",
+        "pos": {
+          "column": 3,
+          "line": 5
+        },
+        "receiver": "console"
+      }
+    ],
+    "classes": [],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "function",
+        "name": "run",
+        "pos": {
+          "column": 10,
+          "line": 1
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [],
+    "functions": [
+      {
+        "name": "run",
+        "params": [
+          {
+            "name": "options",
+            "typeName": {
+              "baseName": "unknown",
+              "text": "unknown"
+            }
+          }
+        ],
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "call-methods/src/index.ts": {
+    "calls": [
+      {
+        "arguments": [],
+        "name": "validate",
+        "pos": {
+          "column": 5,
+          "line": 9
+        },
+        "receiver": "this"
+      },
+      {
+        "arguments": [],
+        "name": "connect",
+        "pos": {
+          "column": 5,
+          "line": 10
+        },
+        "receiver": "this.client"
+      },
+      {
+        "arguments": [
+          "\\"email\\"",
+          "options",
+          "callback"
+        ],
+        "name": "send",
+        "pos": {
+          "column": 5,
+          "line": 11
+        },
+        "receiver": "client"
+      },
+      {
+        "arguments": [
+          "\\"done\\""
+        ],
+        "name": "notify",
+        "pos": {
+          "column": 5,
+          "line": 12
+        },
+        "receiver": "other"
+      }
+    ],
+    "classes": [
+      {
+        "implements": [],
+        "name": "Worker",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "Worker",
+        "pos": {
+          "column": 7,
+          "line": 1
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
         }
       }
     ],
@@ -6355,7 +6534,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -6645,7 +6825,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -6963,7 +7144,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -7174,7 +7356,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -12090,7 +12273,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12169,7 +12353,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12258,7 +12443,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12337,7 +12523,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12426,7 +12613,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12515,7 +12703,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12837,7 +13026,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 14
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -13039,7 +13229,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 15
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -13294,7 +13485,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 17
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -15358,7 +15550,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 32,
           "line": 3
-        }
+        },
+        "receiver": "z"
       }
     ],
     "classes": [],
@@ -15655,7 +15848,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 34,
           "line": 3
-        }
+        },
+        "receiver": "z"
       }
     ],
     "classes": [],
@@ -19520,7 +19714,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -19810,7 +20005,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -21258,7 +21454,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21268,7 +21465,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -21408,7 +21606,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 2
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -21501,7 +21700,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21511,7 +21711,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -21651,7 +21852,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21661,7 +21863,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -22591,7 +22794,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 3
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -22750,7 +22954,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 3
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],

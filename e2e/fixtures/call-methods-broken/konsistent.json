@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "required-method-calls",
+      "paths": "src/index.ts",
+      "must": {
+        "callMethods": [
+          "validate",
+          "client.connect",
+          {
+            "name": "send",
+            "on": "client",
+            "arguments": ["'email'", "options"]
+          }
+        ]
+      },
+      "mustNot": {
+        "callMethods": ["console.log"]
+      }
+    }
+  ]
+}
