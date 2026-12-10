@@ -83,7 +83,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Update latest dist-tags
-        if: inputs.snapshot != true && steps.changesets.outputs.published == 'true'
+        if: inputs.snapshot != true && steps.changesets.outputs.hasChangesets != 'true'
         run: pnpm set-latest-dist-tags
 
       # Snapshot release path

@@ -3,13 +3,11 @@
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { setTimeout as delay } from "node:timers/promises";
 
 const rootDir = path.resolve(import.meta.dirname, "..", "..");
 const packagesRootDir = path.join(rootDir, "packages");
 const pnpmCommand = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
-const CI_VERSION_PROPAGATION_ATTEMPTS = 5;
-const CI_VERSION_PROPAGATION_DELAY_MS = 2000;
+const DIST_TAG_LINE_RE = /^(?<tag>[^:\s]+):\s*(?<version>\S+)$/u;
 const NUMERIC_IDENTIFIER_RE = /^\d+$/u;
 const SEMVER_RE =
   /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:-(?<prerelease>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u;
@@ -280,7 +278,7 @@ function isRegistryNotFoundError({ stderr, stdout }) {
   );
 }
 
-async function getPublishedVersions({ packageName }) {
+async function getRegistryVersions({ packageName }) {
   const result = await runCommand({
     allowFailure: true,
     args: ["view", packageName, "versions", "--json"],
@@ -316,26 +314,61 @@ async function getPublishedVersions({ packageName }) {
   return versions;
 }
 
-async function getPublishedVersionsWithRetry({
-  expectedVersion,
-  packageName,
-  shouldRetry,
-}) {
-  const maxAttempts = shouldRetry ? CI_VERSION_PROPAGATION_ATTEMPTS : 1;
+/*
+ * `pnpm view` hits the CDN-cached packument (`max-age=300`), which can miss a
+ * version published seconds earlier in CI. `pnpm dist-tag ls` hits the
+ * uncached dist-tags endpoint, so merging both sees fresh publishes
+ * immediately while keeping the full historical version list.
+ */
+async function getDistTags({ packageName }) {
+  const result = await runCommand({
+    allowFailure: true,
+    args: ["dist-tag", "ls", packageName],
+    command: pnpmCommand,
+    cwd: rootDir,
+  });
 
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    // biome-ignore lint/performance/noAwaitInLoops: sequential retries with backoff wait for npm registry propagation.
-    const versions = await getPublishedVersions({ packageName });
-    if (versions.includes(expectedVersion) || attempt === maxAttempts) {
-      return versions;
+  if (result.status !== 0) {
+    if (
+      isRegistryNotFoundError({
+        stderr: result.stderr,
+        stdout: result.stdout,
+      })
+    ) {
+      return new Map();
     }
-    await delay(CI_VERSION_PROPAGATION_DELAY_MS);
+
+    throw new Error(
+      `Failed to read dist-tags for ${packageName}:\n${result.stderr || result.stdout}`
+    );
   }
 
-  return [];
+  const distTags = new Map();
+  for (const line of result.stdout.split("\n")) {
+    const match = line.trim().match(DIST_TAG_LINE_RE);
+    if (match?.groups?.tag && match.groups.version) {
+      distTags.set(match.groups.tag, match.groups.version);
+    }
+  }
+
+  return distTags;
 }
 
-function createPlan({ highestVersion, pkg }) {
+async function getPackageRegistryState({ packageName }) {
+  const [registryVersions, distTags] = await Promise.all([
+    getRegistryVersions({ packageName }),
+    getDistTags({ packageName }),
+  ]);
+
+  return {
+    latestVersion: distTags.get("latest") ?? null,
+    publishedVersions: [
+      ...new Set([...registryVersions, ...distTags.values()]),
+    ],
+  };
+}
+
+function createPlan({ highestVersion, latestVersion = null, pkg }) {
   if (!(pkg.name && pkg.version)) {
     return {
       action: "skip",
@@ -375,6 +408,13 @@ function createPlan({ highestVersion, pkg }) {
     return {
       action: "error",
       reason: `${pkg.name}@${pkg.version} is not the highest published version; ${highestVersion} is higher.`,
+    };
+  }
+
+  if (latestVersion === pkg.version) {
+    return {
+      action: "skip",
+      reason: `${pkg.name}@${pkg.version} is already tagged as latest.`,
     };
   }
 
@@ -428,15 +468,15 @@ async function main() {
         });
       }
 
-      const publishedVersions = await getPublishedVersionsWithRetry({
-        expectedVersion: pkg.version,
-        packageName: pkg.name,
-        shouldRetry: Boolean(process.env.CI) && !dryRun,
-      });
+      const { latestVersion, publishedVersions } =
+        await getPackageRegistryState({
+          packageName: pkg.name,
+        });
       return createPlan({
         highestVersion: getHighestVersion({
           versions: publishedVersions,
         }),
+        latestVersion,
         pkg: {
           ...pkg,
           publishedVersions,
