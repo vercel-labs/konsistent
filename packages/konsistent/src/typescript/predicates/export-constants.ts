@@ -38,18 +38,17 @@ export function checkExportConstants(opts: {
       continue;
     }
 
-    const constraintDiagnostic = checkConstantDefinitionConstraint({
-      context,
-      conventionName,
-      definition,
-      fileStructure,
-      name: localName,
-      predicateName: "exportConstants",
-      severity,
-    });
-    if (constraintDiagnostic) {
-      diagnostics.push(constraintDiagnostic);
-    }
+    diagnostics.push(
+      ...checkConstantDefinitionConstraint({
+        context,
+        conventionName,
+        definition,
+        fileStructure,
+        name: localName,
+        predicateName: "exportConstants",
+        severity,
+      })
+    );
   }
 
   return diagnostics;

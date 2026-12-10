@@ -105,6 +105,7 @@ export interface CallInfo {
 }
 
 export interface ConstantInfo {
+  initializer?: string;
   name: string;
   pos: SourcePosition;
   typeInfo?: ConstantTypeInfo;

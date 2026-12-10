@@ -35,7 +35,36 @@ describe("definition type constraints", () => {
       predicateName: "declareConstants",
     });
 
-    expect(result).toBeUndefined();
+    expect(result).toEqual([]);
+  });
+
+  it("matches constant value constraints alone and combined with type", () => {
+    const passing = checkConstantDefinitionConstraint({
+      context: createContext(),
+      definition: { type: "string", value: "'hello world!'" },
+      fileStructure: parseFileStructure({
+        source: 'const greeting: string = "hello world!";',
+      }),
+      name: "greeting",
+      predicateName: "declareConstants",
+    });
+
+    expect(passing).toEqual([]);
+
+    const bothFailing = checkConstantDefinitionConstraint({
+      context: createContext(),
+      definition: { type: "number", value: "4" },
+      fileStructure: parseFileStructure({
+        source: "const count: string = '4';",
+      }),
+      name: "count",
+      predicateName: "declareConstants",
+    });
+
+    expect(bothFailing.map((d) => d.message)).toEqual([
+      'Constant "count" must have type "number"',
+      'Constant "count" must have value "4"',
+    ]);
   });
 
   it("matches type alias expressions regardless of formatting", () => {

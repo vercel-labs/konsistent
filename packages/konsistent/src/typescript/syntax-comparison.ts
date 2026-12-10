@@ -165,6 +165,15 @@ export function normalizeArgumentExpression(opts: {
         filePath: "konsistent-expression.ts",
         source: `(${opts.text});`,
         visit(source) {
+          if (
+            source
+              .getSyntacticDiagnostics()
+              .some(
+                (diagnostic) => diagnostic.category === DiagnosticCategory.Error
+              )
+          ) {
+            return;
+          }
           const [statement] = source.sourceFile.statements;
           if (!(statement && isExpressionStatement(statement))) {
             return;
@@ -179,4 +188,26 @@ export function normalizeArgumentExpression(opts: {
       }),
     session: opts.session,
   });
+}
+
+export function valueExpressionsMatch(opts: {
+  actual: string;
+  expected: string;
+  session?: TypeScriptSession;
+}): boolean {
+  const { actual, expected, session } = opts;
+  const normalizedActual = normalizeArgumentExpression({
+    session,
+    text: actual,
+  });
+  if (normalizedActual === undefined) {
+    return false;
+  }
+  const normalizedExpected = normalizeArgumentExpression({
+    session,
+    text: expected,
+  });
+  return (
+    normalizedExpected !== undefined && normalizedActual === normalizedExpected
+  );
 }

@@ -260,7 +260,10 @@ describe("ConfigV1Schema", () => {
                 name: "LocalClass",
               },
             ],
-            declareConstants: ["localConstant"],
+            declareConstants: [
+              "localConstant",
+              { name: "localPort", type: "number", value: "3000" },
+            ],
             declareFunctions: [
               {
                 name: "createLocal",

@@ -6,6 +6,7 @@ import {
   typeAnnotationMatches,
   typeExpressionsMatch,
   typeSyntaxFingerprint,
+  valueExpressionsMatch,
 } from "./syntax-comparison.js";
 
 describe("syntax comparisons", () => {
@@ -188,6 +189,36 @@ describe("syntax comparisons", () => {
             session,
           })
         ).toBe(false);
+      },
+    });
+  });
+
+  it("matches value expressions with quote equivalence, whitespace normalization, and strict syntax", () => {
+    withTypeScriptSession({
+      run(session) {
+        for (const [actual, expected] of [
+          ["SomeVar", "SomeVar"],
+          ["4", "4"],
+          ['"hello world!"', "'hello world!'"],
+          ["'hello world!'", '"hello world!"'],
+          ["{ a: 1, b: 'x y' }", '{a:1,b:"x y"}'],
+          ["'prod'   as   const", "'prod' as const"],
+        ]) {
+          expect(valueExpressionsMatch({ actual, expected, session })).toBe(
+            true
+          );
+        }
+        for (const [actual, expected] of [
+          ["`hello world!`", "'hello world!'"],
+          ['"hello  world!"', '"hello world!"'],
+          ["'prod' as const", "'prod'"],
+          ["'hello world\"", "'hello world\""],
+          ["4", "5"],
+        ]) {
+          expect(valueExpressionsMatch({ actual, expected, session })).toBe(
+            false
+          );
+        }
       },
     });
   });

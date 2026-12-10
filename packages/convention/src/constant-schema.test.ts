@@ -132,8 +132,19 @@ describe("type definition schemas", () => {
 describe("exported constant definition schemas", () => {
   it.each([
     { name: "settings" },
+    { name: "settings", value: "SomeVar" },
     { name: "settings", schema: { properties: {}, type: "object" } },
+    {
+      name: "settings",
+      schema: { properties: {}, type: "object" },
+      value: "{}",
+    },
     { name: "settings", type: "SharedSettings<'generic-value'>" },
+    {
+      name: "settings",
+      type: "SharedSettings<'generic-value'>",
+      value: "DEFAULT_SETTINGS",
+    },
   ])("accepts exported constant definition %#", (definition) => {
     expect(ExportConstantDefinitionV1Schema.safeParse(definition).success).toBe(
       true
@@ -147,10 +158,17 @@ describe("exported constant definition schemas", () => {
       type: "SharedSettings",
     },
     { name: "settings", type: "" },
+    { name: "settings", value: "" },
     { from: "./settings", name: "settings" },
   ])("rejects invalid exported constant definition %#", (definition) => {
     expect(ExportConstantDefinitionV1Schema.safeParse(definition).success).toBe(
       false
     );
+  });
+
+  it("does not allow value on TypeDefinitionV1Schema", () => {
+    expect(
+      TypeDefinitionV1Schema.safeParse({ name: "MyType", value: "4" }).success
+    ).toBe(false);
   });
 });

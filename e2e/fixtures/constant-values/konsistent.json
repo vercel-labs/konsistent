@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "constant-value-contracts",
+      "paths": "src/index.ts",
+      "must": {
+        "exportConstants": [
+          { "name": "DEFAULT_CLIENT", "value": "SomeVar" },
+          { "name": "MAX_RETRIES", "type": "number", "value": "4" },
+          { "name": "GREETING", "value": "'hello world!'" },
+          { "name": "MODE", "value": "'prod' as const" },
+          { "name": "CONFIG", "value": "{ a: 1, b: 'x y' }" }
+        ],
+        "declareConstants": [
+          { "name": "LOCAL_FLAG", "type": "boolean", "value": "true" }
+        ]
+      },
+      "mustNot": {
+        "declareConstants": [{ "name": "LOCAL_FLAG", "value": "false" }]
+      }
+    }
+  ]
+}
