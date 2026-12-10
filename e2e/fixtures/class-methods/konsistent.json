@@ -1,0 +1,50 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "class-method-contracts",
+      "paths": "src/index.ts",
+      "must": {
+        "exportClasses": [
+          {
+            "name": "Adapter",
+            "methods": [
+              "connect",
+              {
+                "name": "send",
+                "receiveParamsOfTypes": ["string", "SendOptions"],
+                "returnValueOfType": "Promise<void>"
+              },
+              {
+                "name": "parse",
+                "receiveParamsOfTypes": ["number"],
+                "returnValueOfType": "number"
+              }
+            ]
+          }
+        ],
+        "declareClasses": [
+          {
+            "name": "InternalHelper",
+            "methods": [
+              "#validate",
+              {
+                "name": "format",
+                "receiveParamsOfTypes": ["string"],
+                "returnValueOfType": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "mustNot": {
+        "declareClasses": [
+          {
+            "name": "InternalHelper",
+            "methods": ["deprecatedMethod"]
+          }
+        ]
+      }
+    }
+  ]
+}

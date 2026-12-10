@@ -80,6 +80,7 @@ export interface InterfaceInfo {
 export interface ClassInfo {
   extends?: string;
   implements: string[];
+  methods: FunctionInfo[];
   name: string;
   pos: SourcePosition;
 }

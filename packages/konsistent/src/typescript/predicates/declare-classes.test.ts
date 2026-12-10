@@ -67,4 +67,57 @@ describe("checkDeclareClasses", () => {
     });
     expect(result).toEqual([]);
   });
+
+  it("checks local class methods and signatures", () => {
+    const passing = checkDeclareClasses({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          methods: [
+            "connect",
+            {
+              name: "send",
+              receiveParamsOfTypes: ["string"],
+              returnValueOfType: "Promise<void>",
+            },
+          ],
+          name: "Thing",
+        },
+      ],
+      fileStructure: parseSource({
+        source: [
+          "class Thing {",
+          "  connect() {}",
+          "  async send(msg: string): Promise<void> {}",
+          "}",
+        ].join("\n"),
+      }),
+    });
+    expect(passing).toEqual([]);
+
+    const failing = checkDeclareClasses({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          methods: [
+            "missingMethod",
+            {
+              name: "send",
+              receiveParamsOfTypes: ["number"],
+              returnValueOfType: "boolean",
+            },
+          ],
+          name: "Thing",
+        },
+      ],
+      fileStructure: parseSource({
+        source: "class Thing {\n  send(msg: string): void {}\n}",
+      }),
+    });
+    expect(failing.map((d) => d.message)).toEqual([
+      'Class "Thing" must define method "missingMethod"',
+      'Method "send" on class "Thing" parameter 1 must be of type "number"',
+      'Method "send" on class "Thing" must return value of type "boolean"',
+    ]);
+  });
 });

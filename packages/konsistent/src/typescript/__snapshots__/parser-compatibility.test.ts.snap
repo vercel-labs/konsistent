@@ -1120,6 +1120,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
         "implements": [
           "T"
         ],
+        "methods": [],
         "name": "X",
         "pos": {
           "column": 45,
@@ -2057,6 +2058,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [
+          {
+            "name": "messages",
+            "params": [
+              {
+                "name": "modelId",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 2
+            },
+            "returnType": {
+              "baseName": "unknown",
+              "text": "unknown"
+            }
+          }
+        ],
         "name": "AnthropicProvider",
         "pos": {
           "column": 1,
@@ -4879,6 +4902,32 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [
+          {
+            "name": "validate",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 6
+            }
+          },
+          {
+            "name": "run",
+            "params": [
+              {
+                "name": "options",
+                "typeName": {
+                  "baseName": "unknown",
+                  "text": "unknown"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 8
+            }
+          }
+        ],
         "name": "Worker",
         "pos": {
           "column": 1,
@@ -5329,6 +5378,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [
+          {
+            "name": "get",
+            "params": [
+              {
+                "name": "key",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 2
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<string | null>"
+            }
+          }
+        ],
         "name": "CacheAdapter",
         "pos": {
           "column": 1,
@@ -5556,6 +5627,20 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
       {
         "extends": "WrongBase",
         "implements": [],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          }
+        ],
         "name": "DatabaseAdapter",
         "pos": {
           "column": 1,
@@ -5805,6 +5890,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "extends": "BaseAdapter",
         "implements": [
           "Connectable"
+        ],
+        "methods": [
+          {
+            "name": "get",
+            "params": [
+              {
+                "name": "key",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<string | null>"
+            }
+          }
         ],
         "name": "CacheAdapter",
         "pos": {
@@ -6067,6 +6174,32 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Connectable"
         ],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          },
+          {
+            "name": "disconnect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 5
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          }
+        ],
         "name": "DatabaseAdapter",
         "pos": {
           "column": 1,
@@ -6315,6 +6448,369 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 1
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "class-methods-broken/src/index.ts": {
+    "calls": [],
+    "classes": [
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "send",
+            "params": [
+              {
+                "name": "message",
+                "typeName": {
+                  "baseName": "number",
+                  "text": "number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          }
+        ],
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "legacy",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 8
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          }
+        ],
+        "name": "InternalHelper",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 14,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "InternalHelper",
+        "pos": {
+          "column": 7,
+          "line": 7
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "class-methods/src/index.ts": {
+    "calls": [],
+    "classes": [
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 6
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          },
+          {
+            "name": "send",
+            "params": [
+              {
+                "name": "message",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              },
+              {
+                "name": "options",
+                "typeName": {
+                  "baseName": "SendOptions",
+                  "text": "SendOptions"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 8
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 10
+            },
+            "returnType": {
+              "baseName": "string",
+              "text": "string"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "number",
+                  "text": "number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 11
+            },
+            "returnType": {
+              "baseName": "number",
+              "text": "number"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "string | number",
+                  "text": "string | number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 12
+            },
+            "returnType": {
+              "baseName": "string | number",
+              "text": "string | number"
+            }
+          }
+        ],
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "#validate",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 18
+            },
+            "returnType": {
+              "baseName": "boolean",
+              "text": "boolean"
+            }
+          },
+          {
+            "name": "format",
+            "params": [
+              {
+                "name": "value",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 22
+            },
+            "returnType": {
+              "baseName": "string",
+              "text": "string"
+            }
+          }
+        ],
+        "name": "InternalHelper",
+        "pos": {
+          "column": 1,
+          "line": 17
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "interface",
+        "name": "SendOptions",
+        "pos": {
+          "column": 11,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 14,
+          "line": 5
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "InternalHelper",
+        "pos": {
+          "column": 7,
+          "line": 17
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [
+      {
+        "extends": [],
+        "name": "SendOptions",
+        "pos": {
+          "column": 1,
+          "line": 1
+        },
+        "typeInfo": {
+          "kind": "object",
+          "properties": [
+            {
+              "name": "retry",
+              "optional": true,
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    ],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 17
         }
       }
     ],
@@ -9280,6 +9776,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [],
         "name": "BaseClass",
         "pos": {
           "column": 1,
@@ -9291,6 +9788,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Serializable"
         ],
+        "methods": [],
         "name": "LocalClass",
         "pos": {
           "column": 1,
@@ -9643,6 +10141,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [],
         "name": "BaseClass",
         "pos": {
           "column": 1,
@@ -9654,6 +10153,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Serializable"
         ],
+        "methods": [],
         "name": "LocalClass",
         "pos": {
           "column": 1,
@@ -9665,6 +10165,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Ns.\\n    Serializable"
         ],
+        "methods": [],
         "name": "QualifiedLocalClass",
         "pos": {
           "column": 1,

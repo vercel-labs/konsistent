@@ -3285,4 +3285,84 @@ describe("caching behavior", () => {
     );
     expect(diagnostics).toHaveLength(5);
   });
+
+  it("evaluates methods on exportClasses and declareClasses in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        [
+          "src/index.ts",
+          [
+            "export class PublicService {",
+            "  connect(): void {}",
+            "  send(msg: number): void {}",
+            "}",
+            "class LocalHelper {",
+            "  legacy(): void {}",
+            "}",
+          ].join("\n"),
+        ],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            exportClasses: [
+              {
+                methods: [
+                  "connect",
+                  "disconnect",
+                  {
+                    name: "send",
+                    receiveParamsOfTypes: ["string"],
+                    returnValueOfType: "Promise<void>",
+                  },
+                ],
+                name: "PublicService",
+              },
+            ],
+          },
+          mustNot: {
+            declareClasses: [
+              {
+                methods: ["legacy"],
+                name: "LocalHelper",
+              },
+            ],
+          },
+          name: "class-methods-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Class "PublicService" must define method "disconnect"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message:
+            'Method "send" on class "PublicService" parameter 1 must be of type "string"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message:
+            'Method "send" on class "PublicService" must return value of type "Promise<void>"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden class declaration "LocalHelper"',
+          predicateName: "mustNot.declareClasses",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(4);
+  });
 });

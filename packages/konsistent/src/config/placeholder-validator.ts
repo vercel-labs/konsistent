@@ -397,6 +397,7 @@ function collectUsagesInPredicates(opts: {
     implementField: true,
     key: `${prefix}.declareClasses`,
     list: predicates.declareClasses,
+    methodsField: true,
     objectFields: ["name"],
     usages,
   });
@@ -475,6 +476,7 @@ function collectUsagesInPredicates(opts: {
     implementField: true,
     key: `${prefix}.exportClasses`,
     list: predicates.exportClasses,
+    methodsField: true,
     objectFields: ["name"],
     usages,
   });
@@ -542,6 +544,7 @@ function collectUsagesInDefinitionList(opts: {
   arrayFields?: string[];
   extendField?: boolean;
   implementField?: boolean;
+  methodsField?: boolean;
   schemaField?: boolean;
   declared: Set<string>;
   usages: Usage[];
@@ -553,6 +556,7 @@ function collectUsagesInDefinitionList(opts: {
     arrayFields,
     extendField,
     implementField,
+    methodsField,
     schemaField,
     declared,
     usages,
@@ -588,6 +592,16 @@ function collectUsagesInDefinitionList(opts: {
         key,
         usages,
         values: entry.implement,
+      });
+    }
+    if (methodsField && Array.isArray(entry.methods)) {
+      collectUsagesInDefinitionList({
+        arrayFields: ["receiveParamsOfTypes"],
+        declared,
+        key: `${key}.methods`,
+        list: entry.methods as (string | Record<string, unknown>)[],
+        objectFields: ["name", "returnValueOfType"],
+        usages,
       });
     }
     if (schemaField) {

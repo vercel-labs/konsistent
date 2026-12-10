@@ -32,12 +32,15 @@ function createMockContext(opts: {
 
 function createMockFileStructure(opts: {
   exports?: FileStructure["exports"];
-  classes?: FileStructure["classes"];
+  classes?: (Omit<FileStructure["classes"][number], "methods"> & {
+    methods?: FileStructure["classes"][number]["methods"];
+  })[];
 }): FileStructure {
   return {
     calls: [],
     classes: (opts.classes ?? []).map((c) => ({
       implements: [],
+      methods: [],
       ...c,
     })),
     constants: [],
@@ -458,5 +461,92 @@ describe("checkExportClasses", () => {
       }),
     });
     expect(result).toEqual([]);
+  });
+
+  it("checks required class methods and signatures", () => {
+    const passing = checkExportClasses({
+      context: createMockContext({ path: "src/adapter.ts" }),
+      expected: [
+        {
+          methods: [
+            "connect",
+            {
+              name: "send",
+              receiveParamsOfTypes: ["Message"],
+              returnValueOfType: "Promise<void>",
+            },
+          ],
+          name: "MyClass",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        classes: [
+          {
+            implements: [],
+            methods: [
+              {
+                name: "connect",
+                params: [],
+                pos: { column: 3, line: 2 },
+              },
+              {
+                name: "send",
+                params: [
+                  {
+                    name: "msg",
+                    typeName: { baseName: "Message", text: "Message" },
+                  },
+                ],
+                pos: { column: 3, line: 3 },
+                returnType: { baseName: "Promise", text: "Promise<void>" },
+              },
+            ],
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+        exports: [
+          {
+            isType: false,
+            kind: "class",
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+      }),
+    });
+    expect(passing).toEqual([]);
+
+    const failing = checkExportClasses({
+      context: createMockContext({ path: "src/adapter.ts" }),
+      expected: [
+        {
+          methods: ["disconnect"],
+          name: "MyClass",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        classes: [
+          {
+            implements: [],
+            methods: [],
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+        exports: [
+          {
+            isType: false,
+            kind: "class",
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+      }),
+    });
+    expect(failing).toHaveLength(1);
+    expect(failing[0]?.message).toBe(
+      'Class "MyClass" must define method "disconnect"'
+    );
   });
 });

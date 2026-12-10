@@ -1,4 +1,5 @@
 import type {
+  ClassDeclaration,
   ExportAssignment,
   ExportDeclaration,
   Expression,
@@ -24,12 +25,14 @@ import {
   isIdentifier,
   isImportDeclaration,
   isInterfaceDeclaration,
+  isMethodDeclaration,
   isModuleDeclaration,
   isNamedExports,
   isNamedImports,
   isNamespaceImport,
   isNonNullExpression,
   isParenthesizedExpression,
+  isPrivateIdentifier,
   isPropertyAccessExpression,
   isSatisfiesExpression,
   isTypeAliasDeclaration,
@@ -496,6 +499,31 @@ function processVariableStatement(opts: {
   }
 }
 
+function extractClassMethods(opts: {
+  node: ClassDeclaration;
+  parsedSource: ParsedSource;
+}): FunctionInfo[] {
+  const { node, parsedSource } = opts;
+  const methods: FunctionInfo[] = [];
+  for (const member of node.members) {
+    if (
+      isMethodDeclaration(member) &&
+      (isIdentifier(member.name) || isPrivateIdentifier(member.name))
+    ) {
+      methods.push({
+        name: parsedSource.getText({ node: member.name }),
+        params: extractParams({ params: member.parameters, parsedSource }),
+        pos: getPosition({ node: member, parsedSource }),
+        returnType: extractTypeAnnotation({
+          node: member.type,
+          parsedSource,
+        }),
+      });
+    }
+  }
+  return methods;
+}
+
 function processDeclaration(opts: {
   node: Node;
   parsedSource: ParsedSource;
@@ -532,6 +560,7 @@ function processDeclaration(opts: {
     collector.classes.push({
       extends: extendsClauses[0]?.name,
       implements: implementsClauses.map((c) => c.name),
+      methods: extractClassMethods({ node, parsedSource }),
       name: parsedSource.getText({ node: node.name }),
       pos,
     });
