@@ -4,7 +4,7 @@ This guide walks you through publishing a package of reusable conventions that o
 
 For the consumer-facing reference (how a `konsistent.json` declares `conventionSources` and references your package), see [reusable-conventions.md](../reference/reusable-conventions.md).
 
-> **Reusable conventions vs. shared full configs.** This guide covers packages that ship *individual* conventions consumed via `conventionSources` — the artifact has the `ReusableConventionsPackageV1` shape and is exposed at `exports["./konsistent"]`. A different pattern is shipping a *full* `konsistent.json` (the `ConfigV1` shape) that consumers load via `konsistent --config-package <pkg>`. For that, drop a `konsistent.json` at the package's `dist/` (or the package root, or a path declared via the `package.json` `"konsistent"` field). See [cli.md](../reference/cli.md#flags) for `--config-package`.
+> **Reusable conventions vs. shared full configs.** This guide covers packages that ship _individual_ conventions consumed via `conventionSources` — the artifact has the `ReusableConventionsPackageV1` shape and is exposed at `exports["./konsistent"]`. A different pattern is shipping a _full_ `konsistent.json` (the `ConfigV1` shape) that consumers load via `konsistent --config-package <pkg>`. For that, drop a `konsistent.json` at the package's `dist/` (or the package root, or a path declared via the `package.json` `"konsistent"` field). See [cli.md](../reference/cli.md#flags) for `--config-package`.
 
 ## What you ship
 
@@ -24,8 +24,8 @@ You can write the conventions directly in JSON, but the recommended path is to a
 
 `@konsistent/convention` owns the schemas, the `defineConventions()` helper, and the `konsistent-convention` build CLI. It has Zod as a peer dependency.
 
-| NPM | PNPM | Bun |
-| --- | --- | --- |
+| NPM                                                 | PNPM                                             | Bun                                        |
+| --------------------------------------------------- | ------------------------------------------------ | ------------------------------------------ |
 | `npm install @konsistent/convention zod --save-dev` | `pnpm add @konsistent/convention zod --save-dev` | `bun add @konsistent/convention zod --dev` |
 
 For a package whose only purpose is to ship conventions, `@konsistent/convention` can be a runtime `dependency` and `zod` a `peerDependency` — exactly what `@konsistent/common-conventions` does.
@@ -131,9 +131,7 @@ Locally during development, link the package via your workspace tool (pnpm works
   "conventionSources": {
     "myteam": "my-conventions"
   },
-  "conventions": [
-    "myteam/package-dir-must-have-readme-file"
-  ]
+  "conventions": ["myteam/package-dir-must-have-readme-file"]
 }
 ```
 

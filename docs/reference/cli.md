@@ -4,14 +4,14 @@ The `konsistent` CLI is the entry point for running checks, validating configs, 
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `konsistent` | Shorthand for `konsistent check` |
-| `konsistent check` | Check structural conventions against your `konsistent.json` |
-| `konsistent validate` | Validate the `konsistent.json` configuration file |
-| `konsistent help` | Show a quick reference of all commands and options |
-| `konsistent version` | Print the version number |
-| `konsistent update` | Update konsistent to the latest version |
+| Command               | Description                                                 |
+| --------------------- | ----------------------------------------------------------- |
+| `konsistent`          | Shorthand for `konsistent check`                            |
+| `konsistent check`    | Check structural conventions against your `konsistent.json` |
+| `konsistent validate` | Validate the `konsistent.json` configuration file           |
+| `konsistent help`     | Show a quick reference of all commands and options          |
+| `konsistent version`  | Print the version number                                    |
+| `konsistent update`   | Update konsistent to the latest version                     |
 
 `konsistent` invoked without a subcommand runs `check`. `konsistent --help` runs `help`. `konsistent --version` runs `version`.
 
@@ -31,20 +31,20 @@ konsistent check --modified
 
 ### Flags
 
-| Flag | Type | Default | Description |
-| --- | --- | --- | --- |
-| `--config-path <path>` | string | `konsistent.json` (project root) | Path to the config file |
-| `--config-package <pkg>` | string | — | NPM package name to load `konsistent.json` from. Resolved from the consuming project's `node_modules`. Mutually exclusive with `--config-path` |
-| `--format <format>` | `default` \| `json` \| `github` \| `markdown` | `default` (auto-detects `github` in CI) | Output format |
-| `--verbose` | boolean | `false` | Show execution time and expanded details |
-| `--max-diagnostics <n>` | string (parsed as integer) | `100` | Maximum diagnostics to print before truncating |
-| `--colors` / `--no-colors` | boolean | auto | Force-enable or disable terminal colors (default format only) |
-| `--error-on-warnings` | boolean | `false` | Treat warnings as errors for the exit code |
-| `--diagnostic-level <level>` | `warning` \| `error` | `warning` | Minimum severity to evaluate. `error` skips warning-severity conventions entirely |
-| `--placeholder <name:value>` | string (repeatable) | — | Inject a placeholder into every convention's `placeholders` map, overriding any entry already there. May be passed multiple times. See [Static placeholder values](./path-patterns.md#static-placeholder-values) |
-| `--paths <path-or-glob>` | string (repeatable) | — | Check concrete files, recursive directories, or glob patterns relative to the current directory |
-| `--staged` | boolean | `false` | Check files added, copied, modified, or renamed in the Git index |
-| `--modified` | boolean | `false` | Check staged and unstaged tracked changes plus untracked files that are not ignored by Git |
+| Flag                         | Type                                          | Default                                 | Description                                                                                                                                                                                                      |
+| ---------------------------- | --------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--config-path <path>`       | string                                        | `konsistent.json` (project root)        | Path to the config file                                                                                                                                                                                          |
+| `--config-package <pkg>`     | string                                        | —                                       | NPM package name to load `konsistent.json` from. Resolved from the consuming project's `node_modules`. Mutually exclusive with `--config-path`                                                                   |
+| `--format <format>`          | `default` \| `json` \| `github` \| `markdown` | `default` (auto-detects `github` in CI) | Output format                                                                                                                                                                                                    |
+| `--verbose`                  | boolean                                       | `false`                                 | Show execution time and expanded details                                                                                                                                                                         |
+| `--max-diagnostics <n>`      | string (parsed as integer)                    | `100`                                   | Maximum diagnostics to print before truncating                                                                                                                                                                   |
+| `--colors` / `--no-colors`   | boolean                                       | auto                                    | Force-enable or disable terminal colors (default format only)                                                                                                                                                    |
+| `--error-on-warnings`        | boolean                                       | `false`                                 | Treat warnings as errors for the exit code                                                                                                                                                                       |
+| `--diagnostic-level <level>` | `warning` \| `error`                          | `warning`                               | Minimum severity to evaluate. `error` skips warning-severity conventions entirely                                                                                                                                |
+| `--placeholder <name:value>` | string (repeatable)                           | —                                       | Inject a placeholder into every convention's `placeholders` map, overriding any entry already there. May be passed multiple times. See [Static placeholder values](./path-patterns.md#static-placeholder-values) |
+| `--paths <path-or-glob>`     | string (repeatable)                           | —                                       | Check concrete files, recursive directories, or glob patterns relative to the current directory                                                                                                                  |
+| `--staged`                   | boolean                                       | `false`                                 | Check files added, copied, modified, or renamed in the Git index                                                                                                                                                 |
+| `--modified`                 | boolean                                       | `false`                                 | Check staged and unstaged tracked changes plus untracked files that are not ignored by Git                                                                                                                       |
 
 `--paths`, `--staged`, and `--modified` are mutually exclusive. Without one of them, `check` continues to evaluate the full codebase under the current directory.
 

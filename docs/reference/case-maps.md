@@ -25,6 +25,7 @@ Override `toPascalCase()` and `toNthSegmentPascalCase()` for specific kebab-case
 ```
 
 With this map:
+
 - `${name.toPascalCase()}` for `openai` → `OpenAI`
 - `${name.toPascalCase()}` for `mistralai` → `Mistralai` (no entry, falls back to default)
 - `${name.toNthSegmentPascalCase(0)}` for `openai-chat` → `OpenAI`
@@ -72,6 +73,7 @@ Override `toCamelCase()` and `toNthSegmentCamelCase()` for specific kebab-case v
 ```
 
 For `providers/openai/index.ts`, the rule expects:
+
 - `createOpenAIProvider` (instead of the default `createOpenaiProvider`)
 - `OpenAIProviderConfig` (instead of `OpenaiProviderConfig`)
 
@@ -81,10 +83,10 @@ Without the case map, the rule would flag every correctly-named `OpenAI*` export
 
 Only `kebabToPascalMap` and `kebabToCamelMap` are configurable. The inverse and cross-direction maps are **derived automatically**:
 
-| Direction | Source |
-| --- | --- |
-| `pascalToKebabMap` | inverse of `kebabToPascalMap` |
-| `camelToKebabMap` | inverse of `kebabToCamelMap` |
+| Direction          | Source                             |
+| ------------------ | ---------------------------------- |
+| `pascalToKebabMap` | inverse of `kebabToPascalMap`      |
+| `camelToKebabMap`  | inverse of `kebabToCamelMap`       |
 | `pascalToCamelMap` | composed: `pascal → kebab → camel` |
 | `camelToPascalMap` | composed: `camel → kebab → pascal` |
 
@@ -93,10 +95,12 @@ This means `${name.toKebabCase()}` for `OpenAI` resolves to `openai` automatical
 ## When to use case maps
 
 Add an entry to a case map when:
+
 - An identifier in your codebase contains an acronym (`AI`, `API`, `DB`, `URL`, `OAuth`, `HTTP`, …) and the default casing breaks names.
 - A vendor or product name uses unusual casing (`GraphQL`, `OpenAI`, `iOS`).
 
 Skip case maps when:
+
 - The kebab-case form is purely lowercase letters and the PascalCase / camelCase form follows standard rules. The defaults handle these correctly without overrides.
 
 Run `konsistent validate` after adding entries — typos in keys are silent (no error from the schema), but you'll see them quickly when running `konsistent check` reports unexpected violations.

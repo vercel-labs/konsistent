@@ -1,10 +1,34 @@
 # konsistent
 
 <p>
-  <a href="https://vercel.com/labs#active-experiments"><img alt="Vercel Labs Experiment" src="https://img.shields.io/badge/LABS-EXPERIMENT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/konsistent"><img alt="npm version: konsistent" src="https://img.shields.io/npm/v/konsistent.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
-  <a href="https://github.com/vercel-labs/konsistent/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/npm/l/konsistent.svg?style=for-the-badge&amp;labelColor=000000" height="28"></a>
-  <a href="https://www.npmjs.com/package/konsistent"><img alt="npm downloads per month: konsistent" src="https://img.shields.io/npm/dm/konsistent.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads" height="28"></a>
+  <a href="https://vercel.com/labs#active-experiments"
+    ><img
+      alt="Vercel Labs Experiment"
+      src="https://img.shields.io/badge/LABS-EXPERIMENT-0a0a0a.svg?style=for-the-badge&amp;logo=Vercel&amp;labelColor=000000"
+      height="28"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/konsistent"
+    ><img
+      alt="npm version: konsistent"
+      src="https://img.shields.io/npm/v/konsistent.svg?style=for-the-badge&amp;labelColor=000000"
+      height="28"
+    ></a
+  >
+  <a href="https://github.com/vercel-labs/konsistent/blob/main/LICENSE"
+    ><img
+      alt="License: Apache-2.0"
+      src="https://img.shields.io/npm/l/konsistent.svg?style=for-the-badge&amp;labelColor=000000"
+      height="28"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/konsistent"
+    ><img
+      alt="npm downloads per month: konsistent"
+      src="https://img.shields.io/npm/dm/konsistent.svg?style=for-the-badge&amp;labelColor=000000&amp;label=npm%20downloads"
+      height="28"
+    ></a
+  >
 </p>
 
 > **kon·sis·**&#x200b;**tent** · /kɔnzɪsˈtɛnt/ · _German for "consistent"_
@@ -19,8 +43,8 @@ Consistent project structure reduces cognitive overhead, simplifies onboarding, 
 
 Install it in the project:
 
-| NPM | PNPM | Bun |
-| --- | --- | --- |
+| NPM                                 | PNPM                             | Bun                        |
+| ----------------------------------- | -------------------------------- | -------------------------- |
 | `npm install konsistent --save-dev` | `pnpm add konsistent --save-dev` | `bun add konsistent --dev` |
 
 Add it to your `package.json scripts:
@@ -35,8 +59,8 @@ Add it to your `package.json scripts:
 
 Run it:
 
-| NPM | PNPM | Bun |
-| --- | --- | --- |
+| NPM                  | PNPM              | Bun              |
+| -------------------- | ----------------- | ---------------- |
 | `npm run konsistent` | `pnpm konsistent` | `bun konsistent` |
 
 When violations are found:
@@ -131,13 +155,13 @@ Sorting violations into trivial fixes (renames, moves, re-exports) and non-trivi
 
 ## Commands
 
-| Command | Description |
-| --- | --- |
-| `konsistent` | Shorthand for `konsistent check` |
-| `konsistent check` | Check structural conventions |
-| `konsistent validate` | Validate the `konsistent.json` configuration file |
-| `konsistent help` | Show a quick reference of all commands and options |
-| `konsistent version` | Print the version number |
+| Command               | Description                                        |
+| --------------------- | -------------------------------------------------- |
+| `konsistent`          | Shorthand for `konsistent check`                   |
+| `konsistent check`    | Check structural conventions                       |
+| `konsistent validate` | Validate the `konsistent.json` configuration file  |
+| `konsistent help`     | Show a quick reference of all commands and options |
+| `konsistent version`  | Print the version number                           |
 
 ## Severity
 

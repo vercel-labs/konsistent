@@ -23,14 +23,14 @@ The `konsistent.json` file declares the structural conventions the CLI enforces.
 }
 ```
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `version` | `"v1"` | yes | Configuration version. Currently always `"v1"`. |
-| `$schema` | string | no | Path to `konsistent.schema.json` for editor autocomplete. |
-| `conventions` | `Convention[]` | yes | Array of convention rules (see below). Each entry can be a hand-written convention, a string reference, or a `use` reference — see [reusable-conventions.md](./reusable-conventions.md). |
-| `conventionSources` | `Record<string, string>` | no | Vendor-prefix bindings for reusable convention packages or local JSON files. See [reusable-conventions.md](./reusable-conventions.md). |
-| `kebabToPascalMap` | `Record<string, string>` | no | Override default kebab → PascalCase conversion. See [case-maps.md](./case-maps.md). |
-| `kebabToCamelMap` | `Record<string, string>` | no | Override default kebab → camelCase conversion. See [case-maps.md](./case-maps.md). |
+| Field               | Type                     | Required | Description                                                                                                                                                                              |
+| ------------------- | ------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `version`           | `"v1"`                   | yes      | Configuration version. Currently always `"v1"`.                                                                                                                                          |
+| `$schema`           | string                   | no       | Path to `konsistent.schema.json` for editor autocomplete.                                                                                                                                |
+| `conventions`       | `Convention[]`           | yes      | Array of convention rules (see below). Each entry can be a hand-written convention, a string reference, or a `use` reference — see [reusable-conventions.md](./reusable-conventions.md). |
+| `conventionSources` | `Record<string, string>` | no       | Vendor-prefix bindings for reusable convention packages or local JSON files. See [reusable-conventions.md](./reusable-conventions.md).                                                   |
+| `kebabToPascalMap`  | `Record<string, string>` | no       | Override default kebab → PascalCase conversion. See [case-maps.md](./case-maps.md).                                                                                                      |
+| `kebabToCamelMap`   | `Record<string, string>` | no       | Override default kebab → camelCase conversion. See [case-maps.md](./case-maps.md).                                                                                                       |
 
 ## Conventions
 
@@ -48,16 +48,16 @@ A convention is a rule that says "files matching `paths` must satisfy `must` and
 }
 ```
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `paths` | `string` or `string[]` | yes | Glob pattern(s) with `{placeholder}` extraction. See [path-patterns.md](./path-patterns.md). |
-| `must` | `MustPredicates` or `MustBlock[]` | yes, unless `mustNot` is present | The conditions that matched paths must satisfy. See [predicates.md](./predicates.md) and [conditional-rules.md](./conditional-rules.md). |
-| `mustNot` | `MustPredicates` | yes, unless `must` is present | The conditions that matched paths must not satisfy. Unlike `must`, this only accepts the object form. |
-| `name` | string matching `[a-z0-9-]+` | no | Identifier shown in violation reports. |
-| `description` | string | no | Human-readable explanation. |
-| `severity` | `"error"` \| `"warning"` | no, default `"error"` | See [Severity](#severity). |
-| `excludeFiles` | `string[]` | no | Glob patterns to exclude from the matched paths. |
-| `placeholders` | `Record<string, string>` | no | Static placeholder values for names that are not captured from `paths`. See [Static placeholder values](./path-patterns.md#static-placeholder-values). |
+| Field          | Type                              | Required                         | Description                                                                                                                                            |
+| -------------- | --------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `paths`        | `string` or `string[]`            | yes                              | Glob pattern(s) with `{placeholder}` extraction. See [path-patterns.md](./path-patterns.md).                                                           |
+| `must`         | `MustPredicates` or `MustBlock[]` | yes, unless `mustNot` is present | The conditions that matched paths must satisfy. See [predicates.md](./predicates.md) and [conditional-rules.md](./conditional-rules.md).               |
+| `mustNot`      | `MustPredicates`                  | yes, unless `must` is present    | The conditions that matched paths must not satisfy. Unlike `must`, this only accepts the object form.                                                  |
+| `name`         | string matching `[a-z0-9-]+`      | no                               | Identifier shown in violation reports.                                                                                                                 |
+| `description`  | string                            | no                               | Human-readable explanation.                                                                                                                            |
+| `severity`     | `"error"` \| `"warning"`          | no, default `"error"`            | See [Severity](#severity).                                                                                                                             |
+| `excludeFiles` | `string[]`                        | no                               | Glob patterns to exclude from the matched paths.                                                                                                       |
+| `placeholders` | `Record<string, string>`          | no                               | Static placeholder values for names that are not captured from `paths`. See [Static placeholder values](./path-patterns.md#static-placeholder-values). |
 
 The configuration is `strict` — unknown fields cause a validation error. Run `konsistent validate` to catch typos.
 

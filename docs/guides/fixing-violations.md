@@ -45,13 +45,14 @@ If the command fails for reasons other than violations (config not found, invali
 
 Aggregate by `conventionName` (and optionally `predicateName`). A rule is **high-count** when it has roughly **5+ violations** OR represents **more than half** of the matched files for that rule's path pattern. A rule with 4 violations across 4 files where the pattern only matches 5 files is also high-count.
 
-Why this matters: a rule with 1–2 violations almost always means the *code* is the outlier. A rule with many violations often means the *rule* itself encodes a convention the codebase has not actually adopted. Fixing the code without questioning the rule produces churn and may overwrite the team's real convention.
+Why this matters: a rule with 1–2 violations almost always means the _code_ is the outlier. A rule with many violations often means the _rule_ itself encodes a convention the codebase has not actually adopted. Fixing the code without questioning the rule produces churn and may overwrite the team's real convention.
 
 ## 3. Decide rule vs. code
 
 For each high-count rule, look at the codebase distribution and decide.
 
 Frame the question with:
+
 - The rule's name / description / what it enforces.
 - The codebase distribution — how many of the matched files conform vs. violate.
 - A summary of what convention the violating files actually follow (read 2–3 of them — what naming/structure pattern do they share?).
@@ -65,6 +66,7 @@ The options:
 - **Other** — relax to `severity: warning`, narrow the path pattern, add an exception via path negation, split into a hybrid rule.
 
 When "change the rule" admits more than one specific shape, surface the sub-options instead of collapsing them. Examples worth considering:
+
 - File-naming variants: `${name}-options.ts` vs. `${name}-model-options.ts`.
 - A **hybrid** rule that splits by a sub-pattern (e.g., "single-word providers ending in `ai` use flat-case; everything else uses camelCase") — encodable via [case maps](../reference/case-maps.md) or [`placeholderSatisfies`](../reference/conditional-rules.md#placeholdersatisfies) constraints.
 - Mixed-severity (`error` for must-have, `warning` for nice-to-have).
@@ -97,7 +99,7 @@ Classify every remaining violation. The triage rubric below covers each predicat
 
 ### Search before classifying — the most common trivial case
 
-`konsistent` reports the *expected* name and location. The actual symbol or file very often **already exists in the codebase under a different name or in a different file**. These are still trivial: rename, relocate, or re-export.
+`konsistent` reports the _expected_ name and location. The actual symbol or file very often **already exists in the codebase under a different name or in a different file**. These are still trivial: rename, relocate, or re-export.
 
 Before classifying any violation as non-trivial, search for likely matches:
 
@@ -107,9 +109,10 @@ Before classifying any violation as non-trivial, search for likely matches:
 4. **By word stem / partial match** — grep the most distinctive token. For `OpenaiProviderSettings`, search `openai` and look at all matches; the type may be called `OpenAIConfig`, `OpenAISettings`, `OpenaiOptions`.
 5. **By shape** — for typed signatures, grep for distinctive parts of the expected type (return type, param shape) — the function may exist under another name with the right signature.
 6. **In sibling locations** — read the directory at `dirname(filePath)`, the parent directory, and known sibling modules matched by the same path pattern. The symbol may live in `provider.ts` instead of `${name}-provider.ts`, in a sibling barrel, in `lib/`, in `internal/`.
-7. **Mirror existing successful matches** — find files matched by the same rule that *do* satisfy it and inspect how they are structured. The violating file usually deviates in a small, mechanical way.
+7. **Mirror existing successful matches** — find files matched by the same rule that _do_ satisfy it and inspect how they are structured. The violating file usually deviates in a small, mechanical way.
 
 If a search turns up a strong candidate, the fix is **trivial**:
+
 - Symbol under wrong name → **rename** (and update all references across the repo, including tests/fixtures).
 - Symbol in wrong file → **move** the definition (or re-export from the expected location).
 - File at wrong path / wrong name → **rename or move** the file (and update imports).
@@ -140,7 +143,7 @@ If `X` contains a glob, the diagnostic shows the pattern rather than a particula
   - Missing file would be a re-export barrel or a derivable wrapper → create it referencing existing siblings.
 - **Non-trivial**: no candidate found, and the file requires writing new logic. Defer unless intent is supplied.
 
-Always check what *should* go in the file by reading sibling files matched by the same path pattern. If a clear template exists, the violation is trivial.
+Always check what _should_ go in the file by reading sibling files matched by the same path pattern. If a clear template exists, the violation is trivial.
 
 #### `haveDirectories`
 
@@ -208,7 +211,7 @@ Search first: grep for `X`, case variants, common prefix/suffix variants (`creat
 - **Trivial — signature with existing types**: function exists with the right name but wrong parameter or return type, and the expected types exist → adjust the type annotation (no behavior change required).
 - **Trivial — split**: logic exists across multiple functions; combining them under the expected name is mechanical → consolidate and rename.
 - **Non-trivial — missing function**: no candidate after search. Defer.
-- **Non-trivial — signature mismatch with new types**: parameter or return type required, but the type does not exist after search. Defer — creating the type *and* making the function conform is a design decision.
+- **Non-trivial — signature mismatch with new types**: parameter or return type required, but the type does not exist after search. Defer — creating the type _and_ making the function conform is a design decision.
 - **Non-trivial — runtime behavior change**: function exists but cannot satisfy the new signature without rewriting body logic. Defer.
 
 #### `exportInterfaces`
@@ -251,7 +254,7 @@ Search first: confirm the export `X` exists at `<module>` for named-import rules
   - Symbol is currently imported from a different path → change the import path.
   - For `importValuesFrom` or `importTypesFrom`, a sibling file uses the same import kind and exact specifier, or a subpath covered by a configured `/*` wildcard, for the same role → add the analogous import.
 - **Non-trivial**:
-  - Export does not exist at the target path *and* the symbol does not exist anywhere. Usually cascades from a separate violation — fix that first; this one may resolve automatically.
+  - Export does not exist at the target path _and_ the symbol does not exist anywhere. Usually cascades from a separate violation — fix that first; this one may resolve automatically.
   - For `importValuesFrom` or `importTypesFrom`, no sibling establishes why the dependency should exist. Adding a new dependency may be a design decision.
 
 If a single module source is missing an export and many consumers fail `importValues` rules pointing at it, fix the source once; consumers will then validate. Address the root cause, not the downstream symptoms.
@@ -287,6 +290,7 @@ Update intra-package callers to use the new name. Document the renames in the ch
 ## 8. Apply the fixes
 
 Order:
+
 1. All trivial violations from step 6.
 2. The "attempt" non-trivial violations with available context.
 

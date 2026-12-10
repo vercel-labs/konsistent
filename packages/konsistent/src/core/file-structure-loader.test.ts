@@ -1,9 +1,9 @@
 import { API } from "typescript/unstable/sync";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { TypeScriptSession } from "../typescript/native-session.js";
 import {
   createTypeScriptSession,
   TypeScriptRuntimeError,
-  type TypeScriptSession,
 } from "../typescript/native-session.js";
 import { createFileStructureLoader } from "./file-structure-loader.js";
 import type { FileSystem } from "./filesystem.js";

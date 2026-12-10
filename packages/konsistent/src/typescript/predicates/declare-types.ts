@@ -1,9 +1,9 @@
 import type { TypeDefinitionV1 } from "@konsistent/convention";
 import type { PredicateContext } from "../../core/context.js";
+import type { DeclarationCheckContext } from "../../core/declaration-utils.js";
 import {
   createExportedDeclarationDiagnostic,
   createMissingDeclarationDiagnostic,
-  type DeclarationCheckContext,
   findDeclarationSymbol,
   isDeclarationSymbolExported,
   resolveDefinitionName,

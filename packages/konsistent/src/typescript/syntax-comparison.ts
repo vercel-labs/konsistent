@@ -1,3 +1,4 @@
+import type { Node } from "typescript/unstable/ast";
 import {
   isBigIntLiteral,
   isExpressionStatement,
@@ -7,7 +8,6 @@ import {
   isStringLiteral,
   isTemplateLiteralToken,
   isTypeAliasDeclaration,
-  type Node,
 } from "typescript/unstable/ast";
 import { DiagnosticCategory } from "typescript/unstable/sync";
 import type { ParsedSource, TypeScriptSession } from "./native-session.js";

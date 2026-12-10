@@ -12,7 +12,7 @@ name: konsistent
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   check:
@@ -105,7 +105,7 @@ Both commands restrict path discovery before conventions run. If Git selects no 
 - run: pnpm install --frozen-lockfile
 - run: pnpm typecheck
 - run: pnpm test
-- run: pnpm check        # lint + format
+- run: pnpm check # lint + format
 - run: pnpm konsistent
 ```
 

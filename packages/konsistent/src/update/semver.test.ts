@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
+import type { ParsedVersion } from "./semver.js";
 import {
   compareVersions,
   getPrereleaseChannel,
   isNewerVersion,
-  type ParsedVersion,
   parseVersion,
   versionSatisfiesRange,
 } from "./semver.js";

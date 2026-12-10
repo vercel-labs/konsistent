@@ -4,8 +4,8 @@ This guide takes you from zero to a working `konsistent.json` in a few minutes.
 
 ## 1. Install
 
-| NPM | PNPM | Bun |
-| --- | --- | --- |
+| NPM                                 | PNPM                             | Bun                        |
+| ----------------------------------- | -------------------------------- | -------------------------- |
 | `npm install konsistent --save-dev` | `pnpm add konsistent --save-dev` | `bun add konsistent --dev` |
 
 Add a script to your `package.json`:
@@ -44,8 +44,8 @@ The `$schema` line gives you autocomplete in editors that respect the JSON schem
 
 ## 3. Run the CLI
 
-| NPM | PNPM | Bun |
-| --- | --- | --- |
+| NPM                  | PNPM              | Bun              |
+| -------------------- | ----------------- | ---------------- |
 | `npm run konsistent` | `pnpm konsistent` | `bun konsistent` |
 
 When everything passes:

@@ -30,7 +30,7 @@
     "syncpack": "^15.3.3",
     "turbo": "^2.11.7",
     "typescript": "catalog:",
-    "ultracite": "^8.1.1",
+    "ultracite": "^8.3.2",
     "vitest": "catalog:"
   },
   "packageManager": "pnpm@11.28.0",
