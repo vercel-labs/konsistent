@@ -511,11 +511,11 @@ Assert function exports. Optionally validate parameters and return type.
 | Field | Type | Description |
 | --- | --- | --- |
 | `name` | string | The function name. Templates allowed. |
-| `receiveParamsOfTypes` | string[] | Optional. Ordered parameter types to enforce by index. Extra function parameters are allowed. |
-| `receiveParamOfType` | string | Deprecated. Optional type at least one parameter must have. Use `receiveParamsOfTypes` instead. |
-| `returnValueOfType` | string | Optional. Type the return value must have. |
+| `receiveParamsOfTypes` | string[] | Optional. Ordered parameter types to enforce by index, ignoring formatting whitespace and comments. Extra function parameters are allowed. |
+| `receiveParamOfType` | string | Deprecated. Optional type at least one parameter must have, ignoring formatting whitespace and comments. Use `receiveParamsOfTypes` instead. |
+| `returnValueOfType` | string | Optional. Type the return value must have, ignoring formatting whitespace and comments. |
 
-The bare-string form (`"exportFunctions": ["myFunction"]`) checks existence only.
+The bare-string form (`"exportFunctions": ["myFunction"]`) checks existence only. Parameter and return type checks compare TypeScript type syntax while ignoring formatting whitespace and comments (and allow a bare generic base name such as `"Promise"` to match generic instantiations like `Promise<void>`). They do not resolve aliases or semantic type equivalence.
 
 ### `exportInterfaces`
 

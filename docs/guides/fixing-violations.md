@@ -200,6 +200,8 @@ satisfy `type`, and cross-file re-exports cannot satisfy it because `type` and
 
 Message: `Missing export function "X"` or `Function "X" must receive param of type "Y"` / `... return value of type "Y"`.
 
+Parameter and return type checks compare TypeScript type syntax after template substitution, ignoring formatting whitespace and comments (and allow a bare generic base name to match generic instantiations). `konsistent` does not resolve imports, aliases, or semantic equivalence.
+
 Search first: grep for `X`, case variants, common prefix/suffix variants (`createX` ↔ `makeX` ↔ `buildX` ↔ `X`), and check signatures of close matches.
 
 - **Trivial — name only**: function exists with wrong name → **rename or move**. Update call sites.
