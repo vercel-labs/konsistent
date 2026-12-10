@@ -8,6 +8,7 @@ import {
 } from "../../core/declaration-utils.js";
 import type { Diagnostic, DiagnosticSeverity } from "../../core/diagnostics.js";
 import { createDiagnostic } from "../../core/diagnostics.js";
+import { typeExpressionsMatch } from "../syntax-comparison.js";
 import type { ClassInfo, FileStructure } from "../types.js";
 
 type ExtendConfig =
@@ -63,7 +64,15 @@ function checkClassHeritage(opts: {
     context,
     extend: definition.extend,
   });
-  if (resolvedExtend && classInfo.extends !== resolvedExtend) {
+  if (
+    resolvedExtend &&
+    (classInfo.extends === undefined ||
+      !typeExpressionsMatch({
+        actual: classInfo.extends,
+        expected: resolvedExtend,
+        session: context.typescriptSession,
+      }))
+  ) {
     diagnostics.push(
       createDiagnostic({
         column: classInfo.pos.column,
@@ -82,7 +91,14 @@ function checkClassHeritage(opts: {
     implement: definition.implement,
   });
   for (const resolvedImpl of resolvedImplements) {
-    if (!classInfo.implements.includes(resolvedImpl)) {
+    const matchesImpl = classInfo.implements.some((actualImpl) =>
+      typeExpressionsMatch({
+        actual: actualImpl,
+        expected: resolvedImpl,
+        session: context.typescriptSession,
+      })
+    );
+    if (!matchesImpl) {
       diagnostics.push(
         createDiagnostic({
           column: classInfo.pos.column,

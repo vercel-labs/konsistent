@@ -71,4 +71,35 @@ describe("checkDeclareInterfaces", () => {
     });
     expect(result).toEqual([]);
   });
+
+  it("ignores formatting whitespace and comments in extend clauses", () => {
+    const result = checkDeclareInterfaces({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          extend: { allowOmissions: true, type: "BaseThing<string, number>" },
+          name: "OmittedThing",
+        },
+        {
+          extend: "Ns.BaseThing",
+          name: "QualifiedThing",
+        },
+      ],
+      fileStructure: parseSource({
+        source: `
+          interface OmittedThing extends Omit<
+            BaseThing<
+              /* formatted type argument */
+              string,
+              number
+            >,
+            "id"
+          > {}
+          interface QualifiedThing extends Ns.
+            BaseThing {}
+        `,
+      }),
+    });
+    expect(result).toEqual([]);
+  });
 });

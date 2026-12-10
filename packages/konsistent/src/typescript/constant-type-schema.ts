@@ -392,11 +392,25 @@ function isEnumSchema(
   return Object.hasOwn(schema, "enum");
 }
 
+function matchesInnerType(opts: {
+  actual?: string;
+  expected?: string;
+  session?: TypeScriptSession;
+}): boolean {
+  const { actual, expected, session } = opts;
+  return (
+    actual !== undefined &&
+    expected !== undefined &&
+    typeExpressionsMatch({ actual, expected, session })
+  );
+}
+
 function matchObjectSchema(opts: {
   actual: ConstantTypeInfo;
   schema: Extract<ConstantValueSchemaV1, { type: "object" }>;
+  session?: TypeScriptSession;
 }): ConstantSchemaMatchResult {
-  const { actual, schema } = opts;
+  const { actual, schema, session } = opts;
   if (actual.kind !== "object") {
     return { matches: false, reason: "must have an inline object type" };
   }
@@ -429,7 +443,14 @@ function matchObjectSchema(opts: {
       };
     }
     const expectedType = innerTypeConstraintText(propertySchema);
-    if (expectedType !== undefined && property.type !== expectedType) {
+    if (
+      expectedType !== undefined &&
+      !matchesInnerType({
+        actual: property.type,
+        expected: expectedType,
+        session,
+      })
+    ) {
       return {
         matches: false,
         reason: `property "${name}" must be of type "${expectedType}"`,
@@ -456,9 +477,10 @@ function matchTypeSchema(opts: {
   actual?: ConstantTypeInfo;
   missingReason: string;
   schema: ConstantValueSchemaV1;
+  session?: TypeScriptSession;
   unsupportedReason: string;
 }): ConstantSchemaMatchResult {
-  const { actual, missingReason, schema, unsupportedReason } = opts;
+  const { actual, missingReason, schema, session, unsupportedReason } = opts;
   if (!actual) {
     return { matches: false, reason: missingReason };
   }
@@ -470,7 +492,14 @@ function matchTypeSchema(opts: {
   }
   if (schema.type === "array") {
     const expectedItemType = innerTypeConstraintText(schema.items);
-    if (actual.kind !== "array" || actual.itemType !== expectedItemType) {
+    if (
+      actual.kind !== "array" ||
+      !matchesInnerType({
+        actual: actual.itemType,
+        expected: expectedItemType,
+        session,
+      })
+    ) {
       return {
         matches: false,
         reason: `must be an array with items of type "${expectedItemType}"`,
@@ -479,7 +508,7 @@ function matchTypeSchema(opts: {
     return { matches: true };
   }
   if (schema.type === "object") {
-    return matchObjectSchema({ actual, schema });
+    return matchObjectSchema({ actual, schema, session });
   }
   if (actual.kind !== "scalar" || actual.type !== schema.type) {
     return { matches: false, reason: `must be of type "${schema.type}"` };
@@ -490,6 +519,7 @@ function matchTypeSchema(opts: {
 export function matchConstantTypeSchema(opts: {
   actual?: ConstantTypeInfo;
   schema: ConstantValueSchemaV1;
+  session?: TypeScriptSession;
 }): ConstantSchemaMatchResult {
   return matchTypeSchema({
     ...opts,
@@ -501,6 +531,7 @@ export function matchConstantTypeSchema(opts: {
 export function matchTypeDefinitionSchema(opts: {
   actual?: ConstantTypeInfo;
   schema: ConstantValueSchemaV1;
+  session?: TypeScriptSession;
 }): ConstantSchemaMatchResult {
   return matchTypeSchema({
     ...opts,

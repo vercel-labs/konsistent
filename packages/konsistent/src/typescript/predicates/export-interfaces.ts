@@ -1,6 +1,8 @@
 import type { PredicateContext } from "../../core/context.js";
 import type { Diagnostic, DiagnosticSeverity } from "../../core/diagnostics.js";
 import { createDiagnostic } from "../../core/diagnostics.js";
+import type { TypeScriptSession } from "../native-session.js";
+import { typeExpressionsMatch } from "../syntax-comparison.js";
 import type { ExtendsClauseInfo, FileStructure } from "../types.js";
 
 type ExtendConfig =
@@ -28,15 +30,28 @@ function resolveExtendConfig(opts: {
 function matchesExtend(opts: {
   extendsClauses: ExtendsClauseInfo[];
   config: { type: string; allowOmissions: boolean };
+  session?: TypeScriptSession;
 }): boolean {
-  const { extendsClauses, config } = opts;
-  const directMatch = extendsClauses.some((c) => c.name === config.type);
+  const { extendsClauses, config, session } = opts;
+  const directMatch = extendsClauses.some((c) =>
+    typeExpressionsMatch({
+      actual: c.name,
+      expected: config.type,
+      session,
+    })
+  );
   if (directMatch) {
     return true;
   }
   if (config.allowOmissions) {
     return extendsClauses.some(
-      (c) => c.typeArguments.length > 0 && c.typeArguments[0] === config.type
+      (c) =>
+        c.typeArguments.length > 0 &&
+        typeExpressionsMatch({
+          actual: c.typeArguments[0],
+          expected: config.type,
+          session,
+        })
     );
   }
   return false;
@@ -102,6 +117,7 @@ export function checkExportInterfaces(opts: {
       !matchesExtend({
         config: extendConfig,
         extendsClauses: interfaceInfo.extends,
+        session: context.typescriptSession,
       })
     ) {
       diagnostics.push(

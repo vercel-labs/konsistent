@@ -2,7 +2,12 @@ type MyAuth = { token: string };
 type ModuleSettings<Scope = "local"> = { scope: Scope };
 
 const localPort: number = 3000;
-const localAuths: ReadonlyArray<Readonly<MyAuth>> = [];
+const localAuths: ReadonlyArray<
+  Readonly<
+    /* formatted array item */
+    MyAuth
+  >
+> = [];
 const localSettings: Readonly<ModuleSettings> = { scope: "local" };
 
 export const settings: ModuleSettings<
@@ -15,7 +20,10 @@ export const options: { endpoint: string; metadata?: unknown } = {
 };
 export const optionalOptions: { metadata?: unknown } = {};
 export const authSettings: {
-  auth: Readonly<MyAuth>;
+  auth: Readonly<
+    /* formatted property type */
+    MyAuth
+  >;
   modelId: string;
 } = {
   auth: { token: "secret" },
