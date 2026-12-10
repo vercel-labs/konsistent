@@ -489,12 +489,18 @@ function processVariableStatement(opts: {
   for (const decl of node.declarationList.declarations) {
     if (isIdentifier(decl.name)) {
       const pos = getPosition({ node, parsedSource });
-      collector.constants.push({
+      const constantInfo: ConstantInfo = {
         name: parsedSource.getText({ node: decl.name }),
         pos,
         typeInfo: parseTypeShape({ node: decl.type, source: parsedSource }),
         typeName: extractTypeAnnotation({ node: decl.type, parsedSource }),
-      });
+      };
+      if (decl.initializer) {
+        constantInfo.initializer = parsedSource.getText({
+          node: decl.initializer,
+        });
+      }
+      collector.constants.push(constantInfo);
     }
   }
 }

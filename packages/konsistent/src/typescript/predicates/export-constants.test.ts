@@ -388,4 +388,33 @@ describe("checkExportConstants", () => {
       'Constant "internal" must have type "Settings"'
     );
   });
+
+  it("checks constant value expressions on exported constants", () => {
+    const passing = checkExportConstants({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        { name: "mode", value: "'prod' as const" },
+        { name: "config", value: "{ a: 1 }" },
+      ],
+      fileStructure: parseFileStructure({
+        source: [
+          'export const mode = "prod" as const;',
+          "export const config = {a:1};",
+        ].join("\n"),
+      }),
+    });
+    expect(passing).toEqual([]);
+
+    const failing = checkExportConstants({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [{ name: "mode", value: "'prod'" }],
+      fileStructure: parseFileStructure({
+        source: 'export const mode = "prod" as const;',
+      }),
+    });
+    expect(failing).toHaveLength(1);
+    expect(failing[0]?.message).toBe(
+      `Constant "mode" must have value "'prod'"`
+    );
+  });
 });

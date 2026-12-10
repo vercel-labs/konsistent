@@ -1040,6 +1040,51 @@ describe("validatePlaceholders", () => {
     }
   });
 
+  it("validates placeholders in declareConstants and exportConstants value fields", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          declareConstants: [{ name: "localId", value: "'${providerId}'" }],
+          exportConstants: [{ name: "publicId", value: "'${providerId}'" }],
+        },
+        name: "constant-values",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["constant-values"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            declareConstants: [
+              { name: "localId", value: "'${missingLocalValue}'" },
+            ],
+            exportConstants: [
+              { name: "publicId", value: "'${missingExportValue}'" },
+            ],
+          },
+        },
+      ],
+      identifiers: ["constant-values"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingLocalValue}"');
+      expect(invalidResult.error).toContain("must.declareConstants");
+      expect(invalidResult.error).toContain('"${missingExportValue}"');
+      expect(invalidResult.error).toContain("must.exportConstants");
+    }
+  });
+
   it("rejects a name declared in both paths and placeholders", () => {
     const conventions: ConventionV1[] = [
       {

@@ -3365,4 +3365,55 @@ describe("caching behavior", () => {
     );
     expect(diagnostics).toHaveLength(4);
   });
+
+  it("evaluates value on declareConstants and exportConstants in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        [
+          "src/index.ts",
+          [
+            "export const PORT: number = 3000;",
+            'export const GREETING = "hello world!";',
+            'const MODE = "debug";',
+          ].join("\n"),
+        ],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            exportConstants: [
+              { name: "PORT", type: "number", value: "8080" },
+              { name: "GREETING", value: "'hello world!'" },
+            ],
+          },
+          mustNot: {
+            declareConstants: [{ name: "MODE", value: "'debug'" }],
+          },
+          name: "constant-values-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Constant "PORT" must have value "8080"',
+          predicateName: "exportConstants",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden constant declaration "MODE"',
+          predicateName: "mustNot.declareConstants",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(2);
+  });
 });

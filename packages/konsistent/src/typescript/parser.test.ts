@@ -1064,4 +1064,27 @@ describe("parseFileStructure", () => {
       ]);
     });
   });
+
+  describe("constant initializers", () => {
+    it("extracts initializer text when present and omits it on ambient declarations", () => {
+      const result = parseFileStructure({
+        source: [
+          "const ref = SomeVar;",
+          'const greeting: string = "hello world!";',
+          "declare const ambient: number;",
+        ].join("\n"),
+      });
+
+      expect(
+        result.constants.map((constant) => ({
+          initializer: constant.initializer,
+          name: constant.name,
+        }))
+      ).toEqual([
+        { initializer: "SomeVar", name: "ref" },
+        { initializer: '"hello world!"', name: "greeting" },
+        { initializer: undefined, name: "ambient" },
+      ]);
+    });
+  });
 });

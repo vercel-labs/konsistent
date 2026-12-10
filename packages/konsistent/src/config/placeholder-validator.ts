@@ -347,7 +347,7 @@ function collectUsagesInPredicates(opts: {
     declared,
     key: `${prefix}.declareConstants`,
     list: predicates.declareConstants,
-    objectFields: ["name", "type"],
+    objectFields: ["name", "type", "value"],
     schemaField: true,
     usages,
   });
@@ -450,7 +450,7 @@ function collectUsagesInPredicates(opts: {
     declared,
     key: `${prefix}.exportConstants`,
     list: predicates.exportConstants,
-    objectFields: ["name", "type"],
+    objectFields: ["name", "type", "value"],
     schemaField: true,
     usages,
   });

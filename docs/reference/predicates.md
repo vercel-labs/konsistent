@@ -153,7 +153,8 @@ and comments.
 ### `declareConstants`
 
 Assert local `const` declarations. Optionally validate an explicit type
-annotation using the same `schema` or `type` fields as `exportConstants`.
+annotation or initializer expression using the same `schema`, `type`, and
+`value` fields as `exportConstants`.
 
 ```json
 "must": {
@@ -450,8 +451,9 @@ Require (`true`) or forbid (`false`) a type re-export from a specifier outside t
 
 Assert `const` exports specifically. Stricter than `exportValues` — a `function`
 or `let` with the right name will not satisfy this predicate. An object entry
-can use `schema` to validate a supported shape or `type` to require its complete
-explicit type annotation.
+can use `schema` to validate a supported shape, `type` to require its complete
+explicit type annotation, and `value` to require a matching initializer
+expression.
 
 ```json
 "must": {
@@ -460,6 +462,15 @@ explicit type annotation.
     {
       "name": "settings",
       "type": "ModuleSettings<'public'>"
+    },
+    {
+      "name": "maxRetries",
+      "type": "number",
+      "value": "4"
+    },
+    {
+      "name": "greeting",
+      "value": "'hello world!'"
     },
     {
       "name": "mode",
@@ -491,13 +502,14 @@ explicit type annotation.
 }
 ```
 
-| Field    | Type   | Description                                                                                                             |
-| -------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `name`   | string | The constant name. Templates allowed.                                                                                   |
-| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation.                                     |
-| `type`   | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed. |
+| Field    | Type   | Description                                                                                                                                |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`   | string | The constant name. Templates allowed.                                                                                                      |
+| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation.                                                        |
+| `type`   | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed.                    |
+| `value`  | string | Optional. Require a matching TypeScript initializer expression, ignoring formatting whitespace outside string literals. Templates allowed. |
 
-`schema` and `type` are mutually exclusive. `exportConstants` checks locally
+`schema` and `type` are mutually exclusive, while `value` can be used on its own or combined with either `schema` or `type`. Single-quoted and double-quoted string literals are treated interchangeably by their decoded text (while template literals such as `` `hello` `` and assertions such as `as const` stay distinct). `exportConstants` checks locally
 declared constants and does not accept `from`. A constant can be exported where
 it is declared (`export const pluginId = ...`) or later in the file
 (`export { pluginId }` or `export { localId as pluginId }`). A re-export from

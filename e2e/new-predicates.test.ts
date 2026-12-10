@@ -124,6 +124,45 @@ describe("class-methods-broken fixture", () => {
   });
 });
 
+describe("constant-values fixture", () => {
+  const cwd = resolve(fixturesDir, "constant-values");
+
+  it("passes exportConstants and declareConstants value checks", async () => {
+    await expect(runCli({ cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("constant-values-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "constant-values-broken");
+
+  it("reports value mismatches, template/assertion distinctions, and forbidden constant values", async () => {
+    try {
+      await runCli({ cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain(
+        'Constant "MAX_RETRIES" must have type "number"'
+      );
+      expect(error.stdout).toContain(
+        'Constant "MAX_RETRIES" must have value "4"'
+      );
+      expect(error.stdout).toContain(
+        `Constant "GREETING" must have value "'hello world!'"`
+      );
+      expect(error.stdout).toContain(
+        `Constant "MODE" must have value "'prod'"`
+      );
+      expect(error.stdout).toContain('Forbidden constant declaration "DEBUG"');
+    }
+  });
+});
+
 describe("declaration-predicates fixture", () => {
   const cwd = resolve(fixturesDir, "declaration-predicates");
 

@@ -725,6 +725,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -877,6 +881,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -889,6 +897,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -1294,6 +1306,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -1446,6 +1462,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -1458,6 +1478,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -2203,6 +2227,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -2355,6 +2383,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -2367,6 +2399,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -2772,6 +2808,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -2924,6 +2964,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -2936,6 +2980,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -4200,6 +4248,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -4352,6 +4404,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -4364,6 +4420,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -4769,6 +4829,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -4921,6 +4985,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -4933,6 +5001,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -5678,6 +5750,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -5830,6 +5906,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -5842,6 +5922,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -6247,6 +6331,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name"],
@@ -6399,6 +6487,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": ["name", "schema"],
@@ -6411,6 +6503,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }

@@ -812,6 +812,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -981,6 +985,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -996,6 +1004,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -1443,6 +1455,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -1612,6 +1628,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -1627,6 +1647,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -2432,6 +2456,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -2601,6 +2629,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -2616,6 +2648,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -3063,6 +3099,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -3232,6 +3272,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -3247,6 +3291,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -4145,6 +4193,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4314,6 +4366,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4329,6 +4385,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -4776,6 +4836,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4945,6 +5009,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4960,6 +5028,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -6357,6 +6429,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6526,6 +6602,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6541,6 +6621,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -6988,6 +7072,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -7157,6 +7245,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -7172,6 +7264,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -7977,6 +8073,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8146,6 +8246,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8161,6 +8265,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -8608,6 +8716,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8777,6 +8889,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8792,6 +8908,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -10185,6 +10305,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -10354,6 +10478,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -10369,6 +10497,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -10816,6 +10948,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -10985,6 +11121,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11000,6 +11140,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -11805,6 +11949,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11974,6 +12122,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11989,6 +12141,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -12436,6 +12592,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -12605,6 +12765,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -12620,6 +12784,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -14011,6 +14179,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14180,6 +14352,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14195,6 +14371,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -14642,6 +14822,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14811,6 +14995,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14826,6 +15014,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -15631,6 +15823,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -15800,6 +15996,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -15815,6 +16015,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -16262,6 +16466,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -16431,6 +16639,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -16446,6 +16658,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -17270,6 +17486,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -17439,6 +17659,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -17454,6 +17678,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -17901,6 +18129,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -18070,6 +18302,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -18085,6 +18321,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -18947,6 +19187,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -19116,6 +19360,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -19131,6 +19379,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -19578,6 +19830,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -19747,6 +20003,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -19762,6 +20022,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -21159,6 +21423,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21328,6 +21596,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21343,6 +21615,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -21790,6 +22066,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21959,6 +22239,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21974,6 +22258,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -22779,6 +23067,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -22948,6 +23240,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -22963,6 +23259,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -23410,6 +23710,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -23579,6 +23883,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -23594,6 +23902,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -24987,6 +25299,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25156,6 +25472,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25171,6 +25491,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -25618,6 +25942,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25787,6 +26115,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25802,6 +26134,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -26607,6 +26943,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -26776,6 +27116,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -26791,6 +27135,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -27238,6 +27586,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -27407,6 +27759,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -27422,6 +27778,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -28813,6 +29173,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -28982,6 +29346,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -28997,6 +29365,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -29444,6 +29816,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29613,6 +29989,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29628,6 +30008,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -30433,6 +30817,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -30602,6 +30990,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -30617,6 +31009,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -31064,6 +31460,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -31233,6 +31633,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -31248,6 +31652,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -32072,6 +32480,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -32241,6 +32653,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -32256,6 +32672,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -32703,6 +33123,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -32872,6 +33296,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -32887,6 +33315,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
