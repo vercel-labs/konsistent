@@ -78,6 +78,7 @@ export function checkConstantDefinitionConstraint(opts: {
         resolveTemplate: opts.context.resolveTemplate,
         schema,
       }),
+      session: opts.context.typescriptSession,
     });
   } else if (configuredType) {
     result = matchTypeExpression({
@@ -133,6 +134,7 @@ export function checkTypeDefinitionConstraint(opts: {
         resolveTemplate: opts.context.resolveTemplate,
         schema,
       }),
+      session: opts.context.typescriptSession,
     });
   } else if (configuredType) {
     result = matchTypeExpression({

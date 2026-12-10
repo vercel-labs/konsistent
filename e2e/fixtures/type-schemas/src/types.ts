@@ -5,7 +5,10 @@ type Prettify<T> = { [K in keyof T]: T[K] } & {};
 
 type InternalSettings = {
   enabled?: boolean;
-  auth?: Readonly<MyAuth>;
+  auth?: Readonly<
+    /* formatted property type */
+    MyAuth
+  >;
 };
 
 type InternalDataSettings = { data?: TypesData };

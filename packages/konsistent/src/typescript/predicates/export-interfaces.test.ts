@@ -439,4 +439,57 @@ describe("checkExportInterfaces", () => {
     });
     expect(result).toEqual([]);
   });
+
+  it("ignores formatting whitespace and comments in extend and allowOmissions target types", () => {
+    const result = checkExportInterfaces({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          extend: { allowOmissions: true, type: "Provider<string, number>" },
+          name: "MyInterface",
+        },
+        {
+          extend: "Ns.BaseInterface",
+          name: "QualifiedInterface",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        exports: [
+          {
+            isType: true,
+            kind: "interface",
+            name: "MyInterface",
+            pos: { column: 1, line: 1 },
+          },
+          {
+            isType: true,
+            kind: "interface",
+            name: "QualifiedInterface",
+            pos: { column: 1, line: 5 },
+          },
+        ],
+        interfaces: [
+          {
+            extends: [
+              {
+                name: "Omit",
+                typeArguments: [
+                  "Provider<\n  /* formatted type arg */\n  string,\n  number\n>",
+                  '"id"',
+                ],
+              },
+            ],
+            name: "MyInterface",
+            pos: { column: 1, line: 1 },
+          },
+          {
+            extends: [{ name: "Ns.\n  BaseInterface", typeArguments: [] }],
+            name: "QualifiedInterface",
+            pos: { column: 1, line: 5 },
+          },
+        ],
+      }),
+    });
+    expect(result).toEqual([]);
+  });
 });

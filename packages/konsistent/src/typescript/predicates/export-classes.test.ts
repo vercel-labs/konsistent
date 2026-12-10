@@ -427,4 +427,36 @@ describe("checkExportClasses", () => {
     });
     expect(result).toEqual([]);
   });
+
+  it("ignores formatting whitespace and comments in qualified extend and implement types", () => {
+    const result = checkExportClasses({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          extend: "Ns.BaseClass",
+          implement: ["Ns.Serializable"],
+          name: "MyClass",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        classes: [
+          {
+            extends: "Ns.\n  /* base */\n  BaseClass",
+            implements: ["Ns.\n  Serializable"],
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+        exports: [
+          {
+            isType: false,
+            kind: "class",
+            name: "MyClass",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+      }),
+    });
+    expect(result).toEqual([]);
+  });
 });

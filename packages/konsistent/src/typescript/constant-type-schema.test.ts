@@ -180,11 +180,17 @@ describe("constant type schemas", () => {
     ).toBe(true);
   });
 
-  it("compares array item type references exactly", () => {
+  it("ignores formatting whitespace in array item type references", () => {
     expect(
       matches({
         schema: { items: "Readonly<MyType>", type: "array" },
         type: "Array<Readonly< MyType >>",
+      })
+    ).toBe(true);
+    expect(
+      matches({
+        schema: { items: "Readonly<MyType>", type: "array" },
+        type: "Array<Readonly<OtherType>>",
       })
     ).toBe(false);
   });
@@ -223,7 +229,7 @@ describe("constant type schemas", () => {
     ).toBe(true);
   });
 
-  it("compares object property type references exactly", () => {
+  it("ignores formatting whitespace in object property type references", () => {
     expect(
       matches({
         schema: {
@@ -232,6 +238,16 @@ describe("constant type schemas", () => {
           type: "object",
         },
         type: "{ auth: Readonly< MyAuth > }",
+      })
+    ).toBe(true);
+    expect(
+      matches({
+        schema: {
+          properties: { auth: "Readonly<MyAuth>" },
+          required: ["auth"],
+          type: "object",
+        },
+        type: "{ auth: Readonly<OtherAuth> }",
       })
     ).toBe(false);
   });
@@ -409,6 +425,61 @@ describe("type definition schemas", () => {
       source: "type Settings = { auth: Readonly<MyAuth> }",
     });
     expect(result).toEqual({ matches: true });
+  });
+
+  it("ignores formatting whitespace and comments in schema property and array item type references", () => {
+    expect(
+      matchDefinition({
+        name: "Settings",
+        schema: {
+          properties: {
+            auth: "Readonly<MyAuth>",
+            map: "Record<string, MyValue>",
+          },
+          required: ["auth", "map"],
+          type: "object",
+        },
+        source: `type Settings = {
+          auth: Readonly<
+            /* formatted inner type */
+            MyAuth
+          >;
+          map: Record<
+            string,
+            MyValue
+          >;
+        }`,
+      })
+    ).toEqual({ matches: true });
+
+    expect(
+      matches({
+        schema: {
+          items: "Readonly<MyAuth>",
+          type: "array",
+        },
+        type: `ReadonlyArray<
+          Readonly<
+            /* formatted array item */
+            MyAuth
+          >
+        >`,
+      })
+    ).toBe(true);
+
+    expect(
+      matches({
+        schema: {
+          items: "Readonly<MyAuth>",
+          type: "array",
+        },
+        type: `ReadonlyArray<
+          Readonly<
+            OtherAuth
+          >
+        >`,
+      })
+    ).toBe(false);
   });
 
   it.each([

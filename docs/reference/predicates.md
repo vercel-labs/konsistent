@@ -542,9 +542,9 @@ Assert interface exports. Optionally validate the `extends` clause.
 | Field | Type | Description |
 | --- | --- | --- |
 | `name` | string | The interface name. Templates allowed. |
-| `extend` | string \| `{ type, allowOmissions? }` | Optional. Base interface the interface must extend. |
+| `extend` | string \| `{ type, allowOmissions? }` | Optional. Base interface the interface must extend, ignoring formatting whitespace and comments. |
 
-When `extend` is the object form with `allowOmissions: true`, the interface satisfies the rule even if it extends a generic variant or partial of the base type — useful when implementations omit optional members.
+When `extend` is the object form with `allowOmissions: true`, the interface satisfies the rule even if it extends a generic variant or partial of the base type — useful when implementations omit optional members. Both `extend` and `allowOmissions` target type comparisons ignore formatting whitespace and comments.
 
 ### `exportClasses`
 
@@ -565,8 +565,8 @@ Assert class exports. Optionally validate `extends` and `implements` clauses.
 | Field | Type | Description |
 | --- | --- | --- |
 | `name` | string | The class name. Templates allowed. |
-| `extend` | string \| `{ type, allowOmissions? }` | Optional. Base class the class must extend. |
-| `implement` | array of (string \| `{ type, allowOmissions? }`) | Optional. Interfaces the class must implement. |
+| `extend` | string \| `{ type, allowOmissions? }` | Optional. Base class the class must extend, ignoring formatting whitespace and comments. |
+| `implement` | array of (string \| `{ type, allowOmissions? }`) | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
 
 `allowOmissions` works the same as in `exportInterfaces` — relax the contract when the class extends or implements a generic variant.
 

@@ -46,4 +46,25 @@ describe("checkDeclareClasses", () => {
       'Class "Thing" must implement "Serializable"'
     );
   });
+
+  it("ignores formatting whitespace and comments in qualified extend and implement types", () => {
+    const result = checkDeclareClasses({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          extend: "Ns.BaseThing",
+          implement: ["Ns.Serializable"],
+          name: "Thing",
+        },
+      ],
+      fileStructure: parseSource({
+        source: `class Thing
+          extends Ns.
+            BaseThing
+          implements Ns.
+            Serializable {}`,
+      }),
+    });
+    expect(result).toEqual([]);
+  });
 });

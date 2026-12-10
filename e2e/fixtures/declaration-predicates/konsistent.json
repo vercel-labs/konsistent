@@ -19,12 +19,26 @@
             "returnValueOfType": "Promise<LocalResult | null>"
           }
         ],
-        "declareInterfaces": [{ "name": "LocalInterface", "extend": "BaseInterface" }],
+        "declareInterfaces": [
+          { "name": "LocalInterface", "extend": "BaseInterface" },
+          {
+            "name": "OmittedLocalInterface",
+            "extend": {
+              "type": "GenericBase<string, number>",
+              "allowOmissions": true
+            }
+          }
+        ],
         "declareClasses": [
           {
             "name": "LocalClass",
             "extend": "BaseClass",
             "implement": ["Serializable"]
+          },
+          {
+            "name": "QualifiedLocalClass",
+            "extend": "Ns.BaseClass",
+            "implement": ["Ns.Serializable"]
           }
         ]
       }

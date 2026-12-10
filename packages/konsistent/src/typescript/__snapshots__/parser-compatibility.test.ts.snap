@@ -8255,19 +8255,19 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "line": 5
         },
         "typeInfo": {
-          "itemType": "Readonly<MyAuth>",
+          "itemType": "Readonly<\\n    /* formatted array item */\\n    MyAuth\\n  >",
           "kind": "array"
         },
         "typeName": {
           "baseName": "ReadonlyArray",
-          "text": "ReadonlyArray<Readonly<MyAuth>>"
+          "text": "ReadonlyArray<\\n  Readonly<\\n    /* formatted array item */\\n    MyAuth\\n  >\\n>"
         }
       },
       {
         "name": "localSettings",
         "pos": {
           "column": 1,
-          "line": 6
+          "line": 11
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -8281,7 +8281,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "settings",
         "pos": {
           "column": 1,
-          "line": 8
+          "line": 13
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -8295,7 +8295,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "mode",
         "pos": {
           "column": 1,
-          "line": 11
+          "line": 16
         },
         "typeInfo": {
           "kind": "enum",
@@ -8314,7 +8314,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "tags",
         "pos": {
           "column": 1,
-          "line": 12
+          "line": 17
         },
         "typeInfo": {
           "itemType": "string",
@@ -8329,7 +8329,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "options",
         "pos": {
           "column": 1,
-          "line": 13
+          "line": 18
         },
         "typeInfo": {
           "kind": "object",
@@ -8354,7 +8354,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "optionalOptions",
         "pos": {
           "column": 1,
-          "line": 16
+          "line": 21
         },
         "typeInfo": {
           "kind": "object",
@@ -8374,7 +8374,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "authSettings",
         "pos": {
           "column": 1,
-          "line": 17
+          "line": 22
         },
         "typeInfo": {
           "kind": "object",
@@ -8382,7 +8382,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
             {
               "name": "auth",
               "optional": false,
-              "type": "Readonly<MyAuth>"
+              "type": "Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >"
             },
             {
               "name": "modelId",
@@ -8392,8 +8392,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           ]
         },
         "typeName": {
-          "baseName": "{\\n  auth: Readonly<MyAuth>;\\n  modelId: string;\\n}",
-          "text": "{\\n  auth: Readonly<MyAuth>;\\n  modelId: string;\\n}"
+          "baseName": "{\\n  auth: Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >;\\n  modelId: string;\\n}",
+          "text": "{\\n  auth: Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >;\\n  modelId: string;\\n}"
         }
       }
     ],
@@ -8445,7 +8445,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "localSettings",
         "pos": {
           "column": 7,
-          "line": 6
+          "line": 11
         }
       },
       {
@@ -8455,7 +8455,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "settings",
         "pos": {
           "column": 14,
-          "line": 8
+          "line": 13
         }
       },
       {
@@ -8465,7 +8465,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "mode",
         "pos": {
           "column": 14,
-          "line": 11
+          "line": 16
         }
       },
       {
@@ -8475,7 +8475,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "tags",
         "pos": {
           "column": 14,
-          "line": 12
+          "line": 17
         }
       },
       {
@@ -8485,7 +8485,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "options",
         "pos": {
           "column": 14,
-          "line": 13
+          "line": 18
         }
       },
       {
@@ -8495,7 +8495,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "optionalOptions",
         "pos": {
           "column": 14,
-          "line": 16
+          "line": 21
         }
       },
       {
@@ -8505,7 +8505,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "authSettings",
         "pos": {
           "column": 14,
-          "line": 17
+          "line": 22
         }
       }
     ],
@@ -8517,7 +8517,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "settings",
         "pos": {
           "column": 1,
-          "line": 8
+          "line": 13
         }
       },
       {
@@ -8526,7 +8526,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "mode",
         "pos": {
           "column": 1,
-          "line": 11
+          "line": 16
         }
       },
       {
@@ -8535,7 +8535,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "tags",
         "pos": {
           "column": 1,
-          "line": 12
+          "line": 17
         }
       },
       {
@@ -8544,7 +8544,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "options",
         "pos": {
           "column": 1,
-          "line": 13
+          "line": 18
         }
       },
       {
@@ -8553,7 +8553,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "optionalOptions",
         "pos": {
           "column": 1,
-          "line": 16
+          "line": 21
         }
       },
       {
@@ -8562,7 +8562,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "authSettings",
         "pos": {
           "column": 1,
-          "line": 17
+          "line": 22
         }
       }
     ],
@@ -8604,28 +8604,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 6
-        }
-      },
-      {
-        "kind": "declaration",
-        "pos": {
-          "column": 1,
-          "line": 8
-        }
-      },
-      {
-        "kind": "declaration",
-        "pos": {
-          "column": 1,
           "line": 11
-        }
-      },
-      {
-        "kind": "declaration",
-        "pos": {
-          "column": 1,
-          "line": 12
         }
       },
       {
@@ -8647,6 +8626,27 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 17
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 18
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 21
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 22
         }
       }
     ],
@@ -9474,7 +9474,18 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "LocalClass",
         "pos": {
           "column": 1,
-          "line": 29
+          "line": 50
+        }
+      },
+      {
+        "extends": "Ns.\\n    BaseClass",
+        "implements": [
+          "Ns.\\n    Serializable"
+        ],
+        "name": "QualifiedLocalClass",
+        "pos": {
+          "column": 1,
+          "line": 52
         }
       }
     ],
@@ -9591,11 +9602,41 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
       {
         "isDefaultExport": false,
         "isExported": false,
+        "kind": "interface",
+        "name": "GenericBase",
+        "pos": {
+          "column": 11,
+          "line": 29
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "interface",
+        "name": "OmittedLocalInterface",
+        "pos": {
+          "column": 11,
+          "line": 35
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
         "kind": "class",
         "name": "LocalClass",
         "pos": {
           "column": 7,
-          "line": 29
+          "line": 50
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "QualifiedLocalClass",
+        "pos": {
+          "column": 7,
+          "line": 52
         }
       }
     ],
@@ -9709,6 +9750,53 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "typeInfo": {
           "kind": "unsupported"
         }
+      },
+      {
+        "extends": [],
+        "name": "GenericBase",
+        "pos": {
+          "column": 1,
+          "line": 29
+        },
+        "typeInfo": {
+          "kind": "object",
+          "properties": [
+            {
+              "name": "a",
+              "optional": false,
+              "type": "A"
+            },
+            {
+              "name": "b",
+              "optional": false,
+              "type": "B"
+            },
+            {
+              "name": "id",
+              "optional": false,
+              "type": "string"
+            }
+          ]
+        }
+      },
+      {
+        "extends": [
+          {
+            "name": "Omit",
+            "typeArguments": [
+              "GenericBase<\\n      /* formatted type argument */\\n      string,\\n      number\\n    >",
+              "\\"id\\""
+            ]
+          }
+        ],
+        "name": "OmittedLocalInterface",
+        "pos": {
+          "column": 1,
+          "line": 35
+        },
+        "typeInfo": {
+          "kind": "unsupported"
+        }
       }
     ],
     "namedExportSymbols": [],
@@ -9788,6 +9876,34 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 29
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 35
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 45
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 50
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 52
         }
       }
     ],
@@ -25177,7 +25293,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "InternalDataSettings",
         "pos": {
           "column": 6,
-          "line": 11
+          "line": 14
         }
       },
       {
@@ -25187,7 +25303,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "InternalReference",
         "pos": {
           "column": 6,
-          "line": 12
+          "line": 15
         }
       },
       {
@@ -25197,7 +25313,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "InternalNetworkOptions",
         "pos": {
           "column": 6,
-          "line": 13
+          "line": 16
         }
       },
       {
@@ -25207,7 +25323,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleSettings",
         "pos": {
           "column": 13,
-          "line": 19
+          "line": 22
         }
       },
       {
@@ -25217,7 +25333,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleReference",
         "pos": {
           "column": 13,
-          "line": 24
+          "line": 27
         }
       },
       {
@@ -25227,7 +25343,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleNetworkOptions",
         "pos": {
           "column": 13,
-          "line": 25
+          "line": 28
         }
       }
     ],
@@ -25239,7 +25355,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleSettings",
         "pos": {
           "column": 1,
-          "line": 19
+          "line": 22
         }
       },
       {
@@ -25248,7 +25364,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleReference",
         "pos": {
           "column": 1,
-          "line": 24
+          "line": 27
         }
       },
       {
@@ -25257,7 +25373,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleNetworkOptions",
         "pos": {
           "column": 1,
-          "line": 25
+          "line": 28
         }
       }
     ],
@@ -25306,42 +25422,42 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 11
+          "line": 14
         }
       },
       {
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 12
+          "line": 15
         }
       },
       {
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 13
+          "line": 16
         }
       },
       {
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 19
+          "line": 22
         }
       },
       {
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 24
+          "line": 27
         }
       },
       {
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 25
+          "line": 28
         }
       }
     ],
@@ -25440,20 +25556,20 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
             {
               "name": "auth",
               "optional": true,
-              "type": "Readonly<MyAuth>"
+              "type": "Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >"
             }
           ]
         },
         "typeName": {
-          "baseName": "{\\n  enabled?: boolean;\\n  auth?: Readonly<MyAuth>;\\n}",
-          "text": "{\\n  enabled?: boolean;\\n  auth?: Readonly<MyAuth>;\\n}"
+          "baseName": "{\\n  enabled?: boolean;\\n  auth?: Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >;\\n}",
+          "text": "{\\n  enabled?: boolean;\\n  auth?: Readonly<\\n    /* formatted property type */\\n    MyAuth\\n  >;\\n}"
         }
       },
       {
         "name": "InternalDataSettings",
         "pos": {
           "column": 1,
-          "line": 11
+          "line": 14
         },
         "typeInfo": {
           "kind": "object",
@@ -25474,7 +25590,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "InternalReference",
         "pos": {
           "column": 1,
-          "line": 12
+          "line": 15
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -25488,7 +25604,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "InternalNetworkOptions",
         "pos": {
           "column": 1,
-          "line": 13
+          "line": 16
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -25502,7 +25618,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleSettings",
         "pos": {
           "column": 1,
-          "line": 19
+          "line": 22
         },
         "typeInfo": {
           "kind": "object",
@@ -25532,7 +25648,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleReference",
         "pos": {
           "column": 1,
-          "line": 24
+          "line": 27
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -25546,7 +25662,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "ModuleNetworkOptions",
         "pos": {
           "column": 1,
-          "line": 25
+          "line": 28
         },
         "typeInfo": {
           "kind": "unsupported"
