@@ -16,10 +16,10 @@ For any of those cases, the consumer adds one entry to `conventionSources` and r
 
 `conventionSources` is a top-level field in `konsistent.json`. Each key is a local **vendor prefix** (matches `[a-z0-9-]+`); each value is auto-detected as either a path or an npm specifier:
 
-| Value starts with | Interpretation |
-| --- | --- |
-| `.` or `/` | Relative path to a JSON file. Resolved against the config file's directory (not `process.cwd()`). |
-| Anything else | npm package name. Resolved via the package's `exports["./konsistent"]` condition. |
+| Value starts with | Interpretation                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| `.` or `/`        | Relative path to a JSON file. Resolved against the config file's directory (not `process.cwd()`). |
+| Anything else     | npm package name. Resolved via the package's `exports["./konsistent"]` condition.                 |
 
 The vendor prefix is local to your config — you can bind any prefix to any source. Two configs in the same monorepo can pick different prefixes for the same upstream package without conflict.
 
@@ -51,9 +51,7 @@ A bare string `"<vendor>/<name>"` inlines the named reusable convention as-is. T
   "conventionSources": {
     "common": "@konsistent/common-conventions"
   },
-  "conventions": [
-    "common/package-dir-must-have-readme-file"
-  ]
+  "conventions": ["common/package-dir-must-have-readme-file"]
 }
 ```
 
@@ -150,12 +148,12 @@ Override merge follows the same rules as the top-level `use` form: arrays and co
 
 When you write `{ use: "<vendor>/<name>", ...overrides }`, `konsistent` deep-merges your overrides on top of the reusable convention with these rules:
 
-| Field kind | Rule |
-| --- | --- |
-| Plain object (e.g. `must`, `mustNot`, nested predicate definitions) | Recursive deep-merge. Keys you supply replace the inherited value; keys you omit pass through. |
-| `if` or `ifNot` predicate object or condition set | The complete use-site condition replaces the corresponding inherited condition, including its operator. The two fields remain independent, and condition properties are never combined. |
-| Array (e.g. `paths`, `excludeFiles`, predicate lists like `haveFiles`, `declareFunctions`, `exportValues`, `exportFunctions`) | Your array fully replaces the inherited array. Use `"excludeFiles": []` to clear an inherited list. |
-| Primitive (e.g. `severity`, `description`) | Your value replaces the inherited value. |
+| Field kind                                                                                                                    | Rule                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plain object (e.g. `must`, `mustNot`, nested predicate definitions)                                                           | Recursive deep-merge. Keys you supply replace the inherited value; keys you omit pass through.                                                                                          |
+| `if` or `ifNot` predicate object or condition set                                                                             | The complete use-site condition replaces the corresponding inherited condition, including its operator. The two fields remain independent, and condition properties are never combined. |
+| Array (e.g. `paths`, `excludeFiles`, predicate lists like `haveFiles`, `declareFunctions`, `exportValues`, `exportFunctions`) | Your array fully replaces the inherited array. Use `"excludeFiles": []` to clear an inherited list.                                                                                     |
+| Primitive (e.g. `severity`, `description`)                                                                                    | Your value replaces the inherited value.                                                                                                                                                |
 
 Arrays replace rather than concatenate so you can subtract from a shared convention, not just append. If you want to extend an inherited array, copy it into your override and add to it.
 
@@ -220,20 +218,20 @@ After expansion, `konsistent` walks every string inside each merged convention's
 
 All errors below are returned from `loadConfig()` as `{ success: false, error }` and surfaced by the CLI before any scanning starts.
 
-| Condition | Error string | What to do |
-| --- | --- | --- |
-| Unknown vendor prefix | `Unknown convention source "<prefix>" referenced in conventions[<i>]. Declare it in conventionSources or fix the typo.` | Add an entry to `conventionSources`, or correct the prefix in the reference. |
-| Unknown convention name within a source | `No convention "<name>" in source "<prefix>". The package exports: <list>.` | Pick one of the listed names, or check that you depend on the right version of the source package. |
-| String-form reference to a paths-less convention | `Convention "<prefix>/<name>" cannot be referenced by string; it has no "paths". Use { use: "<prefix>/<name>", paths: [...] } form.` | Switch to the `use` form and supply `paths` for your project. |
-| `use` reference with no `paths` on either side | `Convention "<prefix>/<name>" referenced in conventions[<i>] has no "paths". Either the reusable convention must declare paths, or the override must supply paths.` | Add `paths` to your override. |
-| Path source unreadable | `Convention source "<prefix>" → "<value>": could not read file at <path>.` | Check the path exists and is readable. |
-| Path source malformed JSON | `Convention source "<prefix>" → "<value>": malformed JSON at <path>.` | Fix the JSON or rebuild the source artifact. |
-| npm source not installed | `Convention source "<prefix>" → "<specifier>": could not resolve npm package "<specifier>". The package may not be installed under the consumer's project.` | Install the package as a dependency. |
-| npm source missing exports condition | `Convention source "<prefix>" → "<specifier>": package does not declare an exports["./konsistent"] entry.` | The source package isn't a reusable-convention package; check the spelling or pick a different source. |
-| Reusable-convention package fails schema validation | `Convention source "<prefix>" → "<specifier>": invalid reusable-convention package at <path>: <issues>` | The author shipped an invalid package; report upstream. |
-| Empty source value | `Convention source "<prefix>" has empty value.` | Supply a path or npm specifier. |
-| Placeholder used in `if`, `ifNot`, `must`, or `mustNot` but not declared in `paths` or `placeholders` | `Convention "<identifier>" references "${<placeholder>}" in <key>, but neither paths nor placeholders declare "{<placeholder>}".` | Either declare the placeholder in `paths` or `placeholders`, or remove the unresolved template. |
-| `use` inside `must[]` points at a reusable that declares `paths`/`severity` | `Convention "<prefix>/<name>" referenced in conventions[<i>].must[<j>] declares top-level-only field(s) "<field>". Such conventions can only be referenced at the top level of conventions[]. Either remove the field(s) from the source convention, or move the reference out of must[].` | Drop `paths`/`severity` from the reusable, or reference it directly from `conventions[]`. |
+| Condition                                                                                             | Error string                                                                                                                                                                                                                                                                               | What to do                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Unknown vendor prefix                                                                                 | `Unknown convention source "<prefix>" referenced in conventions[<i>]. Declare it in conventionSources or fix the typo.`                                                                                                                                                                    | Add an entry to `conventionSources`, or correct the prefix in the reference.                           |
+| Unknown convention name within a source                                                               | `No convention "<name>" in source "<prefix>". The package exports: <list>.`                                                                                                                                                                                                                | Pick one of the listed names, or check that you depend on the right version of the source package.     |
+| String-form reference to a paths-less convention                                                      | `Convention "<prefix>/<name>" cannot be referenced by string; it has no "paths". Use { use: "<prefix>/<name>", paths: [...] } form.`                                                                                                                                                       | Switch to the `use` form and supply `paths` for your project.                                          |
+| `use` reference with no `paths` on either side                                                        | `Convention "<prefix>/<name>" referenced in conventions[<i>] has no "paths". Either the reusable convention must declare paths, or the override must supply paths.`                                                                                                                        | Add `paths` to your override.                                                                          |
+| Path source unreadable                                                                                | `Convention source "<prefix>" → "<value>": could not read file at <path>.`                                                                                                                                                                                                                 | Check the path exists and is readable.                                                                 |
+| Path source malformed JSON                                                                            | `Convention source "<prefix>" → "<value>": malformed JSON at <path>.`                                                                                                                                                                                                                      | Fix the JSON or rebuild the source artifact.                                                           |
+| npm source not installed                                                                              | `Convention source "<prefix>" → "<specifier>": could not resolve npm package "<specifier>". The package may not be installed under the consumer's project.`                                                                                                                                | Install the package as a dependency.                                                                   |
+| npm source missing exports condition                                                                  | `Convention source "<prefix>" → "<specifier>": package does not declare an exports["./konsistent"] entry.`                                                                                                                                                                                 | The source package isn't a reusable-convention package; check the spelling or pick a different source. |
+| Reusable-convention package fails schema validation                                                   | `Convention source "<prefix>" → "<specifier>": invalid reusable-convention package at <path>: <issues>`                                                                                                                                                                                    | The author shipped an invalid package; report upstream.                                                |
+| Empty source value                                                                                    | `Convention source "<prefix>" has empty value.`                                                                                                                                                                                                                                            | Supply a path or npm specifier.                                                                        |
+| Placeholder used in `if`, `ifNot`, `must`, or `mustNot` but not declared in `paths` or `placeholders` | `Convention "<identifier>" references "${<placeholder>}" in <key>, but neither paths nor placeholders declare "{<placeholder>}".`                                                                                                                                                          | Either declare the placeholder in `paths` or `placeholders`, or remove the unresolved template.        |
+| `use` inside `must[]` points at a reusable that declares `paths`/`severity`                           | `Convention "<prefix>/<name>" referenced in conventions[<i>].must[<j>] declares top-level-only field(s) "<field>". Such conventions can only be referenced at the top level of conventions[]. Either remove the field(s) from the source convention, or move the reference out of must[].` | Drop `paths`/`severity` from the reusable, or reference it directly from `conventions[]`.              |
 
 `<identifier>` in the placeholder error is the convention's `name`, the `<vendor>/<name>` reference, or `conventions[<i>]` — whichever was available.
 

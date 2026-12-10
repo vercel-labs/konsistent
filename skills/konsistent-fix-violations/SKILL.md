@@ -66,25 +66,28 @@ Aggregate the violations by `conventionName` (and optionally `predicateName`). C
 
 A rule is "high-count" when it has roughly **5+ violations** OR represents **more than half** of the violating files for that rule's path pattern. Use judgment — a rule with 4 violations across 4 files where the path pattern only matches 5 files is also high-count.
 
-Why this matters: a rule with 1–2 violations almost always means the *code* is the outlier. A rule with many violations often means the *rule* itself encodes a convention the codebase has not actually adopted — fixing the code without questioning the rule produces churn and may overwrite the team's real convention.
+Why this matters: a rule with 1–2 violations almost always means the _code_ is the outlier. A rule with many violations often means the _rule_ itself encodes a convention the codebase has not actually adopted — fixing the code without questioning the rule produces churn and may overwrite the team's real convention.
 
 ## 3. Ask the user: rule vs. code
 
 For **each high-count rule**, explicitly ask the user to choose. Use the AskUserQuestion tool with concrete options. Do not infer — the user owns this decision.
 
 Frame the question with:
+
 - The rule's name / description / what it enforces.
-- **The codebase distribution** — count how many of the *matched* files conform vs. violate, and report the split (e.g. "12 of 25 matched packages use pattern A; 13 use pattern B — codebase is roughly 50/50"). This framing dramatically improves the user's ability to decide.
+- **The codebase distribution** — count how many of the _matched_ files conform vs. violate, and report the split (e.g. "12 of 25 matched packages use pattern A; 13 use pattern B — codebase is roughly 50/50"). This framing dramatically improves the user's ability to decide.
 - A short summary of what convention the violating files actually follow (read 2–3 of them — what naming/structure pattern do they share?).
 - A few representative examples (file paths or symbol names from each pattern).
 
 Offer at minimum these options:
+
 - **Keep the rule, fix the code** — code is the outlier; proceed to fix violations.
 - **Change the rule to match what the code does** — the violating pattern is the real convention; update `konsistent.json`.
 - **Remove the rule** — the convention isn't worth enforcing.
 - **Other** (free-text — e.g. relax to `severity: warning`, narrow the path pattern, add an exception via path negation).
 
 **Surface meaningful sub-options** when "change the rule" admits more than one specific shape. Don't collapse them. Examples of sub-options worth presenting:
+
 - File-naming variants: `${name}-options.ts` vs `${name}-model-options.ts`.
 - A **hybrid** rule that splits by a sub-pattern (e.g. "single-word providers ending in `ai` use flat-case; everything else uses camelCase") — this is encodable via `kebabToCamelMap` / `kebabToPascalMap` overrides or `placeholderSatisfies` constraints.
 - Mixed-severity (`error` for the must-have, `warning` for the nice-to-have).
@@ -137,6 +140,7 @@ The full per-predicate rubric (haveType, haveFiles, export/exportConstants, expo
 ## 7. Surface non-trivial violations
 
 Compile the non-trivial violations into a clear list. For each, include:
+
 - File path and rule.
 - The violation message.
 - A one-line note on why it is non-trivial (e.g. "type `FooConfig` does not exist anywhere in the repo", "would require splitting the existing class").
@@ -197,6 +201,7 @@ When done, re-run the CLI:
 ```
 
 Report:
+
 - Violations resolved.
 - Violations remaining (deferred + any new ones introduced).
 - If new violations appeared, investigate before declaring complete.
@@ -213,7 +218,7 @@ pnpm check
 
 ## Important guardrails
 
-- **Never** edit `konsistent.json` to silence violations *after* step 4 without going back through step 3. The point of the rule-vs-code decision is to make it deliberate.
+- **Never** edit `konsistent.json` to silence violations _after_ step 4 without going back through step 3. The point of the rule-vs-code decision is to make it deliberate.
 - **Never** skip the confirmation gate at step 5. Even when there are zero high-count rules and no config changes, ask before mass-editing code.
 - **Never** classify a violation as trivial just because the message looks short. Read the file first; verify the target symbol/type/file actually exists.
 - When fixing renames, search for all references in the codebase and update them — do not leave dangling imports.

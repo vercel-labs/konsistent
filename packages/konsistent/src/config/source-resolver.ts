@@ -1,9 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join, resolve as resolvePath } from "node:path";
-import {
-  ReusableConventionsPackageV1Schema,
-  type ReusableConventionV1,
-} from "@konsistent/convention";
+import type { ReusableConventionV1 } from "@konsistent/convention";
+import { ReusableConventionsPackageV1Schema } from "@konsistent/convention";
 import { exports as resolveExportsField } from "resolve.exports";
 import {
   classifySource,

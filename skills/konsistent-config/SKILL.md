@@ -72,7 +72,9 @@ Consider conventions between related files as well, not only within a single fil
 Do not write the configuration until you have recorded the evidence for each candidate convention. For every candidate:
 
 1. Define the complete relevant cohort, such as all sibling packages, adapters, routes, or barrel files. Consider conventions between related files as well, not only within a single file.
-  - For example, use the `haveFiles` predicate to ensure a specific other file exists based on the matched file, and use `for.files` to enforce conventions within specific other related files based on the matched file.
+
+- For example, use the `haveFiles` predicate to ensure a specific other file exists based on the matched file, and use `for.files` to enforce conventions within specific other related files based on the matched file.
+
 2. Count the total cohort, the conforming instances, and the nonconforming instances. Always include the denominator; a few matching examples alone do not establish dominance.
 3. Search for counterexamples as deliberately as you search for supporting examples. Inspect representative conforming and nonconforming instances.
 4. Compare competing patterns. By default, a candidate is dominant only when it occurs at least three times and accounts for at least two-thirds of the relevant cohort.
@@ -81,10 +83,10 @@ Do not write the configuration until you have recorded the evidence for each can
 
 Use an evidence table while exploring:
 
-| Candidate convention | Cohort | Follows | Violates | Competing patterns | Decision |
-| --- | --- | ---: | ---: | --- | --- |
-| Every package has `src/index.ts` | 12 packages | 10 | 2 | None | Enforce |
-| Service files use the `-service` suffix | 9 service files | 5 | 4 | `-service` vs. `-svc` | Ambiguous; ask user |
+| Candidate convention                    | Cohort          | Follows | Violates | Competing patterns    | Decision            |
+| --------------------------------------- | --------------- | ------: | -------: | --------------------- | ------------------- |
+| Every package has `src/index.ts`        | 12 packages     |      10 |        2 | None                  | Enforce             |
+| Service files use the `-service` suffix | 9 service files |       5 |        4 | `-service` vs. `-svc` | Ambiguous; ask user |
 
 Do not invent conditions that make all competing variants valid. If the evidence is ambiguous, pause and ask the user which convention to enforce or whether to enforce none of them.
 

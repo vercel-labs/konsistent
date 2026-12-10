@@ -242,6 +242,7 @@ constructor calls such as `new Client()` do not match.
 ## Export predicates
 
 All export predicates accept an array of either:
+
 - A bare string (the expected export name), or
 - An object with a `name` field plus optional metadata.
 
@@ -267,11 +268,11 @@ Assert named value exports — anything that is not syntactically type-only. Fun
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The original local or re-exported name. Templates allowed. |
-| `alias` | string | Optional. Require a named export to expose the symbol under this name. Templates allowed. |
-| `from` | string | Optional. If set, the export must come from a re-export pointing at this module specifier. |
+| Field   | Type   | Description                                                                                |
+| ------- | ------ | ------------------------------------------------------------------------------------------ |
+| `name`  | string | The original local or re-exported name. Templates allowed.                                 |
+| `alias` | string | Optional. Require a named export to expose the symbol under this name. Templates allowed.  |
+| `from`  | string | Optional. If set, the export must come from a re-export pointing at this module specifier. |
 
 When `alias` is omitted, the public export name is ignored. For example,
 `{ "name": "createProvider" }` matches both `export { createProvider }` and
@@ -341,13 +342,13 @@ formatting whitespace and comments.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The original local or re-exported type name. Templates allowed. |
-| `alias` | string | Optional. Require a named type export to expose the type under this name. Templates allowed. |
-| `from` | string | Optional. Require a type re-export from this module specifier. |
-| `schema` | object | Optional. Validate a locally declared type definition. |
-| `type` | string | Optional. Require the exact syntax of a locally declared type alias, ignoring formatting whitespace and comments. Templates allowed. |
+| Field    | Type   | Description                                                                                                                          |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`   | string | The original local or re-exported type name. Templates allowed.                                                                      |
+| `alias`  | string | Optional. Require a named type export to expose the type under this name. Templates allowed.                                         |
+| `from`   | string | Optional. Require a type re-export from this module specifier.                                                                       |
+| `schema` | object | Optional. Validate a locally declared type definition.                                                                               |
+| `type`   | string | Optional. Require the exact syntax of a locally declared type alias, ignoring formatting whitespace and comments. Templates allowed. |
 
 `from`, `schema`, and `type` are mutually exclusive. Neither validation field
 resolves a type definition from another file. The `schema` field supports the
@@ -452,11 +453,11 @@ explicit type annotation.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The constant name. Templates allowed. |
-| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation. |
-| `type` | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed. |
+| Field    | Type   | Description                                                                                                             |
+| -------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `name`   | string | The constant name. Templates allowed.                                                                                   |
+| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation.                                     |
+| `type`   | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed. |
 
 `schema` and `type` are mutually exclusive. `exportConstants` checks locally
 declared constants and does not accept `from`. A constant can be exported where
@@ -508,11 +509,11 @@ Assert function exports. Optionally validate parameters and return type.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The function name. Templates allowed. |
+| Field                  | Type     | Description                                                                                                                                |
+| ---------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                 | string   | The function name. Templates allowed.                                                                                                      |
 | `receiveParamsOfTypes` | string[] | Optional. Ordered parameter types to enforce by index, ignoring formatting whitespace and comments. Extra function parameters are allowed. |
-| `returnValueOfType` | string | Optional. Type the return value must have, ignoring formatting whitespace and comments. |
+| `returnValueOfType`    | string   | Optional. Type the return value must have, ignoring formatting whitespace and comments.                                                    |
 
 The bare-string form (`"exportFunctions": ["myFunction"]`) checks existence only. Parameter and return type checks compare TypeScript type syntax while ignoring formatting whitespace and comments (and allow a bare generic base name such as `"Promise"` to match generic instantiations like `Promise<void>`). They do not resolve aliases or semantic type equivalence.
 
@@ -539,9 +540,9 @@ Assert interface exports. Optionally validate the `extends` clause.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The interface name. Templates allowed. |
+| Field    | Type                                  | Description                                                                                      |
+| -------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `name`   | string                                | The interface name. Templates allowed.                                                           |
 | `extend` | string \| `{ type, allowOmissions? }` | Optional. Base interface the interface must extend, ignoring formatting whitespace and comments. |
 
 When `extend` is the object form with `allowOmissions: true`, the interface satisfies the rule even if it extends a generic variant or partial of the base type — useful when implementations omit optional members. Both `extend` and `allowOmissions` target type comparisons ignore formatting whitespace and comments.
@@ -562,10 +563,10 @@ Assert class exports. Optionally validate `extends` and `implements` clauses.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The class name. Templates allowed. |
-| `extend` | string \| `{ type, allowOmissions? }` | Optional. Base class the class must extend, ignoring formatting whitespace and comments. |
+| Field       | Type                                             | Description                                                                                 |
+| ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `name`      | string                                           | The class name. Templates allowed.                                                          |
+| `extend`    | string \| `{ type, allowOmissions? }`            | Optional. Base class the class must extend, ignoring formatting whitespace and comments.    |
 | `implement` | array of (string \| `{ type, allowOmissions? }`) | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
 
 `allowOmissions` works the same as in `exportInterfaces` — relax the contract when the class extends or implements a generic variant.
@@ -586,11 +587,11 @@ Assert named value imports.
 }
 ```
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | The original imported name. Templates allowed. |
+| Field   | Type   | Description                                                                      |
+| ------- | ------ | -------------------------------------------------------------------------------- |
+| `name`  | string | The original imported name. Templates allowed.                                   |
 | `alias` | string | Optional. Require the named import to use this local binding. Templates allowed. |
-| `from` | string | Optional. Module specifier the import must come from. |
+| `from`  | string | Optional. Module specifier the import must come from.                            |
 
 When `alias` is omitted, the local binding is ignored. For example,
 `{ "name": "createClient" }` matches both `import { createClient }` and
@@ -785,13 +786,13 @@ A file passes when every top-level statement is one of:
 
 Every other top-level construct produces a diagnostic:
 
-| Violation kind | Example | Message |
-| --- | --- | --- |
-| `declaration` | `const x = 1;`, `function f() {}`, `class C {}`, `enum E {}`, `type T = ...`, `interface I {}` | `Barrel file must not contain declarations` |
-| `expression` | `doSomething();` | `Barrel file must not contain top-level expression statements` |
-| `default-expression` | `export default { a: 1 };`, `export default 42;` | `Barrel file default export must re-export an imported identifier` |
-| `named-export-local` | `const x = 1; export { x };` | `Barrel file must only re-export imported identifiers` |
-| `export-equals` | `export = x;` | <code>Barrel file must not use &#96;export =&#96;</code> |
+| Violation kind       | Example                                                                                        | Message                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `declaration`        | `const x = 1;`, `function f() {}`, `class C {}`, `enum E {}`, `type T = ...`, `interface I {}` | `Barrel file must not contain declarations`                        |
+| `expression`         | `doSomething();`                                                                               | `Barrel file must not contain top-level expression statements`     |
+| `default-expression` | `export default { a: 1 };`, `export default 42;`                                               | `Barrel file default export must re-export an imported identifier` |
+| `named-export-local` | `const x = 1; export { x };`                                                                   | `Barrel file must only re-export imported identifiers`             |
+| `export-equals`      | `export = x;`                                                                                  | <code>Barrel file must not use &#96;export =&#96;</code>           |
 
 The predicate takes a bare boolean (`true` enables, `false`/omitted disables). It does not enforce a filename — pair it with a `for` block or a `paths` pattern that targets the files you consider barrels.
 

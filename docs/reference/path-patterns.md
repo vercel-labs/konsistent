@@ -44,9 +44,7 @@ The same placeholder can appear in both the path and the predicate values:
 {
   "paths": "packages/{providerId}/src/${providerId}-provider.ts",
   "must": {
-    "exportInterfaces": [
-      { "name": "${providerId.toPascalCase()}Provider" }
-    ]
+    "exportInterfaces": [{ "name": "${providerId.toPascalCase()}Provider" }]
   }
 }
 ```
@@ -77,19 +75,19 @@ Values must match the same `[a-zA-Z0-9_-]+` charset as values extracted from pat
 
 Inside `${...}` template substitutions, methods transform the captured value:
 
-| Template | Input → output |
-| --- | --- |
-| `${name}` or `${name.toString()}` | raw value, e.g. `"my-thing"` |
-| `${name.toPascalCase()}` | `my-thing` → `MyThing` |
-| `${name.toCamelCase()}` | `my-thing` → `myThing` |
-| `${name.toKebabCase()}` | `MyThing` → `my-thing` |
-| `${name.toSnakeCase()}` | `MyThing` → `my_thing` |
-| `${name.toConstantCase()}` | `my-thing` → `MY_THING` (uppercase snake case) |
-| `${name.toFlatCase()}` | `my-thing` → `mything` |
-| `${name.toNthSegment(0)}` | `my-thing` → `my` (split by `-`, return nth segment) |
-| `${name.toNthSegmentPascalCase(1)}` | `my-thing` → `Thing` |
-| `${name.toNthSegmentCamelCase(1)}` | `my-thing` → `thing` |
-| `${name.extract(regex)}` | `openai` with `^([a-z]+)ai$` → `open` |
+| Template                            | Input → output                                       |
+| ----------------------------------- | ---------------------------------------------------- |
+| `${name}` or `${name.toString()}`   | raw value, e.g. `"my-thing"`                         |
+| `${name.toPascalCase()}`            | `my-thing` → `MyThing`                               |
+| `${name.toCamelCase()}`             | `my-thing` → `myThing`                               |
+| `${name.toKebabCase()}`             | `MyThing` → `my-thing`                               |
+| `${name.toSnakeCase()}`             | `MyThing` → `my_thing`                               |
+| `${name.toConstantCase()}`          | `my-thing` → `MY_THING` (uppercase snake case)       |
+| `${name.toFlatCase()}`              | `my-thing` → `mything`                               |
+| `${name.toNthSegment(0)}`           | `my-thing` → `my` (split by `-`, return nth segment) |
+| `${name.toNthSegmentPascalCase(1)}` | `my-thing` → `Thing`                                 |
+| `${name.toNthSegmentCamelCase(1)}`  | `my-thing` → `thing`                                 |
+| `${name.extract(regex)}`            | `openai` with `^([a-z]+)ai$` → `open`                |
 
 `extract` returns the first capture group when the regex has groups; otherwise it returns the full match. An empty string is returned when the regex does not match.
 The regex is compiled in Unicode (`u`) mode.
@@ -109,9 +107,7 @@ Templates work anywhere a string appears in `must` or `mustNot`:
     "exportFunctions": [
       {
         "name": "create${adapterName.toPascalCase()}Adapter",
-        "receiveParamsOfTypes": [
-          "${adapterName.toPascalCase()}AdapterConfig"
-        ],
+        "receiveParamsOfTypes": ["${adapterName.toPascalCase()}AdapterConfig"],
         "returnValueOfType": "${adapterName.toPascalCase()}Adapter"
       }
     ]

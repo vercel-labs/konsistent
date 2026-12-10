@@ -2,7 +2,8 @@ import { resolve } from "node:path";
 import type { Node, SourceFile } from "typescript/unstable/ast";
 import { createVirtualFileSystem } from "typescript/unstable/fs";
 import type { UpdateSnapshotParams } from "typescript/unstable/proto";
-import { API, type Diagnostic, type Snapshot } from "typescript/unstable/sync";
+import type { Diagnostic, Snapshot } from "typescript/unstable/sync";
+import { API } from "typescript/unstable/sync";
 import { normalizeSource } from "./source-normalization.js";
 import type { SourcePosition } from "./types.js";
 

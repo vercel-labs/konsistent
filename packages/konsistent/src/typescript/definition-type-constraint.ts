@@ -3,8 +3,8 @@ import type { PredicateContext } from "../core/context.js";
 import { findTypeDefinition } from "../core/declaration-utils.js";
 import type { Diagnostic, DiagnosticSeverity } from "../core/diagnostics.js";
 import { createDiagnostic } from "../core/diagnostics.js";
+import type { ConstantSchemaMatchResult } from "./constant-type-schema.js";
 import {
-  type ConstantSchemaMatchResult,
   matchConstantTypeSchema,
   matchTypeDefinitionSchema,
   matchTypeExpression,

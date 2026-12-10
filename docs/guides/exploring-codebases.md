@@ -24,6 +24,7 @@ ls modules/*/
 ```
 
 Look for:
+
 - Barrel files (`index.ts`) that appear in every entry.
 - Implementation files whose names follow the directory name (e.g. `packages/foo/src/foo-provider.ts`).
 - Supporting files like `README.md`, `package.json`, config files, test files, story files.
@@ -40,6 +41,7 @@ Open the barrel files (typically `index.ts`) across multiple parallel directorie
 - Do they export constants with fixed names? (e.g., every plugin exports `pluginId`.)
 
 For each export you find, classify it:
+
 - **Templated**: name derives from the directory/file name via a case transformation (these become `${placeholder.toPascalCase()}` etc.).
 - **Fixed**: same literal name everywhere (these become plain string values like `"activate"`).
 
@@ -52,6 +54,7 @@ grep -r "export class" adapters/
 ```
 
 Check:
+
 - Do class names follow a pattern based on the directory or file name? (e.g., `FooAdapter`, `BarAdapter`.)
 - Do they extend a common base class? (e.g., `extends BaseAdapter`.)
 - Do they implement common interfaces? (e.g., `implements Connectable`.)
@@ -146,6 +149,7 @@ Use this as a systematic walkthrough:
 ## Translate findings into `konsistent.json`
 
 For every pattern you identify:
+
 - Path → glob with placeholders for the parts that vary.
 - Required files → `haveFiles`.
 - Local declarations → `declareTypes`, `declareConstants`, `declareFunctions`, `declareInterfaces`, `declareClasses`.

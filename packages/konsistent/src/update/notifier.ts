@@ -1,14 +1,11 @@
 import pc from "picocolors";
-import {
-  isCacheStale,
-  readCache,
-  type UpdateCache,
-  writeCache,
-} from "./cache.js";
+import type { UpdateCache } from "./cache.js";
+import { isCacheStale, readCache, writeCache } from "./cache.js";
 import { detectPackageManager, isMonorepo } from "./package-manager.js";
 import { PACKAGE_NAME } from "./package-name.js";
 import { promptYesNo } from "./prompt.js";
-import { fetchLatestRelease, type LatestRelease } from "./registry.js";
+import type { LatestRelease } from "./registry.js";
+import { fetchLatestRelease } from "./registry.js";
 import { isReleaseOldEnough, readMinimumReleaseAgeMs } from "./release-age.js";
 import {
   canAutoUpdate,

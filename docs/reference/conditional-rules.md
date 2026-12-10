@@ -23,12 +23,12 @@ This top-level form is specific to reusable-convention references; hand-written 
 
 `if` and `ifNot` accept the same single-predicate objects and condition sets. Both use the same predicate evaluator. `ifNot` reverses each predicate's result before combining results, rather than reversing the combined result. Adding support for a predicate automatically makes it available through both fields.
 
-| Fields present | The rule runs when |
-| --- | --- |
-| neither | Always. |
-| `if` | The positive gate passes. |
-| `ifNot` | The negative gate passes. |
-| both | Both gates pass independently. |
+| Fields present | The rule runs when             |
+| -------------- | ------------------------------ |
+| neither        | Always.                        |
+| `if`           | The positive gate passes.      |
+| `ifNot`        | The negative gate passes.      |
+| both           | Both gates pass independently. |
 
 ## Condition sets
 
@@ -40,10 +40,7 @@ To combine predicates inside one gate, use a nonempty `conditions` array and an 
   "must": [
     {
       "if": {
-        "conditions": [
-          { "hasFile": "index.ts" },
-          { "hasDirectory": "tests" }
-        ]
+        "conditions": [{ "hasFile": "index.ts" }, { "hasDirectory": "tests" }]
       },
       "ifNot": {
         "operator": "or",
@@ -60,12 +57,12 @@ To combine predicates inside one gate, use a nonempty `conditions` array and an 
 
 This block runs when `index.ts` and the `tests` directory exist, and at least one of `skip-tests.ts` or `legacy.ts` is absent.
 
-| Field | Operator | Gate passes when |
-| --- | --- | --- |
-| `if` | `and` (default) | Every predicate is true. |
-| `if` | `or` | At least one predicate is true. |
-| `ifNot` | `and` (default) | Every predicate is false. |
-| `ifNot` | `or` | At least one predicate is false. |
+| Field   | Operator        | Gate passes when                 |
+| ------- | --------------- | -------------------------------- |
+| `if`    | `and` (default) | Every predicate is true.         |
+| `if`    | `or`            | At least one predicate is true.  |
+| `ifNot` | `and` (default) | Every predicate is false.        |
+| `ifNot` | `or`            | At least one predicate is false. |
 
 For example, `ifNot` with AND means `!A && !B`, not `!(A && B)`. A one-entry set behaves exactly like its single-predicate object. Predicates are evaluated in array order and stop once the gate result is determined.
 
@@ -108,6 +105,7 @@ The array form is a list of `MustBlock`s. Each block independently decides wheth
 ```
 
 Switch from object to array form when you need:
+
 - Different predicates for different files inside the same directory.
 - Predicates that apply only when an optional file exists.
 - Predicates that apply only to a subset of placeholder values.
@@ -128,16 +126,16 @@ Switch from object to array form when you need:
 }
 ```
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `must` | `MustPredicates` | yes, unless `mustNot` is present | The predicates this block enforces. See [predicates.md](./predicates.md). |
-| `mustNot` | `MustPredicates` | yes, unless `must` is present | The predicates this block forbids. |
-| `if` | predicate object or condition set | no | Positive gate. See [Condition sets](#condition-sets) for combination rules. |
-| `ifNot` | predicate object or condition set | no | Negative gate. Inverts each predicate before combination. |
-| `for` | `{ files: string \| string[] }` | no | Scope. Conditions and predicates apply to files matching this pattern within the parent path. |
-| `excludeFiles` | `string[]` | no | Glob patterns to exclude from the block. |
-| `name` | string matching `[a-z0-9-]+` | no | Identifier shown in violation reports. |
-| `description` | string | no | Human-readable explanation. |
+| Field          | Type                              | Required                         | Description                                                                                   |
+| -------------- | --------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `must`         | `MustPredicates`                  | yes, unless `mustNot` is present | The predicates this block enforces. See [predicates.md](./predicates.md).                     |
+| `mustNot`      | `MustPredicates`                  | yes, unless `must` is present    | The predicates this block forbids.                                                            |
+| `if`           | predicate object or condition set | no                               | Positive gate. See [Condition sets](#condition-sets) for combination rules.                   |
+| `ifNot`        | predicate object or condition set | no                               | Negative gate. Inverts each predicate before combination.                                     |
+| `for`          | `{ files: string \| string[] }`   | no                               | Scope. Conditions and predicates apply to files matching this pattern within the parent path. |
+| `excludeFiles` | `string[]`                        | no                               | Glob patterns to exclude from the block.                                                      |
+| `name`         | string matching `[a-z0-9-]+`      | no                               | Identifier shown in violation reports.                                                        |
+| `description`  | string                            | no                               | Human-readable explanation.                                                                   |
 
 ## Condition predicates for `if` and `ifNot`
 
@@ -202,12 +200,12 @@ The condition matches only when the named placeholder satisfies a constraint. Un
 
 Import conditions inspect the file represented by the condition context. Without `for.files`, that is the path matched by `paths`; with `for.files`, the condition is evaluated separately for each matched file. They return false when the context path is a directory. Parsing is shared with block conditions and TypeScript predicates for the same file.
 
-| Condition | Value | Applies when |
-| --- | --- | --- |
-| `hasValueImport` | string or `{ name, from? }` | The file imports the named value, optionally from an exact source. |
-| `hasValueImportFrom` | string | The file has a value import from the exact source. |
-| `hasTypeImport` | string or `{ name, from? }` | The file imports the named type, optionally from an exact source. |
-| `hasTypeImportFrom` | string | The file has a type import from the exact source. |
+| Condition            | Value                       | Applies when                                                       |
+| -------------------- | --------------------------- | ------------------------------------------------------------------ |
+| `hasValueImport`     | string or `{ name, from? }` | The file imports the named value, optionally from an exact source. |
+| `hasValueImportFrom` | string                      | The file has a value import from the exact source.                 |
+| `hasTypeImport`      | string or `{ name, from? }` | The file imports the named type, optionally from an exact source.  |
+| `hasTypeImportFrom`  | string                      | The file has a type import from the exact source.                  |
 
 ```json
 {
@@ -233,12 +231,12 @@ The string form of `hasValueImport` and `hasTypeImport` checks the imported name
 
 Value and type imports remain separate:
 
-| Import declaration | Value condition | Type condition |
-| --- | --- | --- |
-| `import { value } from "pkg"` | Symbol and source conditions match. | No match. |
-| `import type { Type } from "pkg"` | No match. | Symbol and source conditions match. |
+| Import declaration                       | Value condition                                    | Type condition                                    |
+| ---------------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| `import { value } from "pkg"`            | Symbol and source conditions match.                | No match.                                         |
+| `import type { Type } from "pkg"`        | No match.                                          | Symbol and source conditions match.               |
 | `import { value, type Type } from "pkg"` | Matching value symbol and source conditions match. | Matching type symbol and source conditions match. |
-| `import "./setup"` | `hasValueImportFrom` matches. | No match. |
+| `import "./setup"`                       | `hasValueImportFrom` matches.                      | No match.                                         |
 
 Only static ES import declarations count. Re-exports, dynamic `import()`, `require()`, and TypeScript import-equals do not.
 
@@ -274,7 +272,11 @@ For `components/Button`, the block runs once per `*.stories.tsx` file inside `Bu
   "must": [
     {
       "for": { "files": ["*.test.ts", "*.spec.ts"] },
-      "must": { "importValues": [{ "name": "createTestContext", "from": "@/test-utils" }] }
+      "must": {
+        "importValues": [
+          { "name": "createTestContext", "from": "@/test-utils" }
+        ]
+      }
     }
   ]
 }
@@ -316,7 +318,9 @@ Inside a block:
 {
   "for": { "files": "*.spec.ts" },
   "excludeFiles": ["plugins/auth/helpers.spec.ts"],
-  "must": { "importValues": [{ "name": "createTestContext", "from": "@/test-utils" }] }
+  "must": {
+    "importValues": [{ "name": "createTestContext", "from": "@/test-utils" }]
+  }
 }
 ```
 

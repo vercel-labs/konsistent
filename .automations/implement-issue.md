@@ -3,7 +3,11 @@ description: Turn a labeled issue into a verified change and draft pull request
 permissions: { publish: true }
 harness: codex
 model: openai/gpt-6-astra
-on: { events: [{ event: github.issue.labeled, labels: ["factory: implement"] }] }
+on:
+  {
+    events:
+      [ { event: github.issue.labeled, labels: [ "factory: implement" ] } ],
+  }
 actions:
   github.read_issue: true
   github.read_pull_request: true

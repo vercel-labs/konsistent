@@ -9,10 +9,10 @@ Both contexts use the same `name:constraint(arg)` syntax.
 
 ## Catalog
 
-| Constraint | Description |
-| --- | --- |
-| [`matches(regex)`](#matchesregex) | Placeholder value must match the regex. |
-| [`segments(n)`](#segmentsn) | Placeholder value must have exactly `n` word segments. |
+| Constraint                        | Description                                            |
+| --------------------------------- | ------------------------------------------------------ |
+| [`matches(regex)`](#matchesregex) | Placeholder value must match the regex.                |
+| [`segments(n)`](#segmentsn)       | Placeholder value must have exactly `n` word segments. |
 
 ## `matches(regex)`
 

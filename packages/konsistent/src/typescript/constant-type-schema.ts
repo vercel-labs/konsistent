@@ -4,8 +4,14 @@ import type {
   ConstantValueSchemaV1,
   InnerTypeConstraintV1,
 } from "@konsistent/convention";
+import type {
+  InterfaceDeclaration,
+  NodeArray,
+  PropertyName,
+  TypeElement,
+  TypeNode,
+} from "typescript/unstable/ast";
 import {
-  type InterfaceDeclaration,
   isArrayTypeNode,
   isIdentifier,
   isLiteralTypeNode,
@@ -17,11 +23,7 @@ import {
   isTypeOperatorNode,
   isTypeReferenceNode,
   isUnionTypeNode,
-  type NodeArray,
-  type PropertyName,
   SyntaxKind,
-  type TypeElement,
-  type TypeNode,
 } from "typescript/unstable/ast";
 import type { ParsedSource, TypeScriptSession } from "./native-session.js";
 import { typeExpressionsMatch } from "./syntax-comparison.js";

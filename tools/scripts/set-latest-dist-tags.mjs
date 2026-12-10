@@ -3,13 +3,13 @@
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 
 const rootDir = path.resolve(import.meta.dirname, "..", "..");
 const packagesRootDir = path.join(rootDir, "packages");
-const pnpmCommand = path.join(
-  path.dirname(process.execPath),
-  process.platform === "win32" ? "pnpm.cmd" : "pnpm"
-);
+const pnpmCommand = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+const CI_VERSION_PROPAGATION_ATTEMPTS = 5;
+const CI_VERSION_PROPAGATION_DELAY_MS = 2000;
 const NUMERIC_IDENTIFIER_RE = /^\d+$/u;
 const SEMVER_RE =
   /^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:-(?<prerelease>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u;
@@ -316,6 +316,25 @@ async function getPublishedVersions({ packageName }) {
   return versions;
 }
 
+async function getPublishedVersionsWithRetry({
+  expectedVersion,
+  packageName,
+  shouldRetry,
+}) {
+  const maxAttempts = shouldRetry ? CI_VERSION_PROPAGATION_ATTEMPTS : 1;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    // biome-ignore lint/performance/noAwaitInLoops: sequential retries with backoff wait for npm registry propagation.
+    const versions = await getPublishedVersions({ packageName });
+    if (versions.includes(expectedVersion) || attempt === maxAttempts) {
+      return versions;
+    }
+    await delay(CI_VERSION_PROPAGATION_DELAY_MS);
+  }
+
+  return [];
+}
+
 function createPlan({ highestVersion, pkg }) {
   if (!(pkg.name && pkg.version)) {
     return {
@@ -409,8 +428,10 @@ async function main() {
         });
       }
 
-      const publishedVersions = await getPublishedVersions({
+      const publishedVersions = await getPublishedVersionsWithRetry({
+        expectedVersion: pkg.version,
         packageName: pkg.name,
+        shouldRetry: Boolean(process.env.CI) && !dryRun,
       });
       return createPlan({
         highestVersion: getHighestVersion({
