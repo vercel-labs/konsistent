@@ -46,7 +46,7 @@ The full machine-readable schema lives at `node_modules/konsistent/konsistent.sc
   - [`importTypesFromExternals`](#importtypesfromexternals)
 - [Structural predicates](#structural-predicates)
   - [`useDeclarationOrder`](#usedeclarationorder)
-  - [`areBarrelFiles`](#arebarrelfiles)
+  - [`beBarrelFiles`](#bebarrelfiles)
 
 All predicates support template substitutions in their string values — see [path-patterns.md](./path-patterns.md#case-transformations) for the full case-transformation catalog.
 
@@ -760,7 +760,7 @@ Assert relative order for selected symbols.
 
 The configured array is the expected order. Only symbols that are present in the file are checked; missing symbols do not produce diagnostics. Local declarations and named exports/re-exports are considered. Default exports and `export * from ...` are ignored.
 
-### `areBarrelFiles`
+### `beBarrelFiles`
 
 Assert that the matched files are pure barrel files: every top-level statement must be a re-export of another module, not a local declaration.
 
@@ -770,7 +770,7 @@ Assert that the matched files are pure barrel files: every top-level statement m
   "must": [
     {
       "for": { "files": "index.ts" },
-      "must": { "areBarrelFiles": true }
+      "must": { "beBarrelFiles": true }
     }
   ]
 }

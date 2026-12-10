@@ -140,7 +140,14 @@ const ExportSourceSelectorPredicateV1Schema =
   createSourceSelectorPredicateV1Schema({ sourceLabel: "Export" });
 
 export const MustPredicatesV1Schema = z.strictObject({
-  areBarrelFiles: z.boolean().optional(),
+  /**
+   * @deprecated Use beBarrelFiles instead.
+   */
+  areBarrelFiles: z.boolean().optional().meta({
+    deprecated: true,
+    description: "Use beBarrelFiles instead.",
+  }),
+  beBarrelFiles: z.boolean().optional(),
   /**
    * @deprecated Use callFunctions instead.
    */
