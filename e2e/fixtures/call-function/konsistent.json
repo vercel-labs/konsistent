@@ -5,7 +5,7 @@
       "name": "required-calls",
       "paths": "src/index.ts",
       "must": {
-        "callFunction": [
+        "callFunctions": [
           "initialize",
           {
             "name": "dispatch",
@@ -15,7 +15,7 @@
         ]
       },
       "mustNot": {
-        "callFunction": ["blocked"]
+        "callFunctions": ["blocked"]
       }
     }
   ]

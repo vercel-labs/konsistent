@@ -4,6 +4,7 @@
     {
       "paths": "index.ts",
       "must": {
+        "callFunction": ["helper"],
         "export": ["value"],
         "import": [{ "name": "helper", "from": "./helper" }],
         "importFrom": ["react", "./types"],

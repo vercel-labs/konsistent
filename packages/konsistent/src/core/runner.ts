@@ -19,7 +19,7 @@ import { hasImport, hasImportFrom } from "../typescript/import-matcher.js";
 import type { TypeScriptSession } from "../typescript/native-session.js";
 import { createTypeScriptSession } from "../typescript/native-session.js";
 import { checkAreBarrelFiles } from "../typescript/predicates/are-barrel-files.js";
-import { checkCallFunction } from "../typescript/predicates/call-function.js";
+import { checkCallFunctions } from "../typescript/predicates/call-functions.js";
 import { checkDeclareClasses } from "../typescript/predicates/declare-classes.js";
 import { checkDeclareConstants } from "../typescript/predicates/declare-constants.js";
 import { checkDeclareFunctions } from "../typescript/predicates/declare-functions.js";
@@ -87,6 +87,7 @@ export const TS_PREDICATES = new Set([
   "declareTypes",
   "declareConstants",
   "declareFunctions",
+  "callFunctions",
   "callFunction",
   "declareClasses",
   "declareInterfaces",
@@ -431,10 +432,27 @@ Object.assign(TS_PREDICATE_HANDLERS, {
       : [],
   callFunction: ({ must, context, fileStructure, conventionName, severity }) =>
     must.callFunction
-      ? checkCallFunction({
+      ? checkCallFunctions({
           context,
           conventionName,
           expected: must.callFunction,
+          fileStructure,
+          predicateName: "callFunction",
+          severity,
+        })
+      : [],
+  callFunctions: ({
+    must,
+    context,
+    fileStructure,
+    conventionName,
+    severity,
+  }) =>
+    must.callFunctions
+      ? checkCallFunctions({
+          context,
+          conventionName,
+          expected: must.callFunctions,
           fileStructure,
           severity,
         })
@@ -1058,6 +1076,7 @@ const ITEM_LEVEL_MUST_NOT_PREDICATES = new Set<string>([
   "declareTypes",
   "declareConstants",
   "declareFunctions",
+  "callFunctions",
   "callFunction",
   "declareInterfaces",
   "declareClasses",
@@ -1158,6 +1177,7 @@ function formatForbiddenMessage(opts: {
       return `Forbidden constant declaration "${name}"`;
     case "declareFunctions":
       return `Forbidden function declaration "${name}"`;
+    case "callFunctions":
     case "callFunction":
       return `Forbidden call to function "${name}"`;
     case "declareInterfaces":

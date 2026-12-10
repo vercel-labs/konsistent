@@ -149,6 +149,7 @@ describe("reusable-convention-package.schema.json", () => {
     expect(matches.length).toBeGreaterThan(0);
     expect(new Set(matches.map((match) => match.description))).toEqual(
       new Set([
+        "Use callFunctions instead.",
         "Use exportValues instead.",
         "Use importValues instead.",
         "Use importValuesFrom or importTypesFrom instead.",

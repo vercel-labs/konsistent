@@ -73,7 +73,10 @@ describe("validate command", () => {
     expect(logSpy).toHaveBeenCalledWith(
       expect.stringContaining("Configuration is valid")
     );
-    expect(warnSpy).toHaveBeenCalledTimes(6);
+    expect(warnSpy).toHaveBeenCalledTimes(7);
+    expect(warnSpy).toHaveBeenCalledWith(
+      expect.stringContaining('Use "callFunctions" instead.')
+    );
     expect(warnSpy).toHaveBeenCalledWith(
       expect.stringContaining(
         'Use "importValuesFrom" or "importTypesFrom" instead.'

@@ -60,14 +60,22 @@ function callMatches(opts: {
   });
 }
 
-export function checkCallFunction(opts: {
+export function checkCallFunctions(opts: {
   context: PredicateContext;
   conventionName?: string;
   expected: (string | CallFunctionDefinition)[];
   fileStructure: FileStructure;
+  predicateName?: "callFunction" | "callFunctions";
   severity?: DiagnosticSeverity;
 }): Diagnostic[] {
-  const { context, conventionName, expected, fileStructure, severity } = opts;
+  const {
+    context,
+    conventionName,
+    expected,
+    fileStructure,
+    predicateName = "callFunctions",
+    severity,
+  } = opts;
   const diagnostics: Diagnostic[] = [];
 
   for (const entry of expected) {
@@ -101,7 +109,7 @@ export function checkCallFunction(opts: {
           definition.arguments === undefined
             ? `Missing call to function "${expectedName}"`
             : `Missing call to function "${expectedName}" with configured arguments`,
-        predicateName: "callFunction",
+        predicateName,
         severity,
       })
     );

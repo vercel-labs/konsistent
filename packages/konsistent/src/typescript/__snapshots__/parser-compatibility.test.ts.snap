@@ -18,7 +18,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -30,7 +30,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -52,7 +52,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -64,7 +64,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -81,7 +81,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -93,7 +93,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -105,7 +105,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -137,7 +137,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -149,7 +149,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves configured call-argum
       {
         "filePath": "source.ts",
         "message": "Missing call to function \\"send\\" with configured arguments",
-        "predicateName": "callFunction",
+        "predicateName": "callFunctions",
         "severity": "error"
       }
     ],
@@ -9810,14 +9810,23 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     ]
   },
   "deprecated-predicates/index.ts": {
-    "calls": [],
+    "calls": [
+      {
+        "arguments": [],
+        "name": "helper",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
     "classes": [],
     "constants": [
       {
         "name": "value",
         "pos": {
           "column": 1,
-          "line": 7
+          "line": 8
         }
       }
     ],
@@ -9839,7 +9848,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "value",
         "pos": {
           "column": 14,
-          "line": 7
+          "line": 8
         }
       }
     ],
@@ -9860,7 +9869,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "value",
         "pos": {
           "column": 1,
-          "line": 7
+          "line": 8
         }
       }
     ],
@@ -9955,10 +9964,17 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
-        "kind": "declaration",
+        "kind": "expression",
         "pos": {
           "column": 1,
           "line": 7
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 8
         }
       }
     ],

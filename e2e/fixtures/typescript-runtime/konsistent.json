@@ -7,7 +7,7 @@
       "must": {
         "exportTypes": [{ "name": "Value", "type": "Readonly<{ enabled?: boolean; token: Foo; }>" }],
         "exportConstants": [{ "name": "count", "type": "1000" }],
-        "callFunction": [{ "name": "send", "arguments": ["'é😀'", "{a:1}"] }]
+        "callFunctions": [{ "name": "send", "arguments": ["'é😀'", "{a:1}"] }]
       }
     },
     {

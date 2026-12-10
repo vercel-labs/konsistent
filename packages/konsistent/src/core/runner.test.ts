@@ -578,7 +578,7 @@ describe("run", () => {
                   for: { files: "*.ts" },
                   if: { hasTypeImport: "Foo" },
                   must: {
-                    callFunction: [{ arguments: ["'email'"], name: "send" }],
+                    callFunctions: [{ arguments: ["'email'"], name: "send" }],
                     exportTypes: [{ name: "Value", type: "Array<Foo>" }],
                   },
                 },
@@ -3177,5 +3177,54 @@ describe("caching behavior", () => {
     };
     await run({ config, fileSystem: fs });
     expect(readFileSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("evaluates callFunctions and deprecated callFunction in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([["src/index.ts", "dispatch();\n"]]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            callFunction: ["legacyInit"],
+            callFunctions: ["initialize"],
+          },
+          mustNot: {
+            callFunction: ["dispatch"],
+            callFunctions: ["dispatch"],
+          },
+          name: "call-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Missing call to function "initialize"',
+          predicateName: "callFunctions",
+        }),
+        expect.objectContaining({
+          message: 'Missing call to function "legacyInit"',
+          predicateName: "callFunction",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to function "dispatch"',
+          predicateName: "mustNot.callFunctions",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to function "dispatch"',
+          predicateName: "mustNot.callFunction",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(4);
   });
 });
