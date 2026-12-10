@@ -847,18 +847,24 @@ describe("validatePlaceholders", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("validates placeholders in callFunction names and arguments", () => {
+  it("validates placeholders in callFunctions and deprecated callFunction names and arguments", () => {
     const conventions: ConventionV1[] = [
       {
         must: {
           callFunction: [
             {
               arguments: ["'${providerId}'"],
+              name: "legacy${providerId}",
+            },
+          ],
+          callFunctions: [
+            {
+              arguments: ["'${providerId}'"],
               name: "initialize${providerId}",
             },
           ],
         },
-        name: "call-function",
+        name: "call-functions",
         paths: "packages/{providerId}/src/index.ts",
       },
     ];
@@ -866,7 +872,7 @@ describe("validatePlaceholders", () => {
     expect(
       validatePlaceholders({
         conventions,
-        identifiers: ["call-function"],
+        identifiers: ["call-functions"],
       })
     ).toEqual({ ok: true });
 
@@ -877,6 +883,12 @@ describe("validatePlaceholders", () => {
           must: {
             callFunction: [
               {
+                arguments: ["'${missingLegacyArgument}'"],
+                name: "legacy${missingLegacy}",
+              },
+            ],
+            callFunctions: [
+              {
                 arguments: ["'${missingArgument}'"],
                 name: "initialize${missing}",
               },
@@ -884,13 +896,16 @@ describe("validatePlaceholders", () => {
           },
         },
       ],
-      identifiers: ["call-function"],
+      identifiers: ["call-functions"],
     });
 
     expect(invalidResult.ok).toBe(false);
     if (!invalidResult.ok) {
       expect(invalidResult.error).toContain('"${missing}"');
       expect(invalidResult.error).toContain('"${missingArgument}"');
+      expect(invalidResult.error).toContain("must.callFunctions");
+      expect(invalidResult.error).toContain('"${missingLegacy}"');
+      expect(invalidResult.error).toContain('"${missingLegacyArgument}"');
       expect(invalidResult.error).toContain("must.callFunction");
     }
   });

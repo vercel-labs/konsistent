@@ -235,7 +235,8 @@ describe("ConfigV1Schema", () => {
       conventions: [
         {
           must: {
-            callFunction: [
+            callFunction: ["legacyInit"],
+            callFunctions: [
               "initialize",
               { arguments: ["'email'"], name: "send" },
             ],

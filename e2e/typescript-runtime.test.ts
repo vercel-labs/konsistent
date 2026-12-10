@@ -64,7 +64,7 @@ describe("TypeScript 7 runtime", () => {
         })
       );
       expect(diagnostics).toContainEqual(
-        expect.objectContaining({ predicateName: "callFunction" })
+        expect.objectContaining({ predicateName: "callFunctions" })
       );
       expect(diagnostics).toContainEqual(
         expect.objectContaining({
