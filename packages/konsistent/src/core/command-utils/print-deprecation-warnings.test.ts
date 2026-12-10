@@ -22,7 +22,7 @@ describe("printDeprecationWarnings", () => {
 
     printDeprecationWarnings({ config });
 
-    expect(warnSpy).toHaveBeenCalledTimes(6);
+    expect(warnSpy).toHaveBeenCalledTimes(7);
     expect(warnSpy).toHaveBeenCalledWith(
       expect.stringContaining('Use "importValues" instead.')
     );

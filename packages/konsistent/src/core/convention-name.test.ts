@@ -449,6 +449,31 @@ describe("generateConventionName", () => {
     });
   });
 
+  describe("callFunctions and deprecated callFunction", () => {
+    it("generates descriptive names for positive and negative checks", () => {
+      expect(
+        generateConventionName({
+          must: { callFunctions: ["initializeApp"] },
+        })
+      ).toBe("must-call-initialize-app-function");
+      expect(
+        generateConventionName({
+          mustNot: { callFunctions: ["dispatch"] },
+        })
+      ).toBe("must-not-call-dispatch-function");
+      expect(
+        generateConventionName({
+          must: { callFunction: ["initializeApp"] },
+        })
+      ).toBe("must-call-initialize-app-function");
+      expect(
+        generateConventionName({
+          mustNot: { callFunction: ["dispatch"] },
+        })
+      ).toBe("must-not-call-dispatch-function");
+    });
+  });
+
   describe("edge cases", () => {
     it("returns convention for empty must object", () => {
       expect(generateConventionName({ must: {} })).toBe("convention");

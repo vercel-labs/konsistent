@@ -17,7 +17,7 @@ The full machine-readable schema lives at `node_modules/konsistent/konsistent.sc
   - [`declareInterfaces`](#declareinterfaces)
   - [`declareClasses`](#declareclasses)
 - [Call predicates](#call-predicates)
-  - [`callFunction`](#callfunction)
+  - [`callFunctions`](#callfunctions)
 - [Export predicates](#export-predicates)
   - [`exportValues`](#exportvalues)
   - [`exportTypes`](#exporttypes)
@@ -211,7 +211,7 @@ Assert local class declarations. Optionally validate `extends` and `implements`,
 
 ## Call predicates
 
-### `callFunction`
+### `callFunctions`
 
 Assert that the file calls a function by its local call-site name. The name can
 refer to a local function, an imported binding, or the terminal name in a
@@ -219,7 +219,7 @@ member call such as `client.send()`.
 
 ```json
 "must": {
-  "callFunction": [
+  "callFunctions": [
     "initialize",
     {
       "name": "send",
@@ -512,7 +512,6 @@ Assert function exports. Optionally validate parameters and return type.
 | --- | --- | --- |
 | `name` | string | The function name. Templates allowed. |
 | `receiveParamsOfTypes` | string[] | Optional. Ordered parameter types to enforce by index. Extra function parameters are allowed. |
-| `receiveParamOfType` | string | Deprecated. Optional type at least one parameter must have. Use `receiveParamsOfTypes` instead. |
 | `returnValueOfType` | string | Optional. Type the return value must have. |
 
 The bare-string form (`"exportFunctions": ["myFunction"]`) checks existence only.

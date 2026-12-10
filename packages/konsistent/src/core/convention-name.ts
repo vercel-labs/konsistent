@@ -42,6 +42,20 @@ type PredicateRule = (opts: {
 
 const PREDICATE_RULES: Record<string, PredicateRule> = Object.create(null);
 Object.assign(PREDICATE_RULES, {
+  callFunction: ({ items, negated }) => {
+    const kebab = deriveKebabFromName(
+      getItemName(items[0] as string | { name: string })
+    );
+    const prefix = negated ? "must-not-call" : "must-call";
+    return kebab ? `${prefix}-${kebab}-function` : `${prefix}-function`;
+  },
+  callFunctions: ({ items, negated }) => {
+    const kebab = deriveKebabFromName(
+      getItemName(items[0] as string | { name: string })
+    );
+    const prefix = negated ? "must-not-call" : "must-call";
+    return kebab ? `${prefix}-${kebab}-function` : `${prefix}-function`;
+  },
   declareClasses: ({ items, negated }) => {
     const kebab = deriveKebabFromName(
       getItemName(items[0] as string | { name: string })
@@ -263,6 +277,7 @@ const PREDICATE_PRIORITY = [
   "declareTypes",
   "declareConstants",
   "declareFunctions",
+  "callFunctions",
   "callFunction",
   "declareInterfaces",
   "declareClasses",

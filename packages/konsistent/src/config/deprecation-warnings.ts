@@ -1,6 +1,7 @@
 import type { ConfigV1, MustBlockV1, MustPredicatesV1 } from "./schema.js";
 
 const DEPRECATED_PREDICATES = [
+  { name: "callFunction", replacement: 'Use "callFunctions" instead.' },
   { name: "export", replacement: 'Use "exportValues" instead.' },
   { name: "import", replacement: 'Use "importValues" instead.' },
   {

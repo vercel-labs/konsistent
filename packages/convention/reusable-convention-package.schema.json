@@ -532,6 +532,34 @@
                     "type": "boolean"
                   },
                   "callFunction": {
+                    "deprecated": true,
+                    "description": "Use callFunctions instead.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["name"],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "callFunctions": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -1890,6 +1918,34 @@
                     "type": "boolean"
                   },
                   "callFunction": {
+                    "deprecated": true,
+                    "description": "Use callFunctions instead.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["name"],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "callFunctions": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -3767,6 +3823,34 @@
                     "type": "boolean"
                   },
                   "callFunction": {
+                    "deprecated": true,
+                    "description": "Use callFunctions instead.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["name"],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "callFunctions": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -5125,6 +5209,34 @@
                     "type": "boolean"
                   },
                   "callFunction": {
+                    "deprecated": true,
+                    "description": "Use callFunctions instead.",
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["name"],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "callFunctions": {
                     "type": "array",
                     "items": {
                       "anyOf": [

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PredicateContext } from "../../core/context.js";
 import { parseFileStructure } from "../parser.js";
-import { checkCallFunction } from "./call-function.js";
+import { checkCallFunctions } from "./call-functions.js";
 
 function createContext(opts: {
   placeholders?: Record<string, string>;
@@ -27,9 +27,9 @@ function parseSource(opts: { source: string }) {
   return parseFileStructure({ filePath: "src/index.ts", source: opts.source });
 }
 
-describe("checkCallFunction", () => {
+describe("checkCallFunctions", () => {
   it("matches local, imported, and member calls by local call spelling", () => {
-    const result = checkCallFunction({
+    const result = checkCallFunctions({
       context: createContext({}),
       expected: ["initialize", "dispatch", "send"],
       fileStructure: parseSource({
@@ -48,10 +48,26 @@ describe("checkCallFunction", () => {
   });
 
   it("reports a missing call", () => {
-    const result = checkCallFunction({
+    const result = checkCallFunctions({
       context: createContext({}),
       expected: ["initialize"],
       fileStructure: parseSource({ source: "other();" }),
+    });
+
+    expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({
+      filePath: "src/index.ts",
+      message: 'Missing call to function "initialize"',
+      predicateName: "callFunctions",
+    });
+  });
+
+  it("preserves predicateName for the deprecated callFunction alias", () => {
+    const result = checkCallFunctions({
+      context: createContext({}),
+      expected: ["initialize"],
+      fileStructure: parseSource({ source: "other();" }),
+      predicateName: "callFunction",
     });
 
     expect(result).toHaveLength(1);
@@ -63,7 +79,7 @@ describe("checkCallFunction", () => {
   });
 
   it("matches configured argument expressions by position and allows extras", () => {
-    const result = checkCallFunction({
+    const result = checkCallFunctions({
       context: createContext({}),
       expected: [
         {
@@ -80,7 +96,7 @@ describe("checkCallFunction", () => {
   });
 
   it("does not combine arguments from separate calls", () => {
-    const result = checkCallFunction({
+    const result = checkCallFunctions({
       context: createContext({}),
       expected: [
         {
@@ -103,7 +119,7 @@ describe("checkCallFunction", () => {
   });
 
   it("resolves templates in names and arguments", () => {
-    const result = checkCallFunction({
+    const result = checkCallFunctions({
       context: createContext({
         placeholders: { eventName: "email", functionName: "send" },
       }),

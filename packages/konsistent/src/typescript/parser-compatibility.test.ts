@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { PredicateContext } from "../core/context.js";
 import { matchTypeExpression } from "./constant-type-schema.js";
 import { parseFileStructure } from "./parser.js";
-import { checkCallFunction } from "./predicates/call-function.js";
+import { checkCallFunctions } from "./predicates/call-functions.js";
 
 const fixturesDirectory = resolve(
   import.meta.dirname,
@@ -203,7 +203,7 @@ describe("TypeScript 5.9 compatibility contract", () => {
       stringifySnapshot(
         expressionPairs.map(([actual, expected]) => ({
           actual,
-          diagnostics: checkCallFunction({
+          diagnostics: checkCallFunctions({
             context,
             expected: [{ arguments: [expected], name: "send" }],
             fileStructure: parseFileStructure({ source: `send(${actual});` }),

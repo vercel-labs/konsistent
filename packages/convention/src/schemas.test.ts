@@ -172,7 +172,7 @@ describe("predicate and block schemas", () => {
   it("accepts current predicates and valid import source selectors", () => {
     const result = MustPredicatesV1Schema.safeParse({
       areBarrelFiles: false,
-      callFunction: ["initialize", { arguments: ["'email'"], name: "send" }],
+      callFunctions: ["initialize", { arguments: ["'email'"], name: "send" }],
       exportValues: ["createClient"],
       haveDirectories: ["instructions/*.{md,ts}"],
       haveFiles: ["index.ts"],
@@ -182,6 +182,11 @@ describe("predicate and block schemas", () => {
     });
 
     expect(result.success).toBe(true);
+    expect(
+      MustPredicatesV1Schema.safeParse({
+        callFunction: ["initialize", { arguments: ["'email'"], name: "send" }],
+      }).success
+    ).toBe(true);
   });
 
   it("accepts directory conditions and requires directory predicate arrays", () => {

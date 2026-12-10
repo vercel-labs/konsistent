@@ -6,7 +6,7 @@
     "must": {
       "exportConstants": [{ "name": "café", "schema": { "type": "number" } }, { "name": "count", "type": "16" }],
       "exportTypes": [{ "name": "Value", "type": "\"ab\"" }],
-      "callFunction": [{ "name": "send", "arguments": ["1000"] }]
+      "callFunctions": [{ "name": "send", "arguments": ["1000"] }]
     }
   }]
 }

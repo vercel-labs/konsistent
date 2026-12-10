@@ -96,6 +96,9 @@ export const ClassDefinitionV1Schema = z.strictObject({
   name: z.string(),
 });
 
+const CallFunctionsPredicateV1Schema = z.array(
+  z.union([z.string(), CallFunctionDefinitionV1Schema])
+);
 const ExportValuesPredicateV1Schema = z.array(
   z.union([z.string(), ExportDefinitionV1Schema])
 );
@@ -138,9 +141,14 @@ const ExportSourceSelectorPredicateV1Schema =
 
 export const MustPredicatesV1Schema = z.strictObject({
   areBarrelFiles: z.boolean().optional(),
-  callFunction: z
-    .array(z.union([z.string(), CallFunctionDefinitionV1Schema]))
-    .optional(),
+  /**
+   * @deprecated Use callFunctions instead.
+   */
+  callFunction: CallFunctionsPredicateV1Schema.optional().meta({
+    deprecated: true,
+    description: "Use callFunctions instead.",
+  }),
+  callFunctions: CallFunctionsPredicateV1Schema.optional(),
   declareClasses: z
     .array(z.union([z.string(), ClassDefinitionV1Schema]))
     .optional(),
