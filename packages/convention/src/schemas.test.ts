@@ -8,6 +8,7 @@ import {
   IfConditionV1Schema,
   ImportDefinitionV1Schema,
   InterfaceDefinitionV1Schema,
+  MethodDefinitionV1Schema,
   MustBlockV1Schema,
   MustPredicatesV1Schema,
 } from "./schemas.js";
@@ -57,9 +58,29 @@ describe("symbol definition schemas", () => {
       ClassDefinitionV1Schema.safeParse({
         extend: "BaseClient",
         implement: ["Disposable", { allowOmissions: true, type: "Client" }],
+        methods: [
+          "connect",
+          {
+            name: "send",
+            receiveParamsOfTypes: ["Message"],
+            returnValueOfType: "Promise<void>",
+          },
+        ],
         name: "ClientImpl",
       }).success
     ).toBe(true);
+    expect(
+      MethodDefinitionV1Schema.safeParse({
+        name: "send",
+        receiveParamOfType: "Message",
+      }).success
+    ).toBe(false);
+    expect(
+      MethodDefinitionV1Schema.safeParse({
+        extra: true,
+        name: "send",
+      }).success
+    ).toBe(false);
   });
 
   it("accepts call function definitions with expression arguments", () => {

@@ -1017,4 +1017,51 @@ describe("parseFileStructure", () => {
       expect(result.calls[0]?.pos).toEqual({ column: 3, line: 2 });
     });
   });
+
+  describe("class methods", () => {
+    it("extracts MethodDeclaration members and ignores non-method class members", () => {
+      const result = parseFileStructure({
+        source: [
+          "abstract class Service {",
+          "  constructor(id: string) {}",
+          "  static init(): void {}",
+          "  async send(msg: Message, opts: Options): Promise<void> {}",
+          "  abstract flush(): void;",
+          "  #validate(input: string): boolean { return true; }",
+          "  parse(value: string): string;",
+          "  parse(value: number): number;",
+          "  parse(value: string | number): string | number { return value; }",
+          "  arrow = (x: string): void => {};",
+          "  get label(): string { return ''; }",
+          "  set label(v: string) {}",
+          '  ["computed"](): void {}',
+          "}",
+        ].join("\n"),
+      });
+
+      expect(
+        result.classes[0]?.methods.map((method) => ({
+          name: method.name,
+          params: method.params.map((p) => p.typeName?.text),
+          returnType: method.returnType?.text,
+        }))
+      ).toEqual([
+        { name: "init", params: [], returnType: "void" },
+        {
+          name: "send",
+          params: ["Message", "Options"],
+          returnType: "Promise<void>",
+        },
+        { name: "flush", params: [], returnType: "void" },
+        { name: "#validate", params: ["string"], returnType: "boolean" },
+        { name: "parse", params: ["string"], returnType: "string" },
+        { name: "parse", params: ["number"], returnType: "number" },
+        {
+          name: "parse",
+          params: ["string | number"],
+          returnType: "string | number",
+        },
+      ]);
+    });
+  });
 });

@@ -8,6 +8,8 @@ import {
 } from "../../core/declaration-utils.js";
 import type { Diagnostic, DiagnosticSeverity } from "../../core/diagnostics.js";
 import { createDiagnostic } from "../../core/diagnostics.js";
+import type { ClassMethodEntry } from "../class-methods.js";
+import { checkClassMethods } from "../class-methods.js";
 import { typeExpressionsMatch } from "../syntax-comparison.js";
 import type { ClassInfo, FileStructure } from "../types.js";
 
@@ -123,6 +125,7 @@ export function checkDeclareClasses(opts: {
         name: string;
         extend?: ExtendConfig;
         implement?: ImplementConfig;
+        methods?: ClassMethodEntry[];
       }
   )[];
   context: PredicateContext;
@@ -179,6 +182,15 @@ export function checkDeclareClasses(opts: {
         classInfo,
         definition,
         resolvedName,
+      }),
+      ...checkClassMethods({
+        classInfo,
+        context,
+        conventionName,
+        methods: definition.methods,
+        predicateName: "declareClasses",
+        resolvedClassName: resolvedName,
+        severity,
       })
     );
   }

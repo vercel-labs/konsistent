@@ -194,7 +194,7 @@ Assert local interface declarations. Optionally validate `extends`, using the sa
 
 ### `declareClasses`
 
-Assert local class declarations. Optionally validate `extends` and `implements`, using the same fields as `exportClasses`.
+Assert local class declarations. Optionally validate `extends`, `implements`, and `methods`, using the same fields as `exportClasses`.
 
 ```json
 "must": {
@@ -587,7 +587,7 @@ When `extend` is the object form with `allowOmissions: true`, the interface sati
 
 ### `exportClasses`
 
-Assert class exports. Optionally validate `extends` and `implements` clauses.
+Assert class exports. Optionally validate `extends`, `implements`, and `methods`.
 
 ```json
 "must": {
@@ -595,19 +595,30 @@ Assert class exports. Optionally validate `extends` and `implements` clauses.
     {
       "name": "${adapterName.toPascalCase()}Adapter",
       "extend": "BaseAdapter",
-      "implement": ["Connectable", "Disposable"]
+      "implement": ["Connectable", "Disposable"],
+      "methods": [
+        "connect",
+        {
+          "name": "send",
+          "receiveParamsOfTypes": ["Message", "SendOptions"],
+          "returnValueOfType": "Promise<void>"
+        }
+      ]
     }
   ]
 }
 ```
 
-| Field       | Type                                             | Description                                                                                 |
-| ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `name`      | string                                           | The class name. Templates allowed.                                                          |
-| `extend`    | string \| `{ type, allowOmissions? }`            | Optional. Base class the class must extend, ignoring formatting whitespace and comments.    |
-| `implement` | array of (string \| `{ type, allowOmissions? }`) | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
+| Field       | Type                                                                       | Description                                                                                 |
+| ----------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `name`      | string                                                                     | The class name. Templates allowed.                                                          |
+| `extend`    | string \| `{ type, allowOmissions? }`                                      | Optional. Base class the class must extend, ignoring formatting whitespace and comments.    |
+| `implement` | array of (string \| `{ type, allowOmissions? }`)                           | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
+| `methods`   | array of (string \| `{ name, receiveParamsOfTypes?, returnValueOfType? }`) | Optional. Methods (`MethodDeclaration`) the class must define locally.                      |
 
 `allowOmissions` works the same as in `exportInterfaces` — relax the contract when the class extends or implements a generic variant.
+
+Each entry in `methods` can be a bare string (method name, including private names like `#validate`) or an object with `name`, optional `receiveParamsOfTypes`, and optional `returnValueOfType`. Modifiers (`static`, `async`, `private`, `protected`, `abstract`) are ignored, and arrow property fields, getters, setters, and constructors are not treated as methods. When a method has TypeScript overload signatures, it passes if any signature matches.
 
 ---
 

@@ -86,6 +86,44 @@ describe("call-methods-broken fixture", () => {
   });
 });
 
+describe("class-methods fixture", () => {
+  const cwd = resolve(fixturesDir, "class-methods");
+
+  it("passes exportClasses and declareClasses method checks", async () => {
+    await expect(runCli({ cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("class-methods-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "class-methods-broken");
+
+  it("reports missing methods, signature mismatches, and forbidden class methods", async () => {
+    try {
+      await runCli({ cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain(
+        'Class "Adapter" must define method "connect"'
+      );
+      expect(error.stdout).toContain(
+        'Method "send" on class "Adapter" parameter 1 must be of type "string"'
+      );
+      expect(error.stdout).toContain(
+        'Method "send" on class "Adapter" must return value of type "Promise<void>"'
+      );
+      expect(error.stdout).toContain(
+        'Forbidden class declaration "InternalHelper"'
+      );
+    }
+  });
+});
+
 describe("declaration-predicates fixture", () => {
   const cwd = resolve(fixturesDir, "declaration-predicates");
 

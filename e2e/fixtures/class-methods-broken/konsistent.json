@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "class-method-contracts",
+      "paths": "src/index.ts",
+      "must": {
+        "exportClasses": [
+          {
+            "name": "Adapter",
+            "methods": [
+              "connect",
+              {
+                "name": "send",
+                "receiveParamsOfTypes": ["string"],
+                "returnValueOfType": "Promise<void>"
+              }
+            ]
+          }
+        ]
+      },
+      "mustNot": {
+        "declareClasses": [
+          {
+            "name": "InternalHelper",
+            "methods": ["legacy"]
+          }
+        ]
+      }
+    }
+  ]
+}

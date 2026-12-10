@@ -249,6 +249,14 @@ describe("ConfigV1Schema", () => {
               {
                 extend: "BaseClass",
                 implement: ["Serializable"],
+                methods: [
+                  "connect",
+                  {
+                    name: "send",
+                    receiveParamsOfTypes: ["LocalConfig"],
+                    returnValueOfType: "Promise<void>",
+                  },
+                ],
                 name: "LocalClass",
               },
             ],

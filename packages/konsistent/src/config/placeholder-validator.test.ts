@@ -964,6 +964,82 @@ describe("validatePlaceholders", () => {
     }
   });
 
+  it("validates placeholders in declareClasses and exportClasses methods", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          declareClasses: [
+            {
+              methods: [
+                "init${providerId}",
+                {
+                  name: "send${providerId}",
+                  receiveParamsOfTypes: ["${providerId}Input"],
+                  returnValueOfType: "${providerId}Output",
+                },
+              ],
+              name: "Local${providerId}",
+            },
+          ],
+          exportClasses: [
+            {
+              methods: [
+                {
+                  name: "run${providerId}",
+                  receiveParamsOfTypes: ["${providerId}Options"],
+                  returnValueOfType: "Promise<${providerId}Result>",
+                },
+              ],
+              name: "Public${providerId}",
+            },
+          ],
+        },
+        name: "class-methods",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["class-methods"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            exportClasses: [
+              {
+                methods: [
+                  "${missingStringMethod}",
+                  {
+                    name: "run${missingMethodName}",
+                    receiveParamsOfTypes: ["${missingParamType}"],
+                    returnValueOfType: "${missingReturnType}",
+                  },
+                ],
+                name: "Public${providerId}",
+              },
+            ],
+          },
+        },
+      ],
+      identifiers: ["class-methods"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingStringMethod}"');
+      expect(invalidResult.error).toContain('"${missingMethodName}"');
+      expect(invalidResult.error).toContain('"${missingParamType}"');
+      expect(invalidResult.error).toContain('"${missingReturnType}"');
+      expect(invalidResult.error).toContain("must.exportClasses.methods");
+    }
+  });
+
   it("rejects a name declared in both paths and placeholders", () => {
     const conventions: ConventionV1[] = [
       {
