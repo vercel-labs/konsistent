@@ -211,8 +211,8 @@ importers:
         specifier: ^2.31.0
         version: 2.31.1(@types/node@26.6.4)
       '@felixarntz/biome':
-        specifier: ^0.3.1
-        version: 0.3.1
+        specifier: ^0.4.2
+        version: 0.4.2
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.4
@@ -731,8 +731,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@felixarntz/biome@0.3.1':
-    resolution: {integrity: sha512-HQl2Co9FTtzjpf5uvzjEIf2NZYORiRjgep8bUTNCJvWu31NRcopn1i8HaoNZfeLkXXFbGyFWUj0k6Rb5QX7bCw==}
+  '@felixarntz/biome@0.4.2':
+    resolution: {integrity: sha512-7M/bRlFegxNo9L3qitY7I90vXzD5lt0V80H8Kou/UycDyKkiPnjfj3+PDXxAT1+shHux7D0cYKmLy+9D9ZkE+Q==}
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -2603,7 +2603,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@felixarntz/biome@0.3.1': {}
+  '@felixarntz/biome@0.4.2': {}
 
   '@inquirer/external-editor@1.0.3(@types/node@26.6.4)':
     dependencies:

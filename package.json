@@ -23,7 +23,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
     "@changesets/cli": "^2.31.0",
-    "@felixarntz/biome": "^0.3.1",
+    "@felixarntz/biome": "^0.4.2",
     "@types/node": "catalog:",
     "husky": "^9.1.7",
     "konsistent": "workspace:*",
