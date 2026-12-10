@@ -13,6 +13,13 @@
               "${serviceName.toPascalCase()}Logger"
             ],
             "returnValueOfType": "${serviceName.toPascalCase()}Service"
+          },
+          {
+            "name": "configure${serviceName.toPascalCase()}Service",
+            "receiveParamsOfTypes": [
+              "${serviceName.toPascalCase()}Config & { dryRun?: boolean }"
+            ],
+            "returnValueOfType": "Promise<${serviceName.toPascalCase()}Service | null>"
           }
         ]
       }

@@ -1,25 +1,14 @@
 import type { PredicateContext } from "../../core/context.js";
 import type { Diagnostic, DiagnosticSeverity } from "../../core/diagnostics.js";
 import { createDiagnostic } from "../../core/diagnostics.js";
-import type {
-  FileStructure,
-  FunctionInfo,
-  TypeAnnotationInfo,
-} from "../types.js";
+import { typeAnnotationMatches } from "../syntax-comparison.js";
+import type { FileStructure, FunctionInfo } from "../types.js";
 
 interface FunctionDef {
   name: string;
   receiveParamOfType?: string;
   receiveParamsOfTypes?: string[];
   returnValueOfType?: string;
-}
-
-function typeMatches(opts: {
-  actual?: TypeAnnotationInfo;
-  expected: string;
-}): boolean {
-  const { actual, expected } = opts;
-  return actual?.text === expected || actual?.baseName === expected;
 }
 
 function checkSignature(opts: {
@@ -46,7 +35,11 @@ function checkSignature(opts: {
 
   if (resolvedParamType) {
     const hasParam = funcInfo.params.some((p) =>
-      typeMatches({ actual: p.typeName, expected: resolvedParamType })
+      typeAnnotationMatches({
+        actual: p.typeName,
+        expected: resolvedParamType,
+        session: context.typescriptSession,
+      })
     );
     if (!hasParam) {
       diagnostics.push(
@@ -66,7 +59,13 @@ function checkSignature(opts: {
   if (resolvedParamTypes) {
     for (const [index, expectedType] of resolvedParamTypes.entries()) {
       const param = funcInfo.params[index];
-      if (typeMatches({ actual: param?.typeName, expected: expectedType })) {
+      if (
+        typeAnnotationMatches({
+          actual: param?.typeName,
+          expected: expectedType,
+          session: context.typescriptSession,
+        })
+      ) {
         continue;
       }
       diagnostics.push(
@@ -85,7 +84,11 @@ function checkSignature(opts: {
 
   if (
     resolvedReturnType &&
-    !typeMatches({ actual: funcInfo.returnType, expected: resolvedReturnType })
+    !typeAnnotationMatches({
+      actual: funcInfo.returnType,
+      expected: resolvedReturnType,
+      session: context.typescriptSession,
+    })
   ) {
     diagnostics.push(
       createDiagnostic({

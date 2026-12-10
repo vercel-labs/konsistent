@@ -1,8 +1,8 @@
-export interface PaymentsConfig<T> {
+export interface PaymentsConfig<T = unknown> {
   apiKey: string;
   client: T;
 }
-export interface PaymentsService<T> {
+export interface PaymentsService<T = unknown> {
   client: T;
   charge(): Promise<void>;
 }
@@ -16,4 +16,17 @@ export function createPaymentsService(
 ): PaymentsService<string> {
   logger.info(`payments timeout: ${timeoutMs}`);
   return { client: config.client, charge: async () => {} };
+}
+export async function configurePaymentsService(
+  config: PaymentsConfig & {
+    dryRun?: boolean;
+  }
+): Promise<
+  PaymentsService |
+  null
+> {
+  if (config.dryRun) {
+    return null;
+  }
+  return null;
 }

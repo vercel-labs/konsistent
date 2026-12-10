@@ -467,6 +467,151 @@ describe("checkExportFunctions", () => {
     );
   });
 
+  it("ignores formatting whitespace and comments in param and return types", () => {
+    const result = checkExportFunctions({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          name: "myFunc",
+          receiveParamOfType: "Options & { debug?: boolean }",
+          receiveParamsOfTypes: [
+            "Options & { debug?: boolean }",
+            "Record<string, number>",
+          ],
+          returnValueOfType: "Promise<Result<string> | null>",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        exports: [
+          {
+            isType: false,
+            kind: "function",
+            name: "myFunc",
+            pos: { column: 1, line: 7 },
+          },
+        ],
+        functions: [
+          {
+            name: "myFunc",
+            params: [
+              {
+                name: "opts",
+                typeName: {
+                  baseName:
+                    "Options & {\n  /* inline comment */\n  debug?: boolean;\n}",
+                  text: "Options & {\n  /* inline comment */\n  debug?: boolean;\n}",
+                },
+              },
+              {
+                name: "counts",
+                typeName: {
+                  baseName: "Record",
+                  text: "Record<\n  string,\n  number\n>",
+                },
+              },
+            ],
+            pos: { column: 1, line: 7 },
+            returnType: {
+              baseName: "Promise",
+              text: "Promise<\n  Result<string> |\n  null\n>",
+            },
+          },
+        ],
+      }),
+    });
+    expect(result).toEqual([]);
+  });
+
+  it("still rejects mismatched formatted param and return types", () => {
+    const result = checkExportFunctions({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          name: "myFunc",
+          receiveParamsOfTypes: ["Options & { debug?: boolean }"],
+          returnValueOfType: "Promise<Result<string>>",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        exports: [
+          {
+            isType: false,
+            kind: "function",
+            name: "myFunc",
+            pos: { column: 1, line: 7 },
+          },
+        ],
+        functions: [
+          {
+            name: "myFunc",
+            params: [
+              {
+                name: "opts",
+                typeName: {
+                  baseName: "Options & {\n  debug?: string;\n}",
+                  text: "Options & {\n  debug?: string;\n}",
+                },
+              },
+            ],
+            pos: { column: 1, line: 7 },
+            returnType: {
+              baseName: "Promise",
+              text: "Promise<\n  Result<number>\n>",
+            },
+          },
+        ],
+      }),
+    });
+    expect(result).toHaveLength(2);
+    expect(result[0].message).toBe(
+      'Function "myFunc" parameter 1 must be of type "Options & { debug?: boolean }"'
+    );
+    expect(result[1].message).toBe(
+      'Function "myFunc" must return value of type "Promise<Result<string>>"'
+    );
+  });
+
+  it("handles deeply nested param and return type annotations without exponential blowup", () => {
+    const depth = 60;
+    const nestedParam = `${"(".repeat(depth)}string${")".repeat(depth)}`;
+    const nestedReturn = `${"(".repeat(depth)}number${")".repeat(depth)}`;
+
+    const result = checkExportFunctions({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          name: "myFunc",
+          receiveParamsOfTypes: ["Request"],
+          returnValueOfType: "Response",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        exports: [
+          {
+            isType: false,
+            kind: "function",
+            name: "myFunc",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+        functions: [
+          {
+            name: "myFunc",
+            params: [
+              {
+                name: "value",
+                typeName: { baseName: nestedParam, text: nestedParam },
+              },
+            ],
+            pos: { column: 1, line: 1 },
+            returnType: { baseName: nestedReturn, text: nestedReturn },
+          },
+        ],
+      }),
+    });
+    expect(result).toHaveLength(2);
+  });
+
   it("resolves template placeholders in name, param type, and return type", () => {
     const result = checkExportFunctions({
       context: createMockContext({

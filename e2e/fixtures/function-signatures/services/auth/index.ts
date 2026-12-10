@@ -15,3 +15,17 @@ export function createAuthService(
   logger.info(`auth retries: ${retryCount}`);
   return { authenticate: async () => {} };
 }
+export async function configureAuthService(
+  config: AuthConfig & {
+    /* Formatting whitespace and comments should be ignored. */
+    dryRun?: boolean;
+  }
+): Promise<
+  AuthService |
+  null
+> {
+  if (config.dryRun) {
+    return null;
+  }
+  return { authenticate: async () => {} };
+}

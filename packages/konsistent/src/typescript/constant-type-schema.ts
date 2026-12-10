@@ -13,7 +13,6 @@ import {
   isPrefixUnaryExpression,
   isPropertySignatureDeclaration,
   isStringLiteral,
-  isTypeAliasDeclaration,
   isTypeLiteralNode,
   isTypeOperatorNode,
   isTypeReferenceNode,
@@ -24,10 +23,8 @@ import {
   type TypeElement,
   type TypeNode,
 } from "typescript/unstable/ast";
-import { DiagnosticCategory } from "typescript/unstable/sync";
 import type { ParsedSource, TypeScriptSession } from "./native-session.js";
-import { withTypeScriptSession } from "./native-session.js";
-import { typeSyntaxFingerprint } from "./syntax-comparison.js";
+import { typeExpressionsMatch } from "./syntax-comparison.js";
 
 type ConstantScalarValue = string | number | boolean | null;
 
@@ -76,75 +73,17 @@ export interface ConstantSchemaMatchResult {
   reason?: string;
 }
 
-function normalizeTypeExpressionPair(opts: {
-  actual: string;
-  expected: string;
-  session?: TypeScriptSession;
-}): { actual: string; expected: string } | undefined {
-  const sourceText = `type __KonsistentActual = ${opts.actual}
-;type __KonsistentExpected = ${opts.expected}
-;`;
-  return withTypeScriptSession({
-    run: (session) =>
-      session.withSourceFile({
-        filePath: "type-expression.ts",
-        source: sourceText,
-        visit(source) {
-          if (
-            source
-              .getSyntacticDiagnostics()
-              .some(
-                (diagnostic) => diagnostic.category === DiagnosticCategory.Error
-              )
-          ) {
-            return;
-          }
-          const [actualDeclaration, expectedDeclaration] =
-            source.sourceFile.statements;
-          if (
-            source.sourceFile.statements.length !== 2 ||
-            !actualDeclaration ||
-            !isTypeAliasDeclaration(actualDeclaration) ||
-            !expectedDeclaration ||
-            !isTypeAliasDeclaration(expectedDeclaration)
-          ) {
-            return;
-          }
-          return {
-            actual: JSON.stringify([
-              source.printNode({ node: actualDeclaration.type }),
-              typeSyntaxFingerprint({ node: actualDeclaration.type, source }),
-            ]),
-            expected: JSON.stringify([
-              source.printNode({ node: expectedDeclaration.type }),
-              typeSyntaxFingerprint({ node: expectedDeclaration.type, source }),
-            ]),
-          };
-        },
-      }),
-    session: opts.session,
-  });
-}
-
 export function matchTypeExpression(opts: {
   actual?: string;
   expected: string;
   missingReason: string;
   session?: TypeScriptSession;
 }): ConstantSchemaMatchResult {
-  const { actual, expected, missingReason } = opts;
+  const { actual, expected, missingReason, session } = opts;
   if (actual === undefined) {
     return { matches: false, reason: missingReason };
   }
-  if (actual === expected) {
-    return { matches: true };
-  }
-  const normalized = normalizeTypeExpressionPair({
-    actual,
-    expected,
-    session: opts.session,
-  });
-  if (!normalized || normalized.actual !== normalized.expected) {
+  if (!typeExpressionsMatch({ actual, expected, session })) {
     return {
       matches: false,
       reason: `must have type "${expected}"`,

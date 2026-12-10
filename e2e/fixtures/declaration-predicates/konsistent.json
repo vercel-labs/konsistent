@@ -12,6 +12,11 @@
             "name": "createLocal",
             "receiveParamsOfTypes": ["LocalConfig"],
             "returnValueOfType": "LocalResult"
+          },
+          {
+            "name": "configureLocal",
+            "receiveParamsOfTypes": ["LocalConfig & { strict?: boolean }"],
+            "returnValueOfType": "Promise<LocalResult | null>"
           }
         ],
         "declareInterfaces": [{ "name": "LocalInterface", "extend": "BaseInterface" }],

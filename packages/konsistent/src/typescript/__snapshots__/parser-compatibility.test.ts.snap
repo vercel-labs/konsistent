@@ -9474,7 +9474,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "LocalClass",
         "pos": {
           "column": 1,
-          "line": 17
+          "line": 29
         }
       }
     ],
@@ -9571,11 +9571,21 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
       {
         "isDefaultExport": false,
         "isExported": false,
+        "kind": "function",
+        "name": "configureLocal",
+        "pos": {
+          "column": 16,
+          "line": 15
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
         "kind": "interface",
         "name": "LocalInterface",
         "pos": {
           "column": 11,
-          "line": 15
+          "line": 27
         }
       },
       {
@@ -9585,7 +9595,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "LocalClass",
         "pos": {
           "column": 7,
-          "line": 17
+          "line": 29
         }
       }
     ],
@@ -9610,6 +9620,26 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "returnType": {
           "baseName": "LocalResult",
           "text": "LocalResult"
+        }
+      },
+      {
+        "name": "configureLocal",
+        "params": [
+          {
+            "name": "config",
+            "typeName": {
+              "baseName": "LocalConfig & {\\n    /* Formatting whitespace and comments should be ignored. */\\n    strict?: boolean;\\n  }",
+              "text": "LocalConfig & {\\n    /* Formatting whitespace and comments should be ignored. */\\n    strict?: boolean;\\n  }"
+            }
+          }
+        ],
+        "pos": {
+          "column": 1,
+          "line": 15
+        },
+        "returnType": {
+          "baseName": "Promise",
+          "text": "Promise<\\n  LocalResult |\\n  null\\n>"
         }
       }
     ],
@@ -9674,7 +9704,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "name": "LocalInterface",
         "pos": {
           "column": 1,
-          "line": 15
+          "line": 27
         },
         "typeInfo": {
           "kind": "unsupported"
@@ -9750,7 +9780,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "kind": "declaration",
         "pos": {
           "column": 1,
-          "line": 17
+          "line": 27
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 29
         }
       }
     ],
@@ -12931,6 +12968,16 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "column": 17,
           "line": 10
         }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "function",
+        "name": "configureAuthService",
+        "pos": {
+          "column": 23,
+          "line": 18
+        }
       }
     ],
     "defaultExportSymbols": [],
@@ -12970,6 +13017,15 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "column": 1,
           "line": 10
         }
+      },
+      {
+        "isType": false,
+        "kind": "function",
+        "name": "configureAuthService",
+        "pos": {
+          "column": 1,
+          "line": 18
+        }
       }
     ],
     "functions": [
@@ -13005,6 +13061,26 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "returnType": {
           "baseName": "AuthService",
           "text": "AuthService"
+        }
+      },
+      {
+        "name": "configureAuthService",
+        "params": [
+          {
+            "name": "config",
+            "typeName": {
+              "baseName": "AuthConfig & {\\n    /* Formatting whitespace and comments should be ignored. */\\n    dryRun?: boolean;\\n  }",
+              "text": "AuthConfig & {\\n    /* Formatting whitespace and comments should be ignored. */\\n    dryRun?: boolean;\\n  }"
+            }
+          }
+        ],
+        "pos": {
+          "column": 1,
+          "line": 18
+        },
+        "returnType": {
+          "baseName": "Promise",
+          "text": "Promise<\\n  AuthService |\\n  null\\n>"
         }
       }
     ],
@@ -13081,6 +13157,13 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "column": 1,
           "line": 10
         }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 18
+        }
       }
     ],
     "typeAliases": []
@@ -13140,6 +13223,16 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "column": 17,
           "line": 12
         }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "function",
+        "name": "configurePaymentsService",
+        "pos": {
+          "column": 23,
+          "line": 20
+        }
       }
     ],
     "defaultExportSymbols": [],
@@ -13179,6 +13272,15 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
           "column": 1,
           "line": 12
         }
+      },
+      {
+        "isType": false,
+        "kind": "function",
+        "name": "configurePaymentsService",
+        "pos": {
+          "column": 1,
+          "line": 20
+        }
       }
     ],
     "functions": [
@@ -13214,6 +13316,26 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "returnType": {
           "baseName": "PaymentsService",
           "text": "PaymentsService<string>"
+        }
+      },
+      {
+        "name": "configurePaymentsService",
+        "params": [
+          {
+            "name": "config",
+            "typeName": {
+              "baseName": "PaymentsConfig & {\\n    dryRun?: boolean;\\n  }",
+              "text": "PaymentsConfig & {\\n    dryRun?: boolean;\\n  }"
+            }
+          }
+        ],
+        "pos": {
+          "column": 1,
+          "line": 20
+        },
+        "returnType": {
+          "baseName": "Promise",
+          "text": "Promise<\\n  PaymentsService |\\n  null\\n>"
         }
       }
     ],
@@ -13294,6 +13416,13 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 12
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 20
         }
       }
     ],
