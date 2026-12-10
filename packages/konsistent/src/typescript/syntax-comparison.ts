@@ -14,10 +14,12 @@ import type { ParsedSource, TypeScriptSession } from "./native-session.js";
 import { withTypeScriptSession } from "./native-session.js";
 import type { TypeAnnotationInfo } from "./types.js";
 
-export function typeSyntaxFingerprint(opts: {
+type TypeSyntaxNode = [number, string | undefined, TypeSyntaxNode[]];
+
+function buildTypeSyntaxNode(opts: {
   node: Node;
   source: ParsedSource;
-}): string {
+}): TypeSyntaxNode {
   const { node, source } = opts;
   let spelling: string | undefined;
   if (
@@ -33,11 +35,18 @@ export function typeSyntaxFingerprint(opts: {
   ) {
     spelling = source.getText({ node });
   }
-  const children: string[] = [];
+  const children: TypeSyntaxNode[] = [];
   node.forEachChild((child) => {
-    children.push(typeSyntaxFingerprint({ node: child, source }));
+    children.push(buildTypeSyntaxNode({ node: child, source }));
   });
-  return JSON.stringify([node.kind, spelling, children]);
+  return [node.kind, spelling, children];
+}
+
+export function typeSyntaxFingerprint(opts: {
+  node: Node;
+  source: ParsedSource;
+}): string {
+  return JSON.stringify(buildTypeSyntaxNode(opts));
 }
 
 function normalizeTypeExpressionPair(opts: {
@@ -77,11 +86,11 @@ function normalizeTypeExpressionPair(opts: {
           return {
             actual: JSON.stringify([
               source.printNode({ node: actualDeclaration.type }),
-              typeSyntaxFingerprint({ node: actualDeclaration.type, source }),
+              buildTypeSyntaxNode({ node: actualDeclaration.type, source }),
             ]),
             expected: JSON.stringify([
               source.printNode({ node: expectedDeclaration.type }),
-              typeSyntaxFingerprint({ node: expectedDeclaration.type, source }),
+              buildTypeSyntaxNode({ node: expectedDeclaration.type, source }),
             ]),
           };
         },

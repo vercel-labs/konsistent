@@ -152,4 +152,25 @@ describe("checkDeclareFunctions", () => {
       'Function "createThing" must return value of type "Promise<Thing>"'
     );
   });
+
+  it("handles deeply nested param and return type annotations without exponential blowup", () => {
+    const depth = 60;
+    const nestedParam = `${"(".repeat(depth)}string${")".repeat(depth)}`;
+    const nestedReturn = `${"(".repeat(depth)}number${")".repeat(depth)}`;
+
+    const result = checkDeclareFunctions({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          name: "createThing",
+          receiveParamsOfTypes: ["ThingConfig"],
+          returnValueOfType: "Thing",
+        },
+      ],
+      fileStructure: parseSource({
+        source: `function createThing(value: ${nestedParam}): ${nestedReturn} { return 0; }`,
+      }),
+    });
+    expect(result).toHaveLength(2);
+  });
 });

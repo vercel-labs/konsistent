@@ -155,4 +155,40 @@ describe("syntax comparisons", () => {
       },
     });
   });
+
+  it("fingerprints deeply nested type expressions in linear size", () => {
+    const depth = 60;
+    const deeplyNested = `${"(".repeat(depth)}string${")".repeat(depth)}`;
+    const deeplyNestedFormatted = `${"(\n".repeat(depth)}string${"\n)".repeat(depth)}`;
+
+    withTypeScriptSession({
+      run(session) {
+        const fingerprint = session.withSourceFile({
+          source: `type Value = ${deeplyNested};`,
+          visit(source) {
+            const [node] = source.sourceFile.statements;
+            if (!(node && isTypeAliasDeclaration(node))) {
+              throw new Error("Expected a type alias");
+            }
+            return typeSyntaxFingerprint({ node: node.type, source });
+          },
+        });
+        expect(fingerprint.length).toBeLessThan(depth * 40);
+        expect(
+          typeExpressionsMatch({
+            actual: deeplyNestedFormatted,
+            expected: deeplyNested,
+            session,
+          })
+        ).toBe(true);
+        expect(
+          typeExpressionsMatch({
+            actual: deeplyNestedFormatted,
+            expected: "string",
+            session,
+          })
+        ).toBe(false);
+      },
+    });
+  });
 });

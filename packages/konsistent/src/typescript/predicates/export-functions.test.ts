@@ -571,6 +571,47 @@ describe("checkExportFunctions", () => {
     );
   });
 
+  it("handles deeply nested param and return type annotations without exponential blowup", () => {
+    const depth = 60;
+    const nestedParam = `${"(".repeat(depth)}string${")".repeat(depth)}`;
+    const nestedReturn = `${"(".repeat(depth)}number${")".repeat(depth)}`;
+
+    const result = checkExportFunctions({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        {
+          name: "myFunc",
+          receiveParamsOfTypes: ["Request"],
+          returnValueOfType: "Response",
+        },
+      ],
+      fileStructure: createMockFileStructure({
+        exports: [
+          {
+            isType: false,
+            kind: "function",
+            name: "myFunc",
+            pos: { column: 1, line: 1 },
+          },
+        ],
+        functions: [
+          {
+            name: "myFunc",
+            params: [
+              {
+                name: "value",
+                typeName: { baseName: nestedParam, text: nestedParam },
+              },
+            ],
+            pos: { column: 1, line: 1 },
+            returnType: { baseName: nestedReturn, text: nestedReturn },
+          },
+        ],
+      }),
+    });
+    expect(result).toHaveLength(2);
+  });
+
   it("resolves template placeholders in name, param type, and return type", () => {
     const result = checkExportFunctions({
       context: createMockContext({
