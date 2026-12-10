@@ -1,5 +1,14 @@
 # @konsistent/common-conventions
 
+## 1.0.0-beta.15
+
+### Patch Changes
+
+- Updated dependencies [6c37f17]
+- Updated dependencies [e8df57e]
+- Updated dependencies [0a3105d]
+  - @konsistent/convention@1.0.0-beta.15
+
 ## 1.0.0-beta.14
 
 ### Patch Changes

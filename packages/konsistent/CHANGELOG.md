@@ -1,5 +1,17 @@
 # konsistent
 
+## 1.0.0-beta.15
+
+### Patch Changes
+
+- 6c37f17: feat(konsistent): support enforcing specific class methods on `declareClasses` and `exportClasses`
+- e8df57e: feat(konsistent): add `callMethods` predicate
+- 0a3105d: feat(konsistent): add ability to enforce a specific value on constants in `declareConstants` and `exportConstants`
+- Updated dependencies [6c37f17]
+- Updated dependencies [e8df57e]
+- Updated dependencies [0a3105d]
+  - @konsistent/convention@1.0.0-beta.15
+
 ## 1.0.0-beta.14
 
 ### Patch Changes
