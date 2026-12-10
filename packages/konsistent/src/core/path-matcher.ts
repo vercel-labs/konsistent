@@ -313,6 +313,43 @@ function matchCandidatePaths(opts: {
   return opts.candidatePaths.filter((path) => isMatch(path));
 }
 
+/*
+ * Tests a single path against one negative pattern.
+ *
+ * A negative entry without placeholders is a glob and is matched as one. A
+ * negative entry with placeholders must be matched by the same segment walker
+ * the positive entries use, because `patternToGlob` replaces `{name:matches(x)}`
+ * with `*` and drops the constraint entirely: converting the entry to a glob
+ * would make `!packages/{p:matches(^(a|b)$)}` exclude every `packages/*`, not
+ * just `a` and `b`. The glob form stays useful as a coarse candidate set, and
+ * this check is what applies the constraint to those candidates.
+ */
+function matchesNegativePattern(opts: {
+  pattern: string;
+  filePath: string;
+}): boolean {
+  const { pattern, filePath } = opts;
+  if (!hasPlaceholders(pattern)) {
+    return picomatch.isMatch(filePath, pattern, { posix: true });
+  }
+  return (
+    tryExtractPlaceholders({
+      pathSegments: filePath.split("/"),
+      pattern,
+    }) !== null
+  );
+}
+
+function withAncestors(path: string): string[] {
+  const result = [path];
+  let current = path;
+  while (current.includes("/")) {
+    current = current.slice(0, current.lastIndexOf("/"));
+    result.push(current);
+  }
+  return result;
+}
+
 function toPlaceholderMap(opts: {
   raw: Record<string, string>;
   kebabToPascalMap?: Record<string, string>;
@@ -480,24 +517,40 @@ export async function matchPaths(opts: {
     return positiveResults;
   }
 
-  const negativeGlobs = negativePatterns.map(patternToGlob);
   if (candidatePaths !== undefined) {
-    const isNegativeMatch = picomatch(negativeGlobs, { posix: true });
     return positiveResults.filter((result) => {
-      const pathAndAncestors = [result.path];
-      let current = result.path;
-      while (current.includes("/")) {
-        current = current.slice(0, current.lastIndexOf("/"));
-        pathAndAncestors.push(current);
-      }
-      return !pathAndAncestors.some((path) => isNegativeMatch(path));
+      const pathAndAncestors = withAncestors(result.path);
+      return !negativePatterns.some((pattern) =>
+        pathAndAncestors.some((path) =>
+          matchesNegativePattern({ filePath: path, pattern })
+        )
+      );
     });
   }
 
-  const negatedPaths = await fileSystem.glob(negativeGlobs);
-  const excludePaths = negatedPaths.map((p) =>
-    p.endsWith("/") ? p.slice(0, -1) : p
+  const constrainedNegatives = negativePatterns.filter((pattern) =>
+    hasPlaceholders(pattern)
   );
+  const plainNegatives = negativePatterns.filter(
+    (pattern) => !hasPlaceholders(pattern)
+  );
+  const plainNegatedPaths =
+    plainNegatives.length === 0 ? [] : await fileSystem.glob(plainNegatives);
+
+  const constrainedNegatedPaths = (
+    await Promise.all(
+      constrainedNegatives.map(async (pattern) => {
+        const candidates = await fileSystem.glob([patternToGlob(pattern)]);
+        return candidates
+          .map((p) => (p.endsWith("/") ? p.slice(0, -1) : p))
+          .filter((p) => matchesNegativePattern({ filePath: p, pattern }));
+      })
+    )
+  ).flat();
+
+  const excludePaths = plainNegatedPaths
+    .map((p) => (p.endsWith("/") ? p.slice(0, -1) : p))
+    .concat(constrainedNegatedPaths);
 
   return positiveResults.filter(
     (r) =>
