@@ -40,6 +40,7 @@ export {
 } from "./import-source-selector.js";
 export type {
   CallFunctionDefinitionV1,
+  CallMethodDefinitionV1,
   ClassDefinitionV1,
   DeclarationDefinitionV1,
   ExportDefinitionV1,
@@ -56,6 +57,7 @@ export type {
 } from "./schemas.js";
 export {
   CallFunctionDefinitionV1Schema,
+  CallMethodDefinitionV1Schema,
   ClassDefinitionV1Schema,
   DeclarationDefinitionV1Schema,
   ExportDefinitionV1Schema,

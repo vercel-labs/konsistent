@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CallFunctionDefinitionV1Schema,
+  CallMethodDefinitionV1Schema,
   ClassDefinitionV1Schema,
   ExportDefinitionV1Schema,
   FunctionDefinitionV1Schema,
@@ -71,6 +72,33 @@ describe("symbol definition schemas", () => {
     expect(
       CallFunctionDefinitionV1Schema.safeParse({
         arguments: ["'email'", 1],
+        name: "send",
+      }).success
+    ).toBe(false);
+  });
+
+  it("accepts call method definitions with optional receiver and arguments", () => {
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        arguments: ["'email'", "options"],
+        name: "send",
+        on: "client",
+      }).success
+    ).toBe(true);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        name: "send",
+      }).success
+    ).toBe(true);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        name: "send",
+        on: 123,
+      }).success
+    ).toBe(false);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        extra: true,
         name: "send",
       }).success
     ).toBe(false);

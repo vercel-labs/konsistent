@@ -240,6 +240,11 @@ describe("ConfigV1Schema", () => {
               "initialize",
               { arguments: ["'email'"], name: "send" },
             ],
+            callMethods: [
+              "validate",
+              "console.log",
+              { arguments: ["'email'"], name: "send", on: "client" },
+            ],
             declareClasses: [
               {
                 extend: "BaseClass",

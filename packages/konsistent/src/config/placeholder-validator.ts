@@ -376,6 +376,14 @@ function collectUsagesInPredicates(opts: {
     usages,
   });
   collectUsagesInDefinitionList({
+    arrayFields: ["arguments"],
+    declared,
+    key: `${prefix}.callMethods`,
+    list: predicates.callMethods,
+    objectFields: ["name", "on"],
+    usages,
+  });
+  collectUsagesInDefinitionList({
     declared,
     extendField: true,
     key: `${prefix}.declareInterfaces`,

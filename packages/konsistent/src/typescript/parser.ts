@@ -601,16 +601,20 @@ function unwrapCallExpressionName(expression: Expression): Expression {
   return current;
 }
 
-function extractCallName(opts: {
+function extractCallTarget(opts: {
   expression: Expression;
   parsedSource: ParsedSource;
-}): string | undefined {
+}): { name: string; receiver?: string } | undefined {
   const expression = unwrapCallExpressionName(opts.expression);
   if (isIdentifier(expression)) {
-    return opts.parsedSource.getText({ node: expression });
+    return { name: opts.parsedSource.getText({ node: expression }) };
   }
   if (isPropertyAccessExpression(expression)) {
-    return opts.parsedSource.getText({ node: expression.name });
+    const receiverNode = unwrapCallExpressionName(expression.expression);
+    return {
+      name: opts.parsedSource.getText({ node: expression.name }),
+      receiver: opts.parsedSource.getText({ node: receiverNode }),
+    };
   }
 }
 
@@ -621,18 +625,22 @@ function processCalls(opts: {
 }): void {
   const { node, parsedSource, collector } = opts;
   if (isCallExpression(node)) {
-    const name = extractCallName({
+    const target = extractCallTarget({
       expression: node.expression,
       parsedSource,
     });
-    if (name) {
-      collector.calls.push({
+    if (target) {
+      const callInfo: CallInfo = {
         arguments: node.arguments.map((argument) =>
           parsedSource.getText({ node: argument })
         ),
-        name,
+        name: target.name,
         pos: getPosition({ node, parsedSource }),
-      });
+      };
+      if (target.receiver !== undefined) {
+        callInfo.receiver = target.receiver;
+      }
+      collector.calls.push(callInfo);
     }
   }
 

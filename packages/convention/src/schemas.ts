@@ -77,6 +77,12 @@ export const CallFunctionDefinitionV1Schema = z.strictObject({
   name: z.string(),
 });
 
+export const CallMethodDefinitionV1Schema = z.strictObject({
+  arguments: z.array(z.string()).optional(),
+  name: z.string(),
+  on: z.string().optional(),
+});
+
 const ExtendDefinitionV1Schema = z.union([
   z.string(),
   z.strictObject({
@@ -98,6 +104,9 @@ export const ClassDefinitionV1Schema = z.strictObject({
 
 const CallFunctionsPredicateV1Schema = z.array(
   z.union([z.string(), CallFunctionDefinitionV1Schema])
+);
+const CallMethodsPredicateV1Schema = z.array(
+  z.union([z.string(), CallMethodDefinitionV1Schema])
 );
 const ExportValuesPredicateV1Schema = z.array(
   z.union([z.string(), ExportDefinitionV1Schema])
@@ -156,6 +165,7 @@ export const MustPredicatesV1Schema = z.strictObject({
     description: "Use callFunctions instead.",
   }),
   callFunctions: CallFunctionsPredicateV1Schema.optional(),
+  callMethods: CallMethodsPredicateV1Schema.optional(),
   declareClasses: z
     .array(z.union([z.string(), ClassDefinitionV1Schema]))
     .optional(),
@@ -328,6 +338,9 @@ export type IfConditionV1 = z.infer<typeof IfConditionV1Schema>;
 export type FunctionDefinitionV1 = z.infer<typeof FunctionDefinitionV1Schema>;
 export type CallFunctionDefinitionV1 = z.infer<
   typeof CallFunctionDefinitionV1Schema
+>;
+export type CallMethodDefinitionV1 = z.infer<
+  typeof CallMethodDefinitionV1Schema
 >;
 export type InterfaceDefinitionV1 = z.infer<typeof InterfaceDefinitionV1Schema>;
 export type ClassDefinitionV1 = z.infer<typeof ClassDefinitionV1Schema>;

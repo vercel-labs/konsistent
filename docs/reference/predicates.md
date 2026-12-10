@@ -18,6 +18,7 @@ The full machine-readable schema lives at `node_modules/konsistent/konsistent.sc
   - [`declareClasses`](#declareclasses)
 - [Call predicates](#call-predicates)
   - [`callFunctions`](#callfunctions)
+  - [`callMethods`](#callmethods)
 - [Export predicates](#export-predicates)
   - [`exportValues`](#exportvalues)
   - [`exportTypes`](#exporttypes)
@@ -234,6 +235,43 @@ expression strings and checks them from left to right. It uses prefix matching,
 so additional call arguments are allowed. String literals are compared by
 their decoded value, which makes `"'email'"` and `"\"email\""` equivalent.
 
+Calls made through computed member access, such as `client["send"]()`, and
+constructor calls such as `new Client()` do not match.
+
+### `callMethods`
+
+Assert that the file calls a method (member call expression) on a class,
+instance, object, or namespace. Unlike `callFunctions`, standalone function
+calls such as `send()` do not match `callMethods`.
+
+```json
+"must": {
+  "callMethods": [
+    "validate",
+    "this.client.connect",
+    {
+      "name": "send",
+      "on": "client",
+      "arguments": ["'email'", "options"]
+    }
+  ]
+}
+```
+
+| Field       | Type       | Description                                                                                                       |
+| ----------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`      | string     | Expected method name (including private names such as `#validate`). Templates allowed.                            |
+| `on`        | string     | Optional. Expected receiver expression, matched by exact normalized expression (ignoring whitespace/parentheses). |
+| `arguments` | `string[]` | Optional. TypeScript expression strings checked from left to right using prefix matching.                         |
+
+String entries support two forms (evaluated after template resolution):
+
+- A bare method name such as `"validate"`, which matches `.validate(...)` on any receiver.
+- Dot shorthand `"receiver.method"` such as `"console.log"` or `"this.client.connect"`, which splits on the last `.` into `{ "on": "<receiver>", "name": "<method>" }`.
+
+Optional chaining (`client?.send()`, `client.send?.()`) and unwrapped type or
+non-null assertions (`(client as Api).send()`, `client!.send()`) match `on: "client"`.
+Chained receivers require an exact expression match: `on: "client"` does not match `this.client.send()`.
 Calls made through computed member access, such as `client["send"]()`, and
 constructor calls such as `new Client()` do not match.
 

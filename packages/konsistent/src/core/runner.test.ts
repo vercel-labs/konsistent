@@ -3227,4 +3227,62 @@ describe("caching behavior", () => {
     );
     expect(diagnostics).toHaveLength(4);
   });
+
+  it("evaluates callMethods in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        ["src/index.ts", "send();\nconsole.log('hi');\nclient.blocked();\n"],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            callMethods: [
+              "send",
+              "client.init",
+              { arguments: ["'ok'"], name: "notify", on: "client" },
+            ],
+          },
+          mustNot: {
+            callMethods: ["console.log", "blocked"],
+          },
+          name: "call-methods-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Missing call to method "send"',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Missing call to method "init" on "client"',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message:
+            'Missing call to method "notify" on "client" with configured arguments',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to method "log" on "console"',
+          predicateName: "mustNot.callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to method "blocked"',
+          predicateName: "mustNot.callMethods",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(5);
+  });
 });
