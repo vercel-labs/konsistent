@@ -30,9 +30,33 @@ describe("barrel-files fixture", () => {
     await expect(runCli({ args: ["check"], cwd })).resolves.not.toThrow();
   });
 
-  it("konsistent validate accepts the areBarrelFiles predicate", async () => {
+  it("konsistent validate accepts the beBarrelFiles predicate", async () => {
     const { stdout } = await runCli({ args: ["validate"], cwd });
     expect(stdout).toContain("Configuration is valid");
+  });
+
+  it("konsistent check exits 1 when mustNot.beBarrelFiles matches a barrel file", async () => {
+    try {
+      await runCli({
+        args: [
+          "check",
+          "--config-path",
+          resolve(cwd, "konsistent-reverse.json"),
+        ],
+        cwd,
+      });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        stderr: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain("Forbidden barrel file");
+      expect(error.stdout).toContain("barrels-must-not-be-pure");
+    }
   });
 });
 

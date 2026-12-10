@@ -7,7 +7,7 @@
       "must": [
         {
           "for": { "files": "index.ts" },
-          "mustNot": { "areBarrelFiles": true }
+          "mustNot": { "beBarrelFiles": true }
         }
       ]
     }

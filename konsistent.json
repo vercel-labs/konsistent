@@ -54,7 +54,7 @@
             "files": ["src/**/index.ts"]
           },
           "must": {
-            "areBarrelFiles": true
+            "beBarrelFiles": true
           }
         }
       ]

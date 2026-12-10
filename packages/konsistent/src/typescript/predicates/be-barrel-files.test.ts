@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PredicateContext } from "../../core/context.js";
 import type { FileStructure } from "../types.js";
-import { checkAreBarrelFiles } from "./are-barrel-files.js";
+import { checkBeBarrelFiles } from "./be-barrel-files.js";
 
 function createMockContext(opts: { path: string }): PredicateContext {
   return {
@@ -34,9 +34,9 @@ function createMockFileStructure(opts: {
   };
 }
 
-describe("checkAreBarrelFiles", () => {
+describe("checkBeBarrelFiles", () => {
   it("returns no diagnostics when expected is false", () => {
-    const result = checkAreBarrelFiles({
+    const result = checkBeBarrelFiles({
       context: createMockContext({ path: "src/index.ts" }),
       expected: false,
       fileStructure: createMockFileStructure({
@@ -49,7 +49,7 @@ describe("checkAreBarrelFiles", () => {
   });
 
   it("returns no diagnostics when file has no non-barrel statements", () => {
-    const result = checkAreBarrelFiles({
+    const result = checkBeBarrelFiles({
       context: createMockContext({ path: "src/index.ts" }),
       expected: true,
       fileStructure: createMockFileStructure({ nonBarrelStatements: [] }),
@@ -58,7 +58,7 @@ describe("checkAreBarrelFiles", () => {
   });
 
   it("emits one diagnostic per non-barrel statement", () => {
-    const result = checkAreBarrelFiles({
+    const result = checkBeBarrelFiles({
       context: createMockContext({ path: "src/index.ts" }),
       expected: true,
       fileStructure: createMockFileStructure({
@@ -69,7 +69,7 @@ describe("checkAreBarrelFiles", () => {
       }),
     });
     expect(result).toHaveLength(2);
-    expect(result[0].predicateName).toBe("areBarrelFiles");
+    expect(result[0].predicateName).toBe("beBarrelFiles");
     expect(result[0].filePath).toBe("src/index.ts");
     expect(result[0].line).toBe(3);
     expect(result[0].column).toBe(1);
@@ -81,7 +81,7 @@ describe("checkAreBarrelFiles", () => {
   });
 
   it("uses kind-specific messages for default-expression, named-export-local, and export-equals", () => {
-    const result = checkAreBarrelFiles({
+    const result = checkBeBarrelFiles({
       context: createMockContext({ path: "src/index.ts" }),
       expected: true,
       fileStructure: createMockFileStructure({
@@ -100,7 +100,7 @@ describe("checkAreBarrelFiles", () => {
   });
 
   it("includes conventionName when provided", () => {
-    const result = checkAreBarrelFiles({
+    const result = checkBeBarrelFiles({
       context: createMockContext({ path: "src/index.ts" }),
       conventionName: "barrel-only",
       expected: true,
@@ -111,5 +111,19 @@ describe("checkAreBarrelFiles", () => {
       }),
     });
     expect(result[0].conventionName).toBe("barrel-only");
+  });
+
+  it("preserves a custom deprecated predicateName when provided", () => {
+    const result = checkBeBarrelFiles({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: true,
+      fileStructure: createMockFileStructure({
+        nonBarrelStatements: [
+          { kind: "declaration", pos: { column: 1, line: 1 } },
+        ],
+      }),
+      predicateName: "areBarrelFiles",
+    });
+    expect(result[0].predicateName).toBe("areBarrelFiles");
   });
 });
