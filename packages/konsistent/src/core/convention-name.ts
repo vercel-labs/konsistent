@@ -42,6 +42,14 @@ type PredicateRule = (opts: {
 
 const PREDICATE_RULES: Record<string, PredicateRule> = Object.create(null);
 Object.assign(PREDICATE_RULES, {
+  areBarrelFiles: ({ items, negated }) =>
+    (items[0] === false) === negated
+      ? "must-be-barrel-files"
+      : "must-not-be-barrel-files",
+  beBarrelFiles: ({ items, negated }) =>
+    (items[0] === false) === negated
+      ? "must-be-barrel-files"
+      : "must-not-be-barrel-files",
   callFunction: ({ items, negated }) => {
     const kebab = deriveKebabFromName(
       getItemName(items[0] as string | { name: string })
@@ -312,6 +320,7 @@ const PREDICATE_PRIORITY = [
   "importTypesFromParents",
   "importTypesFromExternals",
   "useDeclarationOrder",
+  "beBarrelFiles",
   "areBarrelFiles",
 ] satisfies readonly (keyof MustPredicatesV1)[];
 

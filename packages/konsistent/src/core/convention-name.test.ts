@@ -474,6 +474,29 @@ describe("generateConventionName", () => {
     });
   });
 
+  describe("beBarrelFiles and deprecated areBarrelFiles", () => {
+    it("generates descriptive names for positive and negative checks", () => {
+      expect(generateConventionName({ must: { beBarrelFiles: true } })).toBe(
+        "must-be-barrel-files"
+      );
+      expect(generateConventionName({ must: { beBarrelFiles: false } })).toBe(
+        "must-not-be-barrel-files"
+      );
+      expect(generateConventionName({ mustNot: { beBarrelFiles: true } })).toBe(
+        "must-not-be-barrel-files"
+      );
+      expect(
+        generateConventionName({ mustNot: { beBarrelFiles: false } })
+      ).toBe("must-be-barrel-files");
+      expect(generateConventionName({ must: { areBarrelFiles: true } })).toBe(
+        "must-be-barrel-files"
+      );
+      expect(
+        generateConventionName({ mustNot: { areBarrelFiles: true } })
+      ).toBe("must-not-be-barrel-files");
+    });
+  });
+
   describe("edge cases", () => {
     it("returns convention for empty must object", () => {
       expect(generateConventionName({ must: {} })).toBe("convention");

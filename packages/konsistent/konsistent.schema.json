@@ -602,6 +602,11 @@
                 "type": "object",
                 "properties": {
                   "areBarrelFiles": {
+                    "deprecated": true,
+                    "description": "Use beBarrelFiles instead.",
+                    "type": "boolean"
+                  },
+                  "beBarrelFiles": {
                     "type": "boolean"
                   },
                   "callFunction": {
@@ -2124,6 +2129,11 @@
                 "type": "object",
                 "properties": {
                   "areBarrelFiles": {
+                    "deprecated": true,
+                    "description": "Use beBarrelFiles instead.",
+                    "type": "boolean"
+                  },
+                  "beBarrelFiles": {
                     "type": "boolean"
                   },
                   "callFunction": {
@@ -3739,6 +3749,11 @@
                         "type": "object",
                         "properties": {
                           "areBarrelFiles": {
+                            "deprecated": true,
+                            "description": "Use beBarrelFiles instead.",
+                            "type": "boolean"
+                          },
+                          "beBarrelFiles": {
                             "type": "boolean"
                           },
                           "callFunction": {
@@ -5853,6 +5868,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -7375,6 +7395,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -9485,6 +9510,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -11007,6 +11037,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -13115,6 +13150,11 @@
                                   "type": "object",
                                   "properties": {
                                     "areBarrelFiles": {
+                                      "deprecated": true,
+                                      "description": "Use beBarrelFiles instead.",
+                                      "type": "boolean"
+                                    },
+                                    "beBarrelFiles": {
                                       "type": "boolean"
                                     },
                                     "callFunction": {
@@ -14637,6 +14677,11 @@
                                   "type": "object",
                                   "properties": {
                                     "areBarrelFiles": {
+                                      "deprecated": true,
+                                      "description": "Use beBarrelFiles instead.",
+                                      "type": "boolean"
+                                    },
+                                    "beBarrelFiles": {
                                       "type": "boolean"
                                     },
                                     "callFunction": {
@@ -16178,6 +16223,11 @@
                     "type": "object",
                     "properties": {
                       "areBarrelFiles": {
+                        "deprecated": true,
+                        "description": "Use beBarrelFiles instead.",
+                        "type": "boolean"
+                      },
+                      "beBarrelFiles": {
                         "type": "boolean"
                       },
                       "callFunction": {
@@ -17757,6 +17807,11 @@
                         "type": "object",
                         "properties": {
                           "areBarrelFiles": {
+                            "deprecated": true,
+                            "description": "Use beBarrelFiles instead.",
+                            "type": "boolean"
+                          },
+                          "beBarrelFiles": {
                             "type": "boolean"
                           },
                           "callFunction": {
@@ -19871,6 +19926,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -21393,6 +21453,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -23503,6 +23568,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -25025,6 +25095,11 @@
                                       "type": "object",
                                       "properties": {
                                         "areBarrelFiles": {
+                                          "deprecated": true,
+                                          "description": "Use beBarrelFiles instead.",
+                                          "type": "boolean"
+                                        },
+                                        "beBarrelFiles": {
                                           "type": "boolean"
                                         },
                                         "callFunction": {
@@ -27133,6 +27208,11 @@
                                   "type": "object",
                                   "properties": {
                                     "areBarrelFiles": {
+                                      "deprecated": true,
+                                      "description": "Use beBarrelFiles instead.",
+                                      "type": "boolean"
+                                    },
+                                    "beBarrelFiles": {
                                       "type": "boolean"
                                     },
                                     "callFunction": {
@@ -28655,6 +28735,11 @@
                                   "type": "object",
                                   "properties": {
                                     "areBarrelFiles": {
+                                      "deprecated": true,
+                                      "description": "Use beBarrelFiles instead.",
+                                      "type": "boolean"
+                                    },
+                                    "beBarrelFiles": {
                                       "type": "boolean"
                                     },
                                     "callFunction": {
@@ -30196,6 +30281,11 @@
                     "type": "object",
                     "properties": {
                       "areBarrelFiles": {
+                        "deprecated": true,
+                        "description": "Use beBarrelFiles instead.",
+                        "type": "boolean"
+                      },
+                      "beBarrelFiles": {
                         "type": "boolean"
                       },
                       "callFunction": {

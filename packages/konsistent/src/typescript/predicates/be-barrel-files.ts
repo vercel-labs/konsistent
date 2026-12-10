@@ -12,14 +12,22 @@ const MESSAGES: Record<NonBarrelStatementInfo["kind"], string> = {
   "named-export-local": "Barrel file must only re-export imported identifiers",
 };
 
-export function checkAreBarrelFiles(opts: {
+export function checkBeBarrelFiles(opts: {
   expected: boolean;
   context: PredicateContext;
   fileStructure: FileStructure;
   conventionName?: string;
+  predicateName?: "areBarrelFiles" | "beBarrelFiles";
   severity?: DiagnosticSeverity;
 }): Diagnostic[] {
-  const { expected, context, fileStructure, conventionName, severity } = opts;
+  const {
+    expected,
+    context,
+    fileStructure,
+    conventionName,
+    predicateName = "beBarrelFiles",
+    severity,
+  } = opts;
   if (!expected) {
     return [];
   }
@@ -31,7 +39,7 @@ export function checkAreBarrelFiles(opts: {
       filePath: context.path,
       line: entry.pos.line,
       message: MESSAGES[entry.kind],
-      predicateName: "areBarrelFiles",
+      predicateName,
       severity,
     })
   );

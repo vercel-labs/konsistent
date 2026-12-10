@@ -231,6 +231,7 @@ describe("deprecated-predicates fixture", () => {
   it("konsistent validate exits 0 and names every replacement", async () => {
     const { stdout, stderr } = await runCli({ args: ["validate"], cwd });
     expect(stdout).toContain("Configuration is valid");
+    expect(stderr).toContain('Use "beBarrelFiles" instead.');
     expect(stderr).toContain('Use "callFunctions" instead.');
     expect(stderr).toContain('Use "exportValues" instead.');
     expect(stderr).toContain('Use "importValues" instead.');

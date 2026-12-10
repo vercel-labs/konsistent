@@ -27,7 +27,7 @@
     {
       "name": "native-barrel",
       "paths": "src/barrel.ts",
-      "must": { "areBarrelFiles": true, "exportTypesFrom": ["./missing"] }
+      "must": { "beBarrelFiles": true, "exportTypesFrom": ["./missing"] }
     }
   ]
 }

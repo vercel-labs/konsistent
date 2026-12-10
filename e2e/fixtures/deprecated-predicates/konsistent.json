@@ -11,6 +11,9 @@
         "importFromCurrentDir": true,
         "importFromParents": true,
         "importFromExternals": true
+      },
+      "mustNot": {
+        "areBarrelFiles": true
       }
     }
   ]

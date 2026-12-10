@@ -17,9 +17,10 @@ describe("collectDeprecationWarnings", () => {
 
     const warnings = collectDeprecationWarnings({ config });
 
-    expect(warnings).toHaveLength(7);
+    expect(warnings).toHaveLength(8);
     expect(warnings).toEqual(
       expect.arrayContaining([
+        expect.stringContaining('Use "beBarrelFiles" instead.'),
         expect.stringContaining('Use "callFunctions" instead.'),
         expect.stringContaining('Use "exportValues" instead.'),
         expect.stringContaining('Use "importValues" instead.'),

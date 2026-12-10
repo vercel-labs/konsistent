@@ -18,7 +18,7 @@ import { checkHaveType } from "../predicates/have-type.js";
 import { hasImport, hasImportFrom } from "../typescript/import-matcher.js";
 import type { TypeScriptSession } from "../typescript/native-session.js";
 import { createTypeScriptSession } from "../typescript/native-session.js";
-import { checkAreBarrelFiles } from "../typescript/predicates/are-barrel-files.js";
+import { checkBeBarrelFiles } from "../typescript/predicates/be-barrel-files.js";
 import { checkCallFunctions } from "../typescript/predicates/call-functions.js";
 import { checkDeclareClasses } from "../typescript/predicates/declare-classes.js";
 import { checkDeclareConstants } from "../typescript/predicates/declare-constants.js";
@@ -122,6 +122,7 @@ export const TS_PREDICATES = new Set([
   "importTypesFromParents",
   "importTypesFromExternals",
   "useDeclarationOrder",
+  "beBarrelFiles",
   "areBarrelFiles",
 ]);
 
@@ -422,10 +423,27 @@ Object.assign(TS_PREDICATE_HANDLERS, {
     severity,
   }) =>
     must.areBarrelFiles
-      ? checkAreBarrelFiles({
+      ? checkBeBarrelFiles({
           context,
           conventionName,
           expected: must.areBarrelFiles,
+          fileStructure,
+          predicateName: "areBarrelFiles",
+          severity,
+        })
+      : [],
+  beBarrelFiles: ({
+    must,
+    context,
+    fileStructure,
+    conventionName,
+    severity,
+  }) =>
+    must.beBarrelFiles
+      ? checkBeBarrelFiles({
+          context,
+          conventionName,
+          expected: must.beBarrelFiles,
           fileStructure,
           severity,
         })
@@ -1249,6 +1267,7 @@ function formatForbiddenMessage(opts: {
       return `Forbidden declaration order "${(value as string[])
         .map((entry) => context.resolveTemplate(entry))
         .join('", "')}"`;
+    case "beBarrelFiles":
     case "areBarrelFiles":
       return value === false
         ? "Forbidden non-barrel file"
