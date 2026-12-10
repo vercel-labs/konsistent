@@ -1,5 +1,25 @@
 # konsistent
 
+## 1.0.0-beta.14
+
+### Patch Changes
+
+- 99cd35b: feat(konsistent): ship konsistent skills with the package for PNPM agent skills
+- d62bc91: fix(konsistent): accept local constants exported with `export { name }` in `exportConstants`
+- 286b16b: fix(konsistent): deprecate `areBarrelFiles` predicate name in favor of `beBarrelFiles`
+- 2bd2753: fix(konsistent): fix `exportFunctions` and `declareFunctions` to ignore whitespace formatting when evaluating types
+- be39c40: fix(konsistent): deprecate `callFunction` predicate name in favor of `callFunctions`
+- 506ff7f: chore(konsistent): streamline TS and tsdown config for more appropriate build setup
+- 82d3e94: chore(konsistent): harden against certain problematic security and API design patterns
+- 1a0b72b: fix(konsistent): report TypeScript predicates matched to directories as a misconfiguration
+- 63e250a: fix(konsistent): respect repository minimum release age config in update notices and for explicit updates
+- 6c62b2c: fix(konsistent): fix `declareClasses`, `exportClasses`, `declareInterfaces`, `exportInterfaces` to ignore whitespace formatting when evaluating types
+- Updated dependencies [286b16b]
+- Updated dependencies [be39c40]
+- Updated dependencies [506ff7f]
+- Updated dependencies [82d3e94]
+  - @konsistent/convention@1.0.0-beta.14
+
 ## 1.0.0-beta.13
 
 ### Patch Changes
