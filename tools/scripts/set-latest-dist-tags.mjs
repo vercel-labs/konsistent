@@ -3,10 +3,13 @@
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 
 const rootDir = path.resolve(import.meta.dirname, "..", "..");
 const packagesRootDir = path.join(rootDir, "packages");
 const pnpmCommand = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
+const CI_PUBLISH_WAIT_INTERVAL_MS = 30_000;
+const CI_PUBLISH_WAIT_TIMEOUT_MS = 300_000;
 const DIST_TAG_LINE_RE = /^(?<tag>[^:\s]+):\s*(?<version>\S+)$/u;
 const NUMERIC_IDENTIFIER_RE = /^\d+$/u;
 const SEMVER_RE =
@@ -354,17 +357,42 @@ async function getDistTags({ packageName }) {
   return distTags;
 }
 
-async function getPackageRegistryState({ packageName }) {
-  const [registryVersions, distTags] = await Promise.all([
+async function getPackageRegistryState({
+  expectedVersion,
+  packageName,
+  waitForPublish = false,
+}) {
+  const [registryVersions, initialDistTags] = await Promise.all([
     getRegistryVersions({ packageName }),
     getDistTags({ packageName }),
   ]);
+  let distTags = initialDistTags;
+  let publishedVersions = [
+    ...new Set([...registryVersions, ...distTags.values()]),
+  ];
+
+  if (waitForPublish && !publishedVersions.includes(expectedVersion)) {
+    console.log(
+      `Waiting for ${packageName}@${expectedVersion} to appear on npm...`
+    );
+    const deadline = Date.now() + CI_PUBLISH_WAIT_TIMEOUT_MS;
+
+    while (Date.now() < deadline) {
+      // biome-ignore lint/performance/noAwaitInLoops: sequential polling waits for npm async publish completion.
+      await delay(CI_PUBLISH_WAIT_INTERVAL_MS);
+      distTags = await getDistTags({ packageName });
+      publishedVersions = [
+        ...new Set([...registryVersions, ...distTags.values()]),
+      ];
+      if (publishedVersions.includes(expectedVersion)) {
+        break;
+      }
+    }
+  }
 
   return {
     latestVersion: distTags.get("latest") ?? null,
-    publishedVersions: [
-      ...new Set([...registryVersions, ...distTags.values()]),
-    ],
+    publishedVersions,
   };
 }
 
@@ -470,7 +498,9 @@ async function main() {
 
       const { latestVersion, publishedVersions } =
         await getPackageRegistryState({
+          expectedVersion: pkg.version,
           packageName: pkg.name,
+          waitForPublish: Boolean(process.env.CI) && !dryRun,
         });
       return createPlan({
         highestVersion: getHighestVersion({
