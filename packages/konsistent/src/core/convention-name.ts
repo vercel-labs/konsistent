@@ -64,6 +64,20 @@ Object.assign(PREDICATE_RULES, {
     const prefix = negated ? "must-not-call" : "must-call";
     return kebab ? `${prefix}-${kebab}-function` : `${prefix}-function`;
   },
+  callMethods: ({ items, negated }) => {
+    const item = items[0] as string | { name: string; on?: string };
+    let raw: string;
+    if (typeof item === "string") {
+      raw = item;
+    } else if (item.on === undefined) {
+      raw = item.name;
+    } else {
+      raw = `${item.on}.${item.name}`;
+    }
+    const kebab = sourceToKebab(raw);
+    const prefix = negated ? "must-not-call" : "must-call";
+    return kebab ? `${prefix}-${kebab}-method` : `${prefix}-method`;
+  },
   declareClasses: ({ items, negated }) => {
     const kebab = deriveKebabFromName(
       getItemName(items[0] as string | { name: string })
@@ -287,6 +301,7 @@ const PREDICATE_PRIORITY = [
   "declareFunctions",
   "callFunctions",
   "callFunction",
+  "callMethods",
   "declareInterfaces",
   "declareClasses",
   "exportValues",

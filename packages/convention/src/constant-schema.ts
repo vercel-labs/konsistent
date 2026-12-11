@@ -101,8 +101,9 @@ export const ConstantValueSchemaV1Schema = z.union([
 ]);
 
 const TypeExpressionV1Schema = z.string().min(1);
+const ValueExpressionV1Schema = z.string().min(1);
 
-export const ConstantDefinitionV1Schema = z.union([
+export const TypeDefinitionV1Schema = z.union([
   z.strictObject({
     name: z.string(),
   }),
@@ -116,9 +117,24 @@ export const ConstantDefinitionV1Schema = z.union([
   }),
 ]);
 
-export const ExportConstantDefinitionV1Schema = ConstantDefinitionV1Schema;
+export const ConstantDefinitionV1Schema = z.union([
+  z.strictObject({
+    name: z.string(),
+    value: ValueExpressionV1Schema.optional(),
+  }),
+  z.strictObject({
+    name: z.string(),
+    schema: ConstantValueSchemaV1Schema,
+    value: ValueExpressionV1Schema.optional(),
+  }),
+  z.strictObject({
+    name: z.string(),
+    type: TypeExpressionV1Schema,
+    value: ValueExpressionV1Schema.optional(),
+  }),
+]);
 
-export const TypeDefinitionV1Schema = ConstantDefinitionV1Schema;
+export const ExportConstantDefinitionV1Schema = ConstantDefinitionV1Schema;
 
 export const ExportTypeDefinitionV1Schema = z.union([
   z.strictObject({

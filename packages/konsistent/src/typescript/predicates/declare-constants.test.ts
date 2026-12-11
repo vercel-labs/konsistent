@@ -163,4 +163,41 @@ describe("checkDeclareConstants", () => {
       'Constant "settings" must have an explicit type annotation'
     );
   });
+
+  it("validates constant value expressions", () => {
+    const passing = checkDeclareConstants({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        { name: "ref", value: "SomeVar" },
+        { name: "count", type: "number", value: "4" },
+        { name: "greeting", value: "'hello world!'" },
+      ],
+      fileStructure: parseSource({
+        source: [
+          "const ref = SomeVar;",
+          "const count: number = 4;",
+          'const greeting = "hello world!";',
+        ].join("\n"),
+      }),
+    });
+    expect(passing).toEqual([]);
+
+    const failing = checkDeclareConstants({
+      context: createMockContext({ path: "src/index.ts" }),
+      expected: [
+        { name: "greeting", value: "'hello world!'" },
+        { name: "ambient", value: "4" },
+      ],
+      fileStructure: parseSource({
+        source: [
+          "const greeting = `hello world!`;",
+          "declare const ambient: number;",
+        ].join("\n"),
+      }),
+    });
+    expect(failing.map((d) => d.message)).toEqual([
+      `Constant "greeting" must have value "'hello world!'"`,
+      'Constant "ambient" must have value "4"',
+    ]);
+  });
 });

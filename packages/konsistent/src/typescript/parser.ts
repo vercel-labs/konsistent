@@ -1,4 +1,5 @@
 import type {
+  ClassDeclaration,
   ExportAssignment,
   ExportDeclaration,
   Expression,
@@ -24,12 +25,14 @@ import {
   isIdentifier,
   isImportDeclaration,
   isInterfaceDeclaration,
+  isMethodDeclaration,
   isModuleDeclaration,
   isNamedExports,
   isNamedImports,
   isNamespaceImport,
   isNonNullExpression,
   isParenthesizedExpression,
+  isPrivateIdentifier,
   isPropertyAccessExpression,
   isSatisfiesExpression,
   isTypeAliasDeclaration,
@@ -486,14 +489,45 @@ function processVariableStatement(opts: {
   for (const decl of node.declarationList.declarations) {
     if (isIdentifier(decl.name)) {
       const pos = getPosition({ node, parsedSource });
-      collector.constants.push({
+      const constantInfo: ConstantInfo = {
         name: parsedSource.getText({ node: decl.name }),
         pos,
         typeInfo: parseTypeShape({ node: decl.type, source: parsedSource }),
         typeName: extractTypeAnnotation({ node: decl.type, parsedSource }),
+      };
+      if (decl.initializer) {
+        constantInfo.initializer = parsedSource.getText({
+          node: decl.initializer,
+        });
+      }
+      collector.constants.push(constantInfo);
+    }
+  }
+}
+
+function extractClassMethods(opts: {
+  node: ClassDeclaration;
+  parsedSource: ParsedSource;
+}): FunctionInfo[] {
+  const { node, parsedSource } = opts;
+  const methods: FunctionInfo[] = [];
+  for (const member of node.members) {
+    if (
+      isMethodDeclaration(member) &&
+      (isIdentifier(member.name) || isPrivateIdentifier(member.name))
+    ) {
+      methods.push({
+        name: parsedSource.getText({ node: member.name }),
+        params: extractParams({ params: member.parameters, parsedSource }),
+        pos: getPosition({ node: member, parsedSource }),
+        returnType: extractTypeAnnotation({
+          node: member.type,
+          parsedSource,
+        }),
       });
     }
   }
+  return methods;
 }
 
 function processDeclaration(opts: {
@@ -532,6 +566,7 @@ function processDeclaration(opts: {
     collector.classes.push({
       extends: extendsClauses[0]?.name,
       implements: implementsClauses.map((c) => c.name),
+      methods: extractClassMethods({ node, parsedSource }),
       name: parsedSource.getText({ node: node.name }),
       pos,
     });
@@ -601,16 +636,20 @@ function unwrapCallExpressionName(expression: Expression): Expression {
   return current;
 }
 
-function extractCallName(opts: {
+function extractCallTarget(opts: {
   expression: Expression;
   parsedSource: ParsedSource;
-}): string | undefined {
+}): { name: string; receiver?: string } | undefined {
   const expression = unwrapCallExpressionName(opts.expression);
   if (isIdentifier(expression)) {
-    return opts.parsedSource.getText({ node: expression });
+    return { name: opts.parsedSource.getText({ node: expression }) };
   }
   if (isPropertyAccessExpression(expression)) {
-    return opts.parsedSource.getText({ node: expression.name });
+    const receiverNode = unwrapCallExpressionName(expression.expression);
+    return {
+      name: opts.parsedSource.getText({ node: expression.name }),
+      receiver: opts.parsedSource.getText({ node: receiverNode }),
+    };
   }
 }
 
@@ -621,18 +660,22 @@ function processCalls(opts: {
 }): void {
   const { node, parsedSource, collector } = opts;
   if (isCallExpression(node)) {
-    const name = extractCallName({
+    const target = extractCallTarget({
       expression: node.expression,
       parsedSource,
     });
-    if (name) {
-      collector.calls.push({
+    if (target) {
+      const callInfo: CallInfo = {
         arguments: node.arguments.map((argument) =>
           parsedSource.getText({ node: argument })
         ),
-        name,
+        name: target.name,
         pos: getPosition({ node, parsedSource }),
-      });
+      };
+      if (target.receiver !== undefined) {
+        callInfo.receiver = target.receiver;
+      }
+      collector.calls.push(callInfo);
     }
   }
 

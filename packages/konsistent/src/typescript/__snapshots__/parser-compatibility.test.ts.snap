@@ -573,6 +573,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "1",
         "name": "value",
         "pos": {
           "column": 17,
@@ -625,6 +626,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"😀é漢\\"",
         "name": "text",
         "pos": {
           "column": 1,
@@ -811,6 +813,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"é\\"",
         "name": "café",
         "pos": {
           "column": 14,
@@ -871,6 +874,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"\\ud800\\"",
         "name": "text",
         "pos": {
           "column": 1,
@@ -878,6 +882,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
         }
       },
       {
+        "initializer": "1",
         "name": "value",
         "pos": {
           "column": 19,
@@ -947,6 +952,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"\\udfff\\"",
         "name": "text",
         "pos": {
           "column": 1,
@@ -954,6 +960,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
         }
       },
       {
+        "initializer": "1",
         "name": "value",
         "pos": {
           "column": 19,
@@ -1120,6 +1127,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
         "implements": [
           "T"
         ],
+        "methods": [],
         "name": "X",
         "pos": {
           "column": 45,
@@ -1313,6 +1321,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "1",
         "name": "first",
         "pos": {
           "column": 1,
@@ -1320,6 +1329,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
         }
       },
       {
+        "initializer": "2",
         "name": "second",
         "pos": {
           "column": 1,
@@ -1415,6 +1425,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
     "classes": [],
     "constants": [
       {
+        "initializer": "",
         "name": "broken",
         "pos": {
           "column": 1,
@@ -1485,6 +1496,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves source text, Unicode 
   "classes": [],
   "constants": [
     {
+      "initializer": "() => <div title=\\"😀\\"/>",
       "name": "View",
       "pos": {
         "column": 1,
@@ -1541,6 +1553,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as AnthropicProvider",
         "name": "anthropic",
         "pos": {
           "column": 1,
@@ -1866,6 +1879,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as OpenaiProvider",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -2057,6 +2071,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [
+          {
+            "name": "messages",
+            "params": [
+              {
+                "name": "modelId",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 2
+            },
+            "returnType": {
+              "baseName": "unknown",
+              "text": "unknown"
+            }
+          }
+        ],
         "name": "AnthropicProvider",
         "pos": {
           "column": 1,
@@ -2066,6 +2102,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     ],
     "constants": [
       {
+        "initializer": "new AnthropicProvider()",
         "name": "anthropic",
         "pos": {
           "column": 1,
@@ -2366,6 +2403,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as OpenaiProvider",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -2536,6 +2574,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as AnthropicProvider",
         "name": "anthropic",
         "pos": {
           "column": 1,
@@ -2884,6 +2923,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as OpenaiProvider",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -3078,6 +3118,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as AnthropicProvider",
         "name": "anthropic",
         "pos": {
           "column": 1,
@@ -3426,6 +3467,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as OpenaiProvider",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -3620,6 +3662,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as AnthropicProvider",
         "name": "anthropic",
         "pos": {
           "column": 1,
@@ -3965,6 +4008,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{} as OpenaiProvider",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -4156,6 +4200,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"1.0.0\\"",
         "name": "VERSION",
         "pos": {
           "column": 1,
@@ -4432,6 +4477,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"widget\\"",
         "name": "WIDGET_KIND",
         "pos": {
           "column": 1,
@@ -4640,7 +4686,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "client"
       }
     ],
     "classes": [],
@@ -4733,6 +4780,210 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 5
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "call-methods-broken/src/index.ts": {
+    "calls": [
+      {
+        "arguments": [],
+        "name": "validate",
+        "pos": {
+          "column": 3,
+          "line": 2
+        }
+      },
+      {
+        "arguments": [],
+        "name": "connect",
+        "pos": {
+          "column": 3,
+          "line": 3
+        },
+        "receiver": "this.client"
+      },
+      {
+        "arguments": [
+          "\\"sms\\"",
+          "options"
+        ],
+        "name": "send",
+        "pos": {
+          "column": 3,
+          "line": 4
+        },
+        "receiver": "client"
+      },
+      {
+        "arguments": [
+          "\\"debug\\""
+        ],
+        "name": "log",
+        "pos": {
+          "column": 3,
+          "line": 5
+        },
+        "receiver": "console"
+      }
+    ],
+    "classes": [],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "function",
+        "name": "run",
+        "pos": {
+          "column": 10,
+          "line": 1
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [],
+    "functions": [
+      {
+        "name": "run",
+        "params": [
+          {
+            "name": "options",
+            "typeName": {
+              "baseName": "unknown",
+              "text": "unknown"
+            }
+          }
+        ],
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "call-methods/src/index.ts": {
+    "calls": [
+      {
+        "arguments": [],
+        "name": "validate",
+        "pos": {
+          "column": 5,
+          "line": 9
+        },
+        "receiver": "this"
+      },
+      {
+        "arguments": [],
+        "name": "connect",
+        "pos": {
+          "column": 5,
+          "line": 10
+        },
+        "receiver": "this.client"
+      },
+      {
+        "arguments": [
+          "\\"email\\"",
+          "options",
+          "callback"
+        ],
+        "name": "send",
+        "pos": {
+          "column": 5,
+          "line": 11
+        },
+        "receiver": "client"
+      },
+      {
+        "arguments": [
+          "\\"done\\""
+        ],
+        "name": "notify",
+        "pos": {
+          "column": 5,
+          "line": 12
+        },
+        "receiver": "other"
+      }
+    ],
+    "classes": [
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "validate",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 6
+            }
+          },
+          {
+            "name": "run",
+            "params": [
+              {
+                "name": "options",
+                "typeName": {
+                  "baseName": "unknown",
+                  "text": "unknown"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 8
+            }
+          }
+        ],
+        "name": "Worker",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "Worker",
+        "pos": {
+          "column": 7,
+          "line": 1
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
         }
       }
     ],
@@ -4856,6 +5107,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"graphql\\"",
         "name": "GRAPHQL_PROVIDER_ID",
         "pos": {
           "column": 1,
@@ -5003,6 +5255,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"openai\\"",
         "name": "OPENAI_PROVIDER_ID",
         "pos": {
           "column": 1,
@@ -5150,6 +5403,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [
+          {
+            "name": "get",
+            "params": [
+              {
+                "name": "key",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 2
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<string | null>"
+            }
+          }
+        ],
         "name": "CacheAdapter",
         "pos": {
           "column": 1,
@@ -5377,6 +5652,20 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
       {
         "extends": "WrongBase",
         "implements": [],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          }
+        ],
         "name": "DatabaseAdapter",
         "pos": {
           "column": 1,
@@ -5626,6 +5915,28 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "extends": "BaseAdapter",
         "implements": [
           "Connectable"
+        ],
+        "methods": [
+          {
+            "name": "get",
+            "params": [
+              {
+                "name": "key",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<string | null>"
+            }
+          }
         ],
         "name": "CacheAdapter",
         "pos": {
@@ -5888,6 +6199,32 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Connectable"
         ],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          },
+          {
+            "name": "disconnect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 5
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          }
+        ],
         "name": "DatabaseAdapter",
         "pos": {
           "column": 1,
@@ -6141,11 +6478,375 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     ],
     "typeAliases": []
   },
+  "class-methods-broken/src/index.ts": {
+    "calls": [],
+    "classes": [
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "send",
+            "params": [
+              {
+                "name": "message",
+                "typeName": {
+                  "baseName": "number",
+                  "text": "number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 4
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          }
+        ],
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "legacy",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 8
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          }
+        ],
+        "name": "InternalHelper",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 14,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "InternalHelper",
+        "pos": {
+          "column": 7,
+          "line": 7
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "class-methods/src/index.ts": {
+    "calls": [],
+    "classes": [
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "connect",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 6
+            },
+            "returnType": {
+              "baseName": "void",
+              "text": "void"
+            }
+          },
+          {
+            "name": "send",
+            "params": [
+              {
+                "name": "message",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              },
+              {
+                "name": "options",
+                "typeName": {
+                  "baseName": "SendOptions",
+                  "text": "SendOptions"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 8
+            },
+            "returnType": {
+              "baseName": "Promise",
+              "text": "Promise<void>"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 10
+            },
+            "returnType": {
+              "baseName": "string",
+              "text": "string"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "number",
+                  "text": "number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 11
+            },
+            "returnType": {
+              "baseName": "number",
+              "text": "number"
+            }
+          },
+          {
+            "name": "parse",
+            "params": [
+              {
+                "name": "input",
+                "typeName": {
+                  "baseName": "string | number",
+                  "text": "string | number"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 12
+            },
+            "returnType": {
+              "baseName": "string | number",
+              "text": "string | number"
+            }
+          }
+        ],
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "implements": [],
+        "methods": [
+          {
+            "name": "#validate",
+            "params": [],
+            "pos": {
+              "column": 3,
+              "line": 18
+            },
+            "returnType": {
+              "baseName": "boolean",
+              "text": "boolean"
+            }
+          },
+          {
+            "name": "format",
+            "params": [
+              {
+                "name": "value",
+                "typeName": {
+                  "baseName": "string",
+                  "text": "string"
+                }
+              }
+            ],
+            "pos": {
+              "column": 3,
+              "line": 22
+            },
+            "returnType": {
+              "baseName": "string",
+              "text": "string"
+            }
+          }
+        ],
+        "name": "InternalHelper",
+        "pos": {
+          "column": 1,
+          "line": 17
+        }
+      }
+    ],
+    "constants": [],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "interface",
+        "name": "SendOptions",
+        "pos": {
+          "column": 11,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 14,
+          "line": 5
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "class",
+        "name": "InternalHelper",
+        "pos": {
+          "column": 7,
+          "line": 17
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "class",
+        "name": "Adapter",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [
+      {
+        "extends": [],
+        "name": "SendOptions",
+        "pos": {
+          "column": 1,
+          "line": 1
+        },
+        "typeInfo": {
+          "kind": "object",
+          "properties": [
+            {
+              "name": "retry",
+              "optional": true,
+              "type": "boolean"
+            }
+          ]
+        }
+      }
+    ],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 17
+        }
+      }
+    ],
+    "typeAliases": []
+  },
   "cli-placeholder-override/packages/anthropic/src/anthropic-provider.ts": {
     "calls": [],
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"anthropic\\"",
         "name": "anthropicProvider",
         "pos": {
           "column": 1,
@@ -6235,6 +6936,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  title: 'Components/Button',\\n  component: Button,\\n}",
         "name": "meta",
         "pos": {
           "column": 1,
@@ -6242,6 +6944,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  args: {\\n    label: 'Primary Button',\\n  },\\n}",
         "name": "Primary",
         "pos": {
           "column": 1,
@@ -6355,7 +7058,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -6371,6 +7075,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Button'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -6542,6 +7247,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  args: {\\n    name: 'email',\\n    placeholder: 'Enter email',\\n  },\\n}",
         "name": "Default",
         "pos": {
           "column": 1,
@@ -6645,7 +7351,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -6661,6 +7368,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Input'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -6843,6 +7551,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  title: 'Components/Button',\\n  component: Button,\\n}",
         "name": "meta",
         "pos": {
           "column": 1,
@@ -6850,6 +7559,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  args: {\\n    label: 'Primary Button',\\n  },\\n}",
         "name": "Primary",
         "pos": {
           "column": 1,
@@ -6963,7 +7673,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -6979,6 +7690,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Button'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -7174,7 +7886,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -7190,6 +7903,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Input'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -7381,6 +8095,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createClient()",
         "name": "client",
         "pos": {
           "column": 1,
@@ -7395,6 +8110,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "enabled",
         "pos": {
           "column": 1,
@@ -7609,6 +8325,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "enabled",
         "pos": {
           "column": 1,
@@ -7670,6 +8387,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createClient()",
         "name": "client",
         "pos": {
           "column": 1,
@@ -7677,6 +8395,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "enabled",
         "pos": {
           "column": 1,
@@ -7776,6 +8495,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "3000",
         "name": "localPort",
         "pos": {
           "column": 1,
@@ -7783,6 +8503,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "[]",
         "name": "localAuths",
         "pos": {
           "column": 1,
@@ -7798,6 +8519,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{ scope: \\"local\\" }",
         "name": "localSettings",
         "pos": {
           "column": 1,
@@ -7812,6 +8534,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{ scope: \\"internal\\" }",
         "name": "settings",
         "pos": {
           "column": 1,
@@ -7826,6 +8549,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "\\"development\\"",
         "name": "mode",
         "pos": {
           "column": 1,
@@ -7844,6 +8568,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "[1]",
         "name": "tags",
         "pos": {
           "column": 1,
@@ -7859,6 +8584,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  endpoint: \\"https://example.com\\",\\n  retries: 3,\\n}",
         "name": "options",
         "pos": {
           "column": 1,
@@ -7885,6 +8611,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{ metadata: null }",
         "name": "optionalOptions",
         "pos": {
           "column": 1,
@@ -7905,6 +8632,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  auth: { token: \\"secret\\" },\\n  modelId: \\"model\\",\\n}",
         "name": "authSettings",
         "pos": {
           "column": 1,
@@ -8234,6 +8962,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "3000",
         "name": "localPort",
         "pos": {
           "column": 1,
@@ -8249,6 +8978,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "[]",
         "name": "localAuths",
         "pos": {
           "column": 1,
@@ -8264,6 +8994,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{ scope: \\"local\\" }",
         "name": "localSettings",
         "pos": {
           "column": 1,
@@ -8278,6 +9009,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{ scope: \\"public\\" }",
         "name": "settings",
         "pos": {
           "column": 1,
@@ -8292,6 +9024,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "\\"development\\"",
         "name": "mode",
         "pos": {
           "column": 1,
@@ -8311,6 +9044,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "[\\"stable\\"]",
         "name": "tags",
         "pos": {
           "column": 1,
@@ -8326,6 +9060,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  endpoint: \\"https://example.com\\",\\n}",
         "name": "options",
         "pos": {
           "column": 1,
@@ -8351,6 +9086,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{}",
         "name": "optionalOptions",
         "pos": {
           "column": 1,
@@ -8371,6 +9107,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  auth: { token: \\"secret\\" },\\n  modelId: \\"model\\",\\n}",
         "name": "authSettings",
         "pos": {
           "column": 1,
@@ -8695,11 +9432,421 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
       }
     ]
   },
+  "constant-values-broken/src/index.ts": {
+    "calls": [],
+    "classes": [],
+    "constants": [
+      {
+        "initializer": "\\"4\\"",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 1,
+          "line": 1
+        },
+        "typeInfo": {
+          "kind": "scalar",
+          "type": "string"
+        },
+        "typeName": {
+          "baseName": "string",
+          "text": "string"
+        }
+      },
+      {
+        "initializer": "\`hello world!\`",
+        "name": "GREETING",
+        "pos": {
+          "column": 1,
+          "line": 2
+        }
+      },
+      {
+        "initializer": "\\"prod\\" as const",
+        "name": "MODE",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      },
+      {
+        "initializer": "true",
+        "name": "DEBUG",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      }
+    ],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 14,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "GREETING",
+        "pos": {
+          "column": 14,
+          "line": 2
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "MODE",
+        "pos": {
+          "column": 14,
+          "line": 3
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "const",
+        "name": "DEBUG",
+        "pos": {
+          "column": 7,
+          "line": 5
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "GREETING",
+        "pos": {
+          "column": 1,
+          "line": 2
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "MODE",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 2
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      }
+    ],
+    "typeAliases": []
+  },
+  "constant-values/src/index.ts": {
+    "calls": [],
+    "classes": [],
+    "constants": [
+      {
+        "initializer": "{ ok: true }",
+        "name": "SomeVar",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "initializer": "SomeVar",
+        "name": "DEFAULT_CLIENT",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      },
+      {
+        "initializer": "4",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 1,
+          "line": 4
+        },
+        "typeInfo": {
+          "kind": "scalar",
+          "type": "number"
+        },
+        "typeName": {
+          "baseName": "number",
+          "text": "number"
+        }
+      },
+      {
+        "initializer": "\\"hello world!\\"",
+        "name": "GREETING",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "initializer": "\\"prod\\"   as   const",
+        "name": "MODE",
+        "pos": {
+          "column": 1,
+          "line": 6
+        }
+      },
+      {
+        "initializer": "{a:1,b:\\"x y\\"}",
+        "name": "CONFIG",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      },
+      {
+        "initializer": "true",
+        "name": "LOCAL_FLAG",
+        "pos": {
+          "column": 1,
+          "line": 9
+        },
+        "typeInfo": {
+          "kind": "scalar",
+          "type": "boolean"
+        },
+        "typeName": {
+          "baseName": "boolean",
+          "text": "boolean"
+        }
+      }
+    ],
+    "declarationSymbols": [
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "const",
+        "name": "SomeVar",
+        "pos": {
+          "column": 7,
+          "line": 1
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "DEFAULT_CLIENT",
+        "pos": {
+          "column": 14,
+          "line": 3
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 14,
+          "line": 4
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "GREETING",
+        "pos": {
+          "column": 14,
+          "line": 5
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "MODE",
+        "pos": {
+          "column": 14,
+          "line": 6
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": true,
+        "kind": "const",
+        "name": "CONFIG",
+        "pos": {
+          "column": 14,
+          "line": 7
+        }
+      },
+      {
+        "isDefaultExport": false,
+        "isExported": false,
+        "kind": "const",
+        "name": "LOCAL_FLAG",
+        "pos": {
+          "column": 7,
+          "line": 9
+        }
+      }
+    ],
+    "defaultExportSymbols": [],
+    "exports": [
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "DEFAULT_CLIENT",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "MAX_RETRIES",
+        "pos": {
+          "column": 1,
+          "line": 4
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "GREETING",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "MODE",
+        "pos": {
+          "column": 1,
+          "line": 6
+        }
+      },
+      {
+        "isType": false,
+        "kind": "const",
+        "name": "CONFIG",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      }
+    ],
+    "functions": [],
+    "importSources": [],
+    "imports": [],
+    "interfaces": [],
+    "namedExportSymbols": [],
+    "nonBarrelStatements": [
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 1
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 3
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 4
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 5
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 6
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 7
+        }
+      },
+      {
+        "kind": "declaration",
+        "pos": {
+          "column": 1,
+          "line": 9
+        }
+      }
+    ],
+    "typeAliases": []
+  },
   "convention-placeholders-broken/packages/openai/src/index.ts": {
     "calls": [],
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"openai\\"",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -8789,6 +9936,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"openai\\"",
         "name": "openaiProvider",
         "pos": {
           "column": 1,
@@ -8841,6 +9989,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "2",
         "name": "Beta",
         "pos": {
           "column": 1,
@@ -8893,6 +10042,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "1",
         "name": "alpha",
         "pos": {
           "column": 1,
@@ -8957,6 +10107,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "2",
         "name": "Beta",
         "pos": {
           "column": 1,
@@ -9009,6 +10160,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "1",
         "name": "alpha",
         "pos": {
           "column": 1,
@@ -9016,6 +10168,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "3",
         "name": "gamma",
         "pos": {
           "column": 1,
@@ -9097,6 +10250,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [],
         "name": "BaseClass",
         "pos": {
           "column": 1,
@@ -9108,6 +10262,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Serializable"
         ],
+        "methods": [],
         "name": "LocalClass",
         "pos": {
           "column": 1,
@@ -9117,6 +10272,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     ],
     "constants": [
       {
+        "initializer": "\\"value\\"",
         "name": "localConstant",
         "pos": {
           "column": 1,
@@ -9460,6 +10616,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [
       {
         "implements": [],
+        "methods": [],
         "name": "BaseClass",
         "pos": {
           "column": 1,
@@ -9471,6 +10628,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Serializable"
         ],
+        "methods": [],
         "name": "LocalClass",
         "pos": {
           "column": 1,
@@ -9482,6 +10640,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "implements": [
           "Ns.\\n    Serializable"
         ],
+        "methods": [],
         "name": "QualifiedLocalClass",
         "pos": {
           "column": 1,
@@ -9491,6 +10650,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     ],
     "constants": [
       {
+        "initializer": "\\"value\\"",
         "name": "localConstant",
         "pos": {
           "column": 1,
@@ -9939,6 +11099,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ React, helper, parent }",
         "name": "value",
         "pos": {
           "column": 1,
@@ -10251,6 +11412,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "42",
         "name": "value",
         "pos": {
           "column": 1,
@@ -10409,6 +11571,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -10655,6 +11818,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -11060,6 +12224,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -11200,6 +12365,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"https://example.com\\"",
         "name": "API_URL",
         "pos": {
           "column": 1,
@@ -11252,6 +12418,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"en\\"",
         "name": "LOCALE",
         "pos": {
           "column": 1,
@@ -11259,6 +12426,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "30",
         "name": "TIMEOUT",
         "pos": {
           "column": 1,
@@ -11266,6 +12434,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "\\"80\\"",
         "name": "PORT",
         "pos": {
           "column": 1,
@@ -11537,6 +12706,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"1.0.0\\"",
         "name": "VERSION",
         "pos": {
           "column": 1,
@@ -11544,6 +12714,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "3",
         "name": "MAX_RETRIES",
         "pos": {
           "column": 1,
@@ -11559,6 +12730,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "\\"https://example.com\\"",
         "name": "defaultUrl",
         "pos": {
           "column": 1,
@@ -12090,7 +13262,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12106,6 +13279,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth spec'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12169,7 +13343,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12185,6 +13360,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12258,7 +13434,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12274,6 +13451,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'cache'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12337,7 +13515,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12353,6 +13532,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth spec'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12426,7 +13606,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12442,6 +13623,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12515,7 +13697,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "expect(true)"
       },
       {
         "arguments": [
@@ -12531,6 +13714,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'cache'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -12837,7 +14021,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 14
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -13039,7 +14224,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 15
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -13294,7 +14480,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 17
-        }
+        },
+        "receiver": "logger"
       }
     ],
     "classes": [],
@@ -13549,6 +14736,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "unrelated",
         "pos": {
           "column": 1,
@@ -13697,6 +14885,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createApiClient",
         "name": "importedClient",
         "pos": {
           "column": 1,
@@ -13838,6 +15027,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "initialized",
         "pos": {
           "column": 1,
@@ -13890,6 +15080,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "skipped",
         "pos": {
           "column": 1,
@@ -14038,6 +15229,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createApiClient",
         "name": "importedClient",
         "pos": {
           "column": 1,
@@ -14179,6 +15371,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "initialized",
         "pos": {
           "column": 1,
@@ -14327,6 +15520,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createApiClient",
         "name": "valueImportConditionPassed",
         "pos": {
           "column": 1,
@@ -14334,6 +15528,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{} as ApiClient",
         "name": "typeImportConditionPassed",
         "pos": {
           "column": 1,
@@ -14341,6 +15536,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "valueImportFromConditionPassed",
         "pos": {
           "column": 1,
@@ -14348,6 +15544,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "typeImportFromConditionPassed",
         "pos": {
           "column": 1,
@@ -14526,6 +15723,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "initialized",
         "pos": {
           "column": 1,
@@ -14674,6 +15872,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "createApiClient",
         "name": "valueImportConditionPassed",
         "pos": {
           "column": 1,
@@ -14681,6 +15880,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{} as ApiClient",
         "name": "typeImportConditionPassed",
         "pos": {
           "column": 1,
@@ -14688,6 +15888,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "valueImportFromConditionPassed",
         "pos": {
           "column": 1,
@@ -14695,6 +15896,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "typeImportFromConditionPassed",
         "pos": {
           "column": 1,
@@ -14873,6 +16075,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "initialized",
         "pos": {
           "column": 1,
@@ -14925,6 +16128,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "skipped",
         "pos": {
           "column": 1,
@@ -14977,6 +16181,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"shared\\"",
         "name": "sharedValue",
         "pos": {
           "column": 1,
@@ -15074,6 +16279,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "(shared: Shared) => shared.value || sharedValue",
         "name": "current",
         "pos": {
           "column": 1,
@@ -15166,6 +16372,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "(options: HelperOptions) =>\\n  \`\${helper}:\${options.value}\`",
         "name": "external",
         "pos": {
           "column": 1,
@@ -15258,6 +16465,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"helper\\"",
         "name": "helper",
         "pos": {
           "column": 1,
@@ -15358,12 +16566,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 32,
           "line": 3
-        }
+        },
+        "receiver": "z"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "z.string()",
         "name": "parent",
         "pos": {
           "column": 1,
@@ -15463,6 +16673,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"shared\\"",
         "name": "sharedValue",
         "pos": {
           "column": 1,
@@ -15560,6 +16771,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "(options: HelperOptions) => \`\${helper}:\${options.value}\`",
         "name": "current",
         "pos": {
           "column": 1,
@@ -15655,12 +16867,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 34,
           "line": 3
-        }
+        },
+        "receiver": "z"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "z.string()",
         "name": "external",
         "pos": {
           "column": 1,
@@ -15760,6 +16974,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"helper\\"",
         "name": "helper",
         "pos": {
           "column": 1,
@@ -15857,6 +17072,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "(shared: Shared) => shared.value || sharedValue",
         "name": "parent",
         "pos": {
           "column": 1,
@@ -15949,6 +17165,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "value",
         "pos": {
           "column": 1,
@@ -16001,6 +17218,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  reactType,\\n  projectType,\\n  toolkitType,\\n  vendoredType,\\n}",
         "name": "wrongKindTypes",
         "pos": {
           "column": 1,
@@ -16131,6 +17349,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ projectRoot, toolkitRoot, vendorName }",
         "name": "unmatchedValues",
         "pos": {
           "column": 1,
@@ -16301,6 +17520,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "publicApi",
         "name": "wrongKindPublicApi",
         "pos": {
           "column": 1,
@@ -16472,6 +17692,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ React, z, harness, testing }",
         "name": "excludedValues",
         "pos": {
           "column": 1,
@@ -16798,6 +18019,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  blocked,\\n  blockedProject,\\n  blockedToolkit,\\n  blockedVendor,\\n}",
         "name": "blockedValues",
         "pos": {
           "column": 1,
@@ -17027,6 +18249,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ forbidden, bridge }",
         "name": "forbiddenValues",
         "pos": {
           "column": 1,
@@ -17119,6 +18342,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "value",
         "name": "packageSubpath",
         "pos": {
           "column": 1,
@@ -17272,6 +18496,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "React",
         "name": "react",
         "pos": {
           "column": 1,
@@ -17344,6 +18569,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "tool",
         "name": "packageTool",
         "pos": {
           "column": 1,
@@ -17497,6 +18723,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "helper",
         "pos": {
           "column": 1,
@@ -17686,6 +18913,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  React,\\n  entrypoint,\\n  vendoredPackage,\\n  toolkit,\\n}",
         "name": "additiveValues",
         "pos": {
           "column": 1,
@@ -17933,6 +19161,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ React, z, bridge }",
         "name": "selectedValues",
         "pos": {
           "column": 1,
@@ -18180,6 +19409,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  allowedProjectRoot,\\n  allowedToolkitRoot,\\n  otherPackage,\\n  otherValue,\\n}",
         "name": "allowedAdditiveValues",
         "pos": {
           "column": 1,
@@ -18409,6 +19639,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ harness, testing }",
         "name": "allowedValues",
         "pos": {
           "column": 1,
@@ -18501,6 +19732,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "value",
         "name": "packageSubpath",
         "pos": {
           "column": 1,
@@ -18574,6 +19806,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "tool",
         "name": "packageTool",
         "pos": {
           "column": 1,
@@ -18647,6 +19880,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "render",
         "name": "noReact",
         "pos": {
           "column": 1,
@@ -18720,6 +19954,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "React",
         "name": "packageReact",
         "pos": {
           "column": 1,
@@ -18852,6 +20087,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "pathOk",
         "pos": {
           "column": 1,
@@ -18913,6 +20149,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "42",
         "name": "value",
         "pos": {
           "column": 1,
@@ -19018,6 +20255,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'cli'",
         "name": "runCli",
         "pos": {
           "column": 1,
@@ -19070,6 +20308,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'core'",
         "name": "core",
         "pos": {
           "column": 1,
@@ -19209,6 +20448,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'cli'",
         "name": "cli",
         "pos": {
           "column": 1,
@@ -19261,6 +20501,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'core'",
         "name": "core",
         "pos": {
           "column": 1,
@@ -19400,6 +20641,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  title: 'Components/Button',\\n  component: Button,\\n}",
         "name": "meta",
         "pos": {
           "column": 1,
@@ -19407,6 +20649,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "{\\n  args: {\\n    label: 'Primary Button',\\n  },\\n}",
         "name": "Primary",
         "pos": {
           "column": 1,
@@ -19520,7 +20763,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -19536,6 +20780,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Button'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -19707,6 +20952,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{\\n  args: {\\n    name: 'email',\\n    placeholder: 'Enter email',\\n  },\\n}",
         "name": "Default",
         "pos": {
           "column": 1,
@@ -19810,7 +21056,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 7
-        }
+        },
+        "receiver": "expect(result)"
       },
       {
         "arguments": [
@@ -19826,6 +21073,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'Input'",
         "name": "describe",
         "pos": {
           "column": 1,
@@ -20008,6 +21256,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ model: 'claude-3' }",
         "name": "embed",
         "pos": {
           "column": 1,
@@ -20115,6 +21364,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ model: 'gpt-4' }",
         "name": "chat",
         "pos": {
           "column": 1,
@@ -20222,6 +21472,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "test",
         "pos": {
           "column": 1,
@@ -20327,6 +21578,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "test",
         "pos": {
           "column": 1,
@@ -20485,6 +21737,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "placeholder",
         "pos": {
           "column": 1,
@@ -20537,6 +21790,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "placeholder",
         "pos": {
           "column": 1,
@@ -20589,6 +21843,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "OpenaiChatModelConfig",
         "pos": {
           "column": 1,
@@ -20641,6 +21896,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "OpenaiImageModelConfig",
         "pos": {
           "column": 1,
@@ -20746,6 +22002,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "AnthropicChatModelConfig",
         "pos": {
           "column": 1,
@@ -20851,6 +22108,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "OpenaiChatModelConfig",
         "pos": {
           "column": 1,
@@ -20903,6 +22161,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{}",
         "name": "OpenaiImageModelConfig",
         "pos": {
           "column": 1,
@@ -20985,6 +22244,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"mistral\\"",
         "name": "mistral",
         "pos": {
           "column": 1,
@@ -21067,6 +22327,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "nonAi",
         "pos": {
           "column": 1,
@@ -21134,6 +22395,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"mistral\\"",
         "name": "mistral",
         "pos": {
           "column": 1,
@@ -21201,6 +22463,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"open\\"",
         "name": "open",
         "pos": {
           "column": 1,
@@ -21258,7 +22521,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21268,12 +22532,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -21408,12 +22674,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 2
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "'storage'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -21501,7 +22769,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21511,12 +22780,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "'auth'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -21651,7 +22922,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 4
-        }
+        },
+        "receiver": "console"
       },
       {
         "arguments": [
@@ -21661,12 +22933,14 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 3,
           "line": 8
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
     "constants": [
       {
+        "initializer": "'storage'",
         "name": "pluginId",
         "pos": {
           "column": 1,
@@ -21853,6 +23127,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ id: 'openai' }",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -22014,6 +23289,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "{ id: 'openai' }",
         "name": "openai",
         "pos": {
           "column": 1,
@@ -22118,6 +23394,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'wrong'",
         "name": "wrong",
         "pos": {
           "column": 1,
@@ -22170,6 +23447,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'mistral'",
         "name": "mistral",
         "pos": {
           "column": 1,
@@ -22222,6 +23500,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'wrong'",
         "name": "wrong",
         "pos": {
           "column": 1,
@@ -22274,6 +23553,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'wrong'",
         "name": "wrong",
         "pos": {
           "column": 1,
@@ -22326,6 +23606,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'mistral'",
         "name": "mistral",
         "pos": {
           "column": 1,
@@ -22378,6 +23659,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "'open'",
         "name": "open",
         "pos": {
           "column": 1,
@@ -22430,6 +23712,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "marker",
         "pos": {
           "column": 1,
@@ -22482,6 +23765,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -22534,6 +23818,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "marker",
         "pos": {
           "column": 1,
@@ -22591,7 +23876,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 3
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -22641,6 +23927,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"alpha\\"",
         "name": "alpha",
         "pos": {
           "column": 1,
@@ -22693,6 +23980,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"legacy\\"",
         "name": "legacy",
         "pos": {
           "column": 1,
@@ -22750,7 +24038,8 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         "pos": {
           "column": 1,
           "line": 3
-        }
+        },
+        "receiver": "console"
       }
     ],
     "classes": [],
@@ -22800,6 +24089,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"alpha\\"",
         "name": "alpha",
         "pos": {
           "column": 1,
@@ -22852,6 +24142,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"beta\\"",
         "name": "beta",
         "pos": {
           "column": 1,
@@ -22904,6 +24195,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -22956,6 +24248,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "marker",
         "pos": {
           "column": 1,
@@ -23008,6 +24301,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -23060,6 +24354,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"card\\"",
         "name": "Card",
         "pos": {
           "column": 1,
@@ -23112,6 +24407,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -23164,6 +24460,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"card\\"",
         "name": "Card",
         "pos": {
           "column": 1,
@@ -23216,6 +24513,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -23268,6 +24566,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Card\\"",
         "name": "Card",
         "pos": {
           "column": 1,
@@ -23548,6 +24847,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Button\\"",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -23600,6 +24900,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"Card\\"",
         "name": "Card",
         "pos": {
           "column": 1,
@@ -23652,6 +24953,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "() => null",
         "name": "Button",
         "pos": {
           "column": 1,
@@ -23704,6 +25006,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"beta\\"",
         "name": "beta",
         "pos": {
           "column": 1,
@@ -23756,6 +25059,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "\\"beta\\"",
         "name": "beta",
         "pos": {
           "column": 1,
@@ -23808,6 +25112,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "inheritedGate",
         "pos": {
           "column": 1,
@@ -23860,6 +25165,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "inheritedSkip",
         "pos": {
           "column": 1,
@@ -23912,6 +25218,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "gate",
         "pos": {
           "column": 1,
@@ -23964,6 +25271,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "gate",
         "pos": {
           "column": 1,
@@ -24016,6 +25324,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "skip",
         "pos": {
           "column": 1,
@@ -24068,6 +25377,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "inheritedGate",
         "pos": {
           "column": 1,
@@ -24120,6 +25430,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "() => ({\\n  renamedAnyAliasImport,\\n  wrongClientAlias,\\n})",
         "name": "createProvider",
         "pos": {
           "column": 1,
@@ -24127,6 +25438,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
         }
       },
       {
+        "initializer": "true",
         "name": "anyAliasExport",
         "pos": {
           "column": 1,
@@ -24523,6 +25835,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "() => ({\\n  createApiClient,\\n  renamedParser,\\n})",
         "name": "createProvider",
         "pos": {
           "column": 1,
@@ -25679,6 +26992,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "example",
         "pos": {
           "column": 1,
@@ -25731,6 +27045,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "example",
         "pos": {
           "column": 1,
@@ -25783,6 +27098,7 @@ exports[`TypeScript 5.9 compatibility contract > preserves the structure of the 
     "classes": [],
     "constants": [
       {
+        "initializer": "true",
         "name": "example",
         "pos": {
           "column": 1,

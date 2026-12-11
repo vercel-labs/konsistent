@@ -50,6 +50,119 @@ describe("call-function-broken fixture", () => {
   });
 });
 
+describe("call-methods fixture", () => {
+  const cwd = resolve(fixturesDir, "call-methods");
+
+  it("passes method name, dot shorthand, receiver, optional chain, and argument checks", async () => {
+    await expect(runCli({ cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("call-methods-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "call-methods-broken");
+
+  it("reports missing, wrong-receiver, mismatched-argument, and forbidden method calls", async () => {
+    try {
+      await runCli({ cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain('Missing call to method "validate"');
+      expect(error.stdout).toContain(
+        'Missing call to method "connect" on "client"'
+      );
+      expect(error.stdout).toContain(
+        'Missing call to method "send" on "client" with configured arguments'
+      );
+      expect(error.stdout).toContain(
+        'Forbidden call to method "log" on "console"'
+      );
+    }
+  });
+});
+
+describe("class-methods fixture", () => {
+  const cwd = resolve(fixturesDir, "class-methods");
+
+  it("passes exportClasses and declareClasses method checks", async () => {
+    await expect(runCli({ cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("class-methods-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "class-methods-broken");
+
+  it("reports missing methods, signature mismatches, and forbidden class methods", async () => {
+    try {
+      await runCli({ cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain(
+        'Class "Adapter" must define method "connect"'
+      );
+      expect(error.stdout).toContain(
+        'Method "send" on class "Adapter" parameter 1 must be of type "string"'
+      );
+      expect(error.stdout).toContain(
+        'Method "send" on class "Adapter" must return value of type "Promise<void>"'
+      );
+      expect(error.stdout).toContain(
+        'Forbidden class declaration "InternalHelper"'
+      );
+    }
+  });
+});
+
+describe("constant-values fixture", () => {
+  const cwd = resolve(fixturesDir, "constant-values");
+
+  it("passes exportConstants and declareConstants value checks", async () => {
+    await expect(runCli({ cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("constant-values-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "constant-values-broken");
+
+  it("reports value mismatches, template/assertion distinctions, and forbidden constant values", async () => {
+    try {
+      await runCli({ cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain(
+        'Constant "MAX_RETRIES" must have type "number"'
+      );
+      expect(error.stdout).toContain(
+        'Constant "MAX_RETRIES" must have value "4"'
+      );
+      expect(error.stdout).toContain(
+        `Constant "GREETING" must have value "'hello world!'"`
+      );
+      expect(error.stdout).toContain(
+        `Constant "MODE" must have value "'prod'"`
+      );
+      expect(error.stdout).toContain('Forbidden constant declaration "DEBUG"');
+    }
+  });
+});
+
 describe("declaration-predicates fixture", () => {
   const cwd = resolve(fixturesDir, "declaration-predicates");
 

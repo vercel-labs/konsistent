@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   CallFunctionDefinitionV1Schema,
+  CallMethodDefinitionV1Schema,
   ClassDefinitionV1Schema,
   ExportDefinitionV1Schema,
   FunctionDefinitionV1Schema,
   IfConditionV1Schema,
   ImportDefinitionV1Schema,
   InterfaceDefinitionV1Schema,
+  MethodDefinitionV1Schema,
   MustBlockV1Schema,
   MustPredicatesV1Schema,
 } from "./schemas.js";
@@ -56,9 +58,29 @@ describe("symbol definition schemas", () => {
       ClassDefinitionV1Schema.safeParse({
         extend: "BaseClient",
         implement: ["Disposable", { allowOmissions: true, type: "Client" }],
+        methods: [
+          "connect",
+          {
+            name: "send",
+            receiveParamsOfTypes: ["Message"],
+            returnValueOfType: "Promise<void>",
+          },
+        ],
         name: "ClientImpl",
       }).success
     ).toBe(true);
+    expect(
+      MethodDefinitionV1Schema.safeParse({
+        name: "send",
+        receiveParamOfType: "Message",
+      }).success
+    ).toBe(false);
+    expect(
+      MethodDefinitionV1Schema.safeParse({
+        extra: true,
+        name: "send",
+      }).success
+    ).toBe(false);
   });
 
   it("accepts call function definitions with expression arguments", () => {
@@ -71,6 +93,33 @@ describe("symbol definition schemas", () => {
     expect(
       CallFunctionDefinitionV1Schema.safeParse({
         arguments: ["'email'", 1],
+        name: "send",
+      }).success
+    ).toBe(false);
+  });
+
+  it("accepts call method definitions with optional receiver and arguments", () => {
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        arguments: ["'email'", "options"],
+        name: "send",
+        on: "client",
+      }).success
+    ).toBe(true);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        name: "send",
+      }).success
+    ).toBe(true);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        name: "send",
+        on: 123,
+      }).success
+    ).toBe(false);
+    expect(
+      CallMethodDefinitionV1Schema.safeParse({
+        extra: true,
         name: "send",
       }).success
     ).toBe(false);

@@ -18,6 +18,7 @@ The full machine-readable schema lives at `node_modules/konsistent/konsistent.sc
   - [`declareClasses`](#declareclasses)
 - [Call predicates](#call-predicates)
   - [`callFunctions`](#callfunctions)
+  - [`callMethods`](#callmethods)
 - [Export predicates](#export-predicates)
   - [`exportValues`](#exportvalues)
   - [`exportTypes`](#exporttypes)
@@ -152,7 +153,8 @@ and comments.
 ### `declareConstants`
 
 Assert local `const` declarations. Optionally validate an explicit type
-annotation using the same `schema` or `type` fields as `exportConstants`.
+annotation or initializer expression using the same `schema`, `type`, and
+`value` fields as `exportConstants`.
 
 ```json
 "must": {
@@ -193,7 +195,7 @@ Assert local interface declarations. Optionally validate `extends`, using the sa
 
 ### `declareClasses`
 
-Assert local class declarations. Optionally validate `extends` and `implements`, using the same fields as `exportClasses`.
+Assert local class declarations. Optionally validate `extends`, `implements`, and `methods`, using the same fields as `exportClasses`.
 
 ```json
 "must": {
@@ -234,6 +236,43 @@ expression strings and checks them from left to right. It uses prefix matching,
 so additional call arguments are allowed. String literals are compared by
 their decoded value, which makes `"'email'"` and `"\"email\""` equivalent.
 
+Calls made through computed member access, such as `client["send"]()`, and
+constructor calls such as `new Client()` do not match.
+
+### `callMethods`
+
+Assert that the file calls a method (member call expression) on a class,
+instance, object, or namespace. Unlike `callFunctions`, standalone function
+calls such as `send()` do not match `callMethods`.
+
+```json
+"must": {
+  "callMethods": [
+    "validate",
+    "this.client.connect",
+    {
+      "name": "send",
+      "on": "client",
+      "arguments": ["'email'", "options"]
+    }
+  ]
+}
+```
+
+| Field       | Type       | Description                                                                                                       |
+| ----------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`      | string     | Expected method name (including private names such as `#validate`). Templates allowed.                            |
+| `on`        | string     | Optional. Expected receiver expression, matched by exact normalized expression (ignoring whitespace/parentheses). |
+| `arguments` | `string[]` | Optional. TypeScript expression strings checked from left to right using prefix matching.                         |
+
+String entries support two forms (evaluated after template resolution):
+
+- A bare method name such as `"validate"`, which matches `.validate(...)` on any receiver.
+- Dot shorthand `"receiver.method"` such as `"console.log"` or `"this.client.connect"`, which splits on the last `.` into `{ "on": "<receiver>", "name": "<method>" }`.
+
+Optional chaining (`client?.send()`, `client.send?.()`) and unwrapped type or
+non-null assertions (`(client as Api).send()`, `client!.send()`) match `on: "client"`.
+Chained receivers require an exact expression match: `on: "client"` does not match `this.client.send()`.
 Calls made through computed member access, such as `client["send"]()`, and
 constructor calls such as `new Client()` do not match.
 
@@ -412,8 +451,9 @@ Require (`true`) or forbid (`false`) a type re-export from a specifier outside t
 
 Assert `const` exports specifically. Stricter than `exportValues` — a `function`
 or `let` with the right name will not satisfy this predicate. An object entry
-can use `schema` to validate a supported shape or `type` to require its complete
-explicit type annotation.
+can use `schema` to validate a supported shape, `type` to require its complete
+explicit type annotation, and `value` to require a matching initializer
+expression.
 
 ```json
 "must": {
@@ -422,6 +462,15 @@ explicit type annotation.
     {
       "name": "settings",
       "type": "ModuleSettings<'public'>"
+    },
+    {
+      "name": "maxRetries",
+      "type": "number",
+      "value": "4"
+    },
+    {
+      "name": "greeting",
+      "value": "'hello world!'"
     },
     {
       "name": "mode",
@@ -453,13 +502,14 @@ explicit type annotation.
 }
 ```
 
-| Field    | Type   | Description                                                                                                             |
-| -------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `name`   | string | The constant name. Templates allowed.                                                                                   |
-| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation.                                     |
-| `type`   | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed. |
+| Field    | Type   | Description                                                                                                                                |
+| -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`   | string | The constant name. Templates allowed.                                                                                                      |
+| `schema` | object | Optional. Supported JSON Schema subset for the constant's explicit type annotation.                                                        |
+| `type`   | string | Optional. Require the exact TypeScript type annotation, ignoring formatting whitespace and comments. Templates allowed.                    |
+| `value`  | string | Optional. Require a matching TypeScript initializer expression, ignoring formatting whitespace outside string literals. Templates allowed. |
 
-`schema` and `type` are mutually exclusive. `exportConstants` checks locally
+`schema` and `type` are mutually exclusive, while `value` can be used on its own or combined with either `schema` or `type`. Single-quoted and double-quoted string literals are treated interchangeably by their decoded text (while template literals such as `` `hello` `` and assertions such as `as const` stay distinct). `exportConstants` checks locally
 declared constants and does not accept `from`. A constant can be exported where
 it is declared (`export const pluginId = ...`) or later in the file
 (`export { pluginId }` or `export { localId as pluginId }`). A re-export from
@@ -549,7 +599,7 @@ When `extend` is the object form with `allowOmissions: true`, the interface sati
 
 ### `exportClasses`
 
-Assert class exports. Optionally validate `extends` and `implements` clauses.
+Assert class exports. Optionally validate `extends`, `implements`, and `methods`.
 
 ```json
 "must": {
@@ -557,19 +607,30 @@ Assert class exports. Optionally validate `extends` and `implements` clauses.
     {
       "name": "${adapterName.toPascalCase()}Adapter",
       "extend": "BaseAdapter",
-      "implement": ["Connectable", "Disposable"]
+      "implement": ["Connectable", "Disposable"],
+      "methods": [
+        "connect",
+        {
+          "name": "send",
+          "receiveParamsOfTypes": ["Message", "SendOptions"],
+          "returnValueOfType": "Promise<void>"
+        }
+      ]
     }
   ]
 }
 ```
 
-| Field       | Type                                             | Description                                                                                 |
-| ----------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `name`      | string                                           | The class name. Templates allowed.                                                          |
-| `extend`    | string \| `{ type, allowOmissions? }`            | Optional. Base class the class must extend, ignoring formatting whitespace and comments.    |
-| `implement` | array of (string \| `{ type, allowOmissions? }`) | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
+| Field       | Type                                                                       | Description                                                                                 |
+| ----------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `name`      | string                                                                     | The class name. Templates allowed.                                                          |
+| `extend`    | string \| `{ type, allowOmissions? }`                                      | Optional. Base class the class must extend, ignoring formatting whitespace and comments.    |
+| `implement` | array of (string \| `{ type, allowOmissions? }`)                           | Optional. Interfaces the class must implement, ignoring formatting whitespace and comments. |
+| `methods`   | array of (string \| `{ name, receiveParamsOfTypes?, returnValueOfType? }`) | Optional. Methods (`MethodDeclaration`) the class must define locally.                      |
 
 `allowOmissions` works the same as in `exportInterfaces` — relax the contract when the class extends or implements a generic variant.
+
+Each entry in `methods` can be a bare string (method name, including private names like `#validate`) or an object with `name`, optional `receiveParamsOfTypes`, and optional `returnValueOfType`. Modifiers (`static`, `async`, `private`, `protected`, `abstract`) are ignored, and arrow property fields, getters, setters, and constructors are not treated as methods. When a method has TypeScript overload signatures, it passes if any signature matches.
 
 ---
 

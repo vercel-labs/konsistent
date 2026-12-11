@@ -10,11 +10,13 @@ import {
   matchTypeExpression,
   resolveConstantValueSchema,
 } from "./constant-type-schema.js";
+import { valueExpressionsMatch } from "./syntax-comparison.js";
 import type { FileStructure, SourcePosition } from "./types.js";
 
 interface DefinitionConstraint {
   schema?: ConstantValueSchemaV1;
   type?: string;
+  value?: string;
 }
 
 function getSchema(opts: {
@@ -31,6 +33,13 @@ function getType(opts: { definition: object }): string | undefined {
     return;
   }
   return (opts.definition as DefinitionConstraint).type;
+}
+
+function getValue(opts: { definition: object }): string | undefined {
+  if (!Object.hasOwn(opts.definition, "value")) {
+    return;
+  }
+  return (opts.definition as DefinitionConstraint).value;
 }
 
 function createConstraintDiagnostic(opts: {
@@ -64,12 +73,15 @@ export function checkConstantDefinitionConstraint(opts: {
   name: string;
   predicateName: string;
   severity?: DiagnosticSeverity;
-}): Diagnostic | undefined {
+}): Diagnostic[] {
   const constantInfo = opts.fileStructure.constants.find(
     (constant) => constant.name === opts.name
   );
   const schema = getSchema({ definition: opts.definition });
   const configuredType = getType({ definition: opts.definition });
+  const configuredValue = getValue({ definition: opts.definition });
+  const diagnostics: Diagnostic[] = [];
+
   let result: ConstantSchemaMatchResult | undefined;
   if (schema) {
     result = matchConstantTypeSchema({
@@ -89,20 +101,49 @@ export function checkConstantDefinitionConstraint(opts: {
     });
   }
 
-  if (!result || result.matches) {
-    return;
+  if (result && !result.matches) {
+    diagnostics.push(
+      createConstraintDiagnostic({
+        column: constantInfo?.pos.column ?? opts.fallbackPosition?.column,
+        context: opts.context,
+        conventionName: opts.conventionName,
+        label: "Constant",
+        line: constantInfo?.pos.line ?? opts.fallbackPosition?.line,
+        name: opts.name,
+        predicateName: opts.predicateName,
+        reason: result.reason,
+        severity: opts.severity,
+      })
+    );
   }
-  return createConstraintDiagnostic({
-    column: constantInfo?.pos.column ?? opts.fallbackPosition?.column,
-    context: opts.context,
-    conventionName: opts.conventionName,
-    label: "Constant",
-    line: constantInfo?.pos.line ?? opts.fallbackPosition?.line,
-    name: opts.name,
-    predicateName: opts.predicateName,
-    reason: result.reason,
-    severity: opts.severity,
-  });
+
+  if (configuredValue !== undefined) {
+    const expectedValue = opts.context.resolveTemplate(configuredValue);
+    const matchesValue =
+      constantInfo?.initializer !== undefined &&
+      valueExpressionsMatch({
+        actual: constantInfo.initializer,
+        expected: expectedValue,
+        session: opts.context.typescriptSession,
+      });
+    if (!matchesValue) {
+      diagnostics.push(
+        createConstraintDiagnostic({
+          column: constantInfo?.pos.column ?? opts.fallbackPosition?.column,
+          context: opts.context,
+          conventionName: opts.conventionName,
+          label: "Constant",
+          line: constantInfo?.pos.line ?? opts.fallbackPosition?.line,
+          name: opts.name,
+          predicateName: opts.predicateName,
+          reason: `must have value "${expectedValue}"`,
+          severity: opts.severity,
+        })
+      );
+    }
+  }
+
+  return diagnostics;
 }
 
 export function checkTypeDefinitionConstraint(opts: {

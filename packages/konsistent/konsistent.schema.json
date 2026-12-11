@@ -667,6 +667,37 @@
                       ]
                     }
                   },
+                  "callMethods": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "on": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
                   "declareClasses": {
                     "type": "array",
                     "items": {
@@ -724,6 +755,37 @@
                                 ]
                               }
                             },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "receiveParamsOfTypes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "returnValueOfType": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
                             "name": {
                               "type": "string"
                             }
@@ -750,6 +812,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -919,6 +985,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -934,6 +1004,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -1324,6 +1398,37 @@
                                 ]
                               }
                             },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "receiveParamsOfTypes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "returnValueOfType": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
                             "name": {
                               "type": "string"
                             }
@@ -1350,6 +1455,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -1519,6 +1628,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -1534,6 +1647,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -2194,6 +2311,37 @@
                       ]
                     }
                   },
+                  "callMethods": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "arguments": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "on": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
                   "declareClasses": {
                     "type": "array",
                     "items": {
@@ -2251,6 +2399,37 @@
                                 ]
                               }
                             },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "receiveParamsOfTypes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "returnValueOfType": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
                             "name": {
                               "type": "string"
                             }
@@ -2277,6 +2456,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -2446,6 +2629,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -2461,6 +2648,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -2851,6 +3042,37 @@
                                 ]
                               }
                             },
+                            "methods": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "receiveParamsOfTypes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "returnValueOfType": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            },
                             "name": {
                               "type": "string"
                             }
@@ -2877,6 +3099,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -3046,6 +3272,10 @@
                                       "additionalProperties": false
                                     }
                                   ]
+                                },
+                                "value": {
+                                  "type": "string",
+                                  "minLength": 1
                                 }
                               },
                               "required": [
@@ -3061,6 +3291,10 @@
                                   "type": "string"
                                 },
                                 "type": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "value": {
                                   "type": "string",
                                   "minLength": 1
                                 }
@@ -3814,6 +4048,37 @@
                               ]
                             }
                           },
+                          "callMethods": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "arguments": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "on": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
                           "declareClasses": {
                             "type": "array",
                             "items": {
@@ -3871,6 +4136,37 @@
                                         ]
                                       }
                                     },
+                                    "methods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "receiveParamsOfTypes": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "returnValueOfType": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "name": {
                                       "type": "string"
                                     }
@@ -3897,6 +4193,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4066,6 +4366,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4081,6 +4385,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -4471,6 +4779,37 @@
                                         ]
                                       }
                                     },
+                                    "methods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "receiveParamsOfTypes": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "returnValueOfType": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "name": {
                                       "type": "string"
                                     }
@@ -4497,6 +4836,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4666,6 +5009,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -4681,6 +5028,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -5933,6 +6284,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -5990,6 +6372,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -6016,6 +6429,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6185,6 +6602,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6200,6 +6621,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -6590,6 +7015,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -6616,6 +7072,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6785,6 +7245,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -6800,6 +7264,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -7460,6 +7928,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -7517,6 +8016,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -7543,6 +8073,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -7712,6 +8246,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -7727,6 +8265,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -8117,6 +8659,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -8143,6 +8716,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8312,6 +8889,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -8327,6 +8908,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -9575,6 +10160,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -9632,6 +10248,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -9658,6 +10305,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -9827,6 +10478,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -9842,6 +10497,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -10232,6 +10891,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -10258,6 +10948,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -10427,6 +11121,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -10442,6 +11140,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -11102,6 +11804,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -11159,6 +11892,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -11185,6 +11949,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11354,6 +12122,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11369,6 +12141,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -11759,6 +12535,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -11785,6 +12592,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11954,6 +12765,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -11969,6 +12784,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -13215,6 +14034,37 @@
                                         ]
                                       }
                                     },
+                                    "callMethods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "arguments": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "on": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "declareClasses": {
                                       "type": "array",
                                       "items": {
@@ -13272,6 +14122,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -13298,6 +14179,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -13467,6 +14352,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -13482,6 +14371,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -13872,6 +14765,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -13898,6 +14822,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14067,6 +14995,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14082,6 +15014,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -14742,6 +15678,37 @@
                                         ]
                                       }
                                     },
+                                    "callMethods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "arguments": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "on": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "declareClasses": {
                                       "type": "array",
                                       "items": {
@@ -14799,6 +15766,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -14825,6 +15823,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -14994,6 +15996,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -15009,6 +16015,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -15399,6 +16409,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -15425,6 +16466,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -15594,6 +16639,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -15609,6 +16658,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -16288,6 +17341,37 @@
                           ]
                         }
                       },
+                      "callMethods": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "arguments": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "on": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
                       "declareClasses": {
                         "type": "array",
                         "items": {
@@ -16345,6 +17429,37 @@
                                     ]
                                   }
                                 },
+                                "methods": {
+                                  "type": "array",
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string"
+                                          },
+                                          "receiveParamsOfTypes": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "returnValueOfType": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
                                 "name": {
                                   "type": "string"
                                 }
@@ -16371,6 +17486,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -16540,6 +17659,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -16555,6 +17678,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -16945,6 +18072,37 @@
                                     ]
                                   }
                                 },
+                                "methods": {
+                                  "type": "array",
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string"
+                                          },
+                                          "receiveParamsOfTypes": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "returnValueOfType": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
                                 "name": {
                                   "type": "string"
                                 }
@@ -16971,6 +18129,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -17140,6 +18302,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -17155,6 +18321,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -17872,6 +19042,37 @@
                               ]
                             }
                           },
+                          "callMethods": {
+                            "type": "array",
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "arguments": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "on": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
                           "declareClasses": {
                             "type": "array",
                             "items": {
@@ -17929,6 +19130,37 @@
                                         ]
                                       }
                                     },
+                                    "methods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "receiveParamsOfTypes": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "returnValueOfType": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "name": {
                                       "type": "string"
                                     }
@@ -17955,6 +19187,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -18124,6 +19360,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -18139,6 +19379,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -18529,6 +19773,37 @@
                                         ]
                                       }
                                     },
+                                    "methods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "receiveParamsOfTypes": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "returnValueOfType": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "name": {
                                       "type": "string"
                                     }
@@ -18555,6 +19830,10 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -18724,6 +20003,10 @@
                                               "additionalProperties": false
                                             }
                                           ]
+                                        },
+                                        "value": {
+                                          "type": "string",
+                                          "minLength": 1
                                         }
                                       },
                                       "required": [
@@ -18739,6 +20022,10 @@
                                           "type": "string"
                                         },
                                         "type": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "value": {
                                           "type": "string",
                                           "minLength": 1
                                         }
@@ -19991,6 +21278,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -20048,6 +21366,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -20074,6 +21423,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -20243,6 +21596,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -20258,6 +21615,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -20648,6 +22009,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -20674,6 +22066,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -20843,6 +22239,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -20858,6 +22258,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -21518,6 +22922,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -21575,6 +23010,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -21601,6 +23067,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21770,6 +23240,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -21785,6 +23259,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -22175,6 +23653,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -22201,6 +23710,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -22370,6 +23883,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -22385,6 +23902,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -23633,6 +25154,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -23690,6 +25242,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -23716,6 +25299,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -23885,6 +25472,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -23900,6 +25491,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -24290,6 +25885,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -24316,6 +25942,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -24485,6 +26115,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -24500,6 +26134,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -25160,6 +26798,37 @@
                                             ]
                                           }
                                         },
+                                        "callMethods": {
+                                          "type": "array",
+                                          "items": {
+                                            "anyOf": [
+                                              {
+                                                "type": "string"
+                                              },
+                                              {
+                                                "type": "object",
+                                                "properties": {
+                                                  "arguments": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "name": {
+                                                    "type": "string"
+                                                  },
+                                                  "on": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "name"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            ]
+                                          }
+                                        },
                                         "declareClasses": {
                                           "type": "array",
                                           "items": {
@@ -25217,6 +26886,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -25243,6 +26943,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25412,6 +27116,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -25427,6 +27135,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -25817,6 +27529,37 @@
                                                       ]
                                                     }
                                                   },
+                                                  "methods": {
+                                                    "type": "array",
+                                                    "items": {
+                                                      "anyOf": [
+                                                        {
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "name": {
+                                                              "type": "string"
+                                                            },
+                                                            "receiveParamsOfTypes": {
+                                                              "type": "array",
+                                                              "items": {
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "returnValueOfType": {
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "name"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      ]
+                                                    }
+                                                  },
                                                   "name": {
                                                     "type": "string"
                                                   }
@@ -25843,6 +27586,10 @@
                                                     "properties": {
                                                       "name": {
                                                         "type": "string"
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -26012,6 +27759,10 @@
                                                             "additionalProperties": false
                                                           }
                                                         ]
+                                                      },
+                                                      "value": {
+                                                        "type": "string",
+                                                        "minLength": 1
                                                       }
                                                     },
                                                     "required": [
@@ -26027,6 +27778,10 @@
                                                         "type": "string"
                                                       },
                                                       "type": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
                                                         "type": "string",
                                                         "minLength": 1
                                                       }
@@ -27273,6 +29028,37 @@
                                         ]
                                       }
                                     },
+                                    "callMethods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "arguments": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "on": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "declareClasses": {
                                       "type": "array",
                                       "items": {
@@ -27330,6 +29116,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -27356,6 +29173,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -27525,6 +29346,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -27540,6 +29365,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -27930,6 +29759,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -27956,6 +29816,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -28125,6 +29989,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -28140,6 +30008,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -28800,6 +30672,37 @@
                                         ]
                                       }
                                     },
+                                    "callMethods": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "arguments": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "name": {
+                                                "type": "string"
+                                              },
+                                              "on": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "name"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        ]
+                                      }
+                                    },
                                     "declareClasses": {
                                       "type": "array",
                                       "items": {
@@ -28857,6 +30760,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -28883,6 +30817,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29052,6 +30990,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29067,6 +31009,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -29457,6 +31403,37 @@
                                                   ]
                                                 }
                                               },
+                                              "methods": {
+                                                "type": "array",
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "name": {
+                                                          "type": "string"
+                                                        },
+                                                        "receiveParamsOfTypes": {
+                                                          "type": "array",
+                                                          "items": {
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "returnValueOfType": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "name"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  ]
+                                                }
+                                              },
                                               "name": {
                                                 "type": "string"
                                               }
@@ -29483,6 +31460,10 @@
                                                 "properties": {
                                                   "name": {
                                                     "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29652,6 +31633,10 @@
                                                         "additionalProperties": false
                                                       }
                                                     ]
+                                                  },
+                                                  "value": {
+                                                    "type": "string",
+                                                    "minLength": 1
                                                   }
                                                 },
                                                 "required": [
@@ -29667,6 +31652,10 @@
                                                     "type": "string"
                                                   },
                                                   "type": {
+                                                    "type": "string",
+                                                    "minLength": 1
+                                                  },
+                                                  "value": {
                                                     "type": "string",
                                                     "minLength": 1
                                                   }
@@ -30346,6 +32335,37 @@
                           ]
                         }
                       },
+                      "callMethods": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "arguments": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "on": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
                       "declareClasses": {
                         "type": "array",
                         "items": {
@@ -30403,6 +32423,37 @@
                                     ]
                                   }
                                 },
+                                "methods": {
+                                  "type": "array",
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string"
+                                          },
+                                          "receiveParamsOfTypes": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "returnValueOfType": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
                                 "name": {
                                   "type": "string"
                                 }
@@ -30429,6 +32480,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -30598,6 +32653,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -30613,6 +32672,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }
@@ -31003,6 +33066,37 @@
                                     ]
                                   }
                                 },
+                                "methods": {
+                                  "type": "array",
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string"
+                                          },
+                                          "receiveParamsOfTypes": {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "returnValueOfType": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "name"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
                                 "name": {
                                   "type": "string"
                                 }
@@ -31029,6 +33123,10 @@
                                   "properties": {
                                     "name": {
                                       "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -31198,6 +33296,10 @@
                                           "additionalProperties": false
                                         }
                                       ]
+                                    },
+                                    "value": {
+                                      "type": "string",
+                                      "minLength": 1
                                     }
                                   },
                                   "required": [
@@ -31213,6 +33315,10 @@
                                       "type": "string"
                                     },
                                     "type": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "value": {
                                       "type": "string",
                                       "minLength": 1
                                     }

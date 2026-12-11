@@ -959,8 +959,46 @@ describe("parseFileStructure", () => {
         "outer",
         "inner",
       ]);
+      expect(result.calls.map((call) => call.receiver)).toEqual([
+        undefined,
+        undefined,
+        "client",
+        undefined,
+        undefined,
+        undefined,
+      ]);
       expect(result.calls[0]?.arguments).toEqual(['"x"', "options"]);
       expect(result.calls[1]?.arguments).toEqual(["'email'"]);
+    });
+
+    it("extracts receivers for chained, optional, asserted, private, and constructed method calls", () => {
+      const result = parseFileStructure({
+        source: [
+          "class Service {",
+          "  #validate() {}",
+          "  run() {",
+          "    this.client.send();",
+          "    client?.notify();",
+          "    (client as Api).flush();",
+          "    this.#validate();",
+          "    new Client().connect();",
+          "  }",
+          "}",
+        ].join("\n"),
+      });
+
+      expect(
+        result.calls.map((call) => ({
+          name: call.name,
+          receiver: call.receiver,
+        }))
+      ).toEqual([
+        { name: "send", receiver: "this.client" },
+        { name: "notify", receiver: "client" },
+        { name: "flush", receiver: "client" },
+        { name: "#validate", receiver: "this" },
+        { name: "connect", receiver: "new Client()" },
+      ]);
     });
 
     it("ignores computed member calls and constructor calls", () => {
@@ -977,6 +1015,76 @@ describe("parseFileStructure", () => {
       });
 
       expect(result.calls[0]?.pos).toEqual({ column: 3, line: 2 });
+    });
+  });
+
+  describe("class methods", () => {
+    it("extracts MethodDeclaration members and ignores non-method class members", () => {
+      const result = parseFileStructure({
+        source: [
+          "abstract class Service {",
+          "  constructor(id: string) {}",
+          "  static init(): void {}",
+          "  async send(msg: Message, opts: Options): Promise<void> {}",
+          "  abstract flush(): void;",
+          "  #validate(input: string): boolean { return true; }",
+          "  parse(value: string): string;",
+          "  parse(value: number): number;",
+          "  parse(value: string | number): string | number { return value; }",
+          "  arrow = (x: string): void => {};",
+          "  get label(): string { return ''; }",
+          "  set label(v: string) {}",
+          '  ["computed"](): void {}',
+          "}",
+        ].join("\n"),
+      });
+
+      expect(
+        result.classes[0]?.methods.map((method) => ({
+          name: method.name,
+          params: method.params.map((p) => p.typeName?.text),
+          returnType: method.returnType?.text,
+        }))
+      ).toEqual([
+        { name: "init", params: [], returnType: "void" },
+        {
+          name: "send",
+          params: ["Message", "Options"],
+          returnType: "Promise<void>",
+        },
+        { name: "flush", params: [], returnType: "void" },
+        { name: "#validate", params: ["string"], returnType: "boolean" },
+        { name: "parse", params: ["string"], returnType: "string" },
+        { name: "parse", params: ["number"], returnType: "number" },
+        {
+          name: "parse",
+          params: ["string | number"],
+          returnType: "string | number",
+        },
+      ]);
+    });
+  });
+
+  describe("constant initializers", () => {
+    it("extracts initializer text when present and omits it on ambient declarations", () => {
+      const result = parseFileStructure({
+        source: [
+          "const ref = SomeVar;",
+          'const greeting: string = "hello world!";',
+          "declare const ambient: number;",
+        ].join("\n"),
+      });
+
+      expect(
+        result.constants.map((constant) => ({
+          initializer: constant.initializer,
+          name: constant.name,
+        }))
+      ).toEqual([
+        { initializer: "SomeVar", name: "ref" },
+        { initializer: '"hello world!"', name: "greeting" },
+        { initializer: undefined, name: "ambient" },
+      ]);
     });
   });
 });

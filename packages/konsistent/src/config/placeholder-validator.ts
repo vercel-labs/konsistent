@@ -347,7 +347,7 @@ function collectUsagesInPredicates(opts: {
     declared,
     key: `${prefix}.declareConstants`,
     list: predicates.declareConstants,
-    objectFields: ["name", "type"],
+    objectFields: ["name", "type", "value"],
     schemaField: true,
     usages,
   });
@@ -376,6 +376,14 @@ function collectUsagesInPredicates(opts: {
     usages,
   });
   collectUsagesInDefinitionList({
+    arrayFields: ["arguments"],
+    declared,
+    key: `${prefix}.callMethods`,
+    list: predicates.callMethods,
+    objectFields: ["name", "on"],
+    usages,
+  });
+  collectUsagesInDefinitionList({
     declared,
     extendField: true,
     key: `${prefix}.declareInterfaces`,
@@ -389,6 +397,7 @@ function collectUsagesInPredicates(opts: {
     implementField: true,
     key: `${prefix}.declareClasses`,
     list: predicates.declareClasses,
+    methodsField: true,
     objectFields: ["name"],
     usages,
   });
@@ -441,7 +450,7 @@ function collectUsagesInPredicates(opts: {
     declared,
     key: `${prefix}.exportConstants`,
     list: predicates.exportConstants,
-    objectFields: ["name", "type"],
+    objectFields: ["name", "type", "value"],
     schemaField: true,
     usages,
   });
@@ -467,6 +476,7 @@ function collectUsagesInPredicates(opts: {
     implementField: true,
     key: `${prefix}.exportClasses`,
     list: predicates.exportClasses,
+    methodsField: true,
     objectFields: ["name"],
     usages,
   });
@@ -534,6 +544,7 @@ function collectUsagesInDefinitionList(opts: {
   arrayFields?: string[];
   extendField?: boolean;
   implementField?: boolean;
+  methodsField?: boolean;
   schemaField?: boolean;
   declared: Set<string>;
   usages: Usage[];
@@ -545,6 +556,7 @@ function collectUsagesInDefinitionList(opts: {
     arrayFields,
     extendField,
     implementField,
+    methodsField,
     schemaField,
     declared,
     usages,
@@ -580,6 +592,16 @@ function collectUsagesInDefinitionList(opts: {
         key,
         usages,
         values: entry.implement,
+      });
+    }
+    if (methodsField && Array.isArray(entry.methods)) {
+      collectUsagesInDefinitionList({
+        arrayFields: ["receiveParamsOfTypes"],
+        declared,
+        key: `${key}.methods`,
+        list: entry.methods as (string | Record<string, unknown>)[],
+        objectFields: ["name", "returnValueOfType"],
+        usages,
       });
     }
     if (schemaField) {

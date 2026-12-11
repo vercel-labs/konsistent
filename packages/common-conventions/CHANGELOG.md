@@ -1,5 +1,25 @@
 # @konsistent/common-conventions
 
+## 1.0.0-beta.15
+
+### Patch Changes
+
+- Updated dependencies [6c37f17]
+- Updated dependencies [e8df57e]
+- Updated dependencies [0a3105d]
+  - @konsistent/convention@1.0.0-beta.15
+
+## 1.0.0-beta.14
+
+### Patch Changes
+
+- 506ff7f: chore(konsistent): streamline TS and tsdown config for more appropriate build setup
+- Updated dependencies [286b16b]
+- Updated dependencies [be39c40]
+- Updated dependencies [506ff7f]
+- Updated dependencies [82d3e94]
+  - @konsistent/convention@1.0.0-beta.14
+
 ## 1.0.0-beta.13
 
 ### Patch Changes

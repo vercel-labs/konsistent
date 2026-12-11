@@ -3227,4 +3227,193 @@ describe("caching behavior", () => {
     );
     expect(diagnostics).toHaveLength(4);
   });
+
+  it("evaluates callMethods in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        ["src/index.ts", "send();\nconsole.log('hi');\nclient.blocked();\n"],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            callMethods: [
+              "send",
+              "client.init",
+              { arguments: ["'ok'"], name: "notify", on: "client" },
+            ],
+          },
+          mustNot: {
+            callMethods: ["console.log", "blocked"],
+          },
+          name: "call-methods-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Missing call to method "send"',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Missing call to method "init" on "client"',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message:
+            'Missing call to method "notify" on "client" with configured arguments',
+          predicateName: "callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to method "log" on "console"',
+          predicateName: "mustNot.callMethods",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden call to method "blocked"',
+          predicateName: "mustNot.callMethods",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(5);
+  });
+
+  it("evaluates methods on exportClasses and declareClasses in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        [
+          "src/index.ts",
+          [
+            "export class PublicService {",
+            "  connect(): void {}",
+            "  send(msg: number): void {}",
+            "}",
+            "class LocalHelper {",
+            "  legacy(): void {}",
+            "}",
+          ].join("\n"),
+        ],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            exportClasses: [
+              {
+                methods: [
+                  "connect",
+                  "disconnect",
+                  {
+                    name: "send",
+                    receiveParamsOfTypes: ["string"],
+                    returnValueOfType: "Promise<void>",
+                  },
+                ],
+                name: "PublicService",
+              },
+            ],
+          },
+          mustNot: {
+            declareClasses: [
+              {
+                methods: ["legacy"],
+                name: "LocalHelper",
+              },
+            ],
+          },
+          name: "class-methods-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Class "PublicService" must define method "disconnect"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message:
+            'Method "send" on class "PublicService" parameter 1 must be of type "string"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message:
+            'Method "send" on class "PublicService" must return value of type "Promise<void>"',
+          predicateName: "exportClasses",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden class declaration "LocalHelper"',
+          predicateName: "mustNot.declareClasses",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(4);
+  });
+
+  it("evaluates value on declareConstants and exportConstants in must and mustNot", async () => {
+    const fs = createMockFileSystem({
+      fileContents: new Map([
+        [
+          "src/index.ts",
+          [
+            "export const PORT: number = 3000;",
+            'export const GREETING = "hello world!";',
+            'const MODE = "debug";',
+          ].join("\n"),
+        ],
+      ]),
+      files: new Set(["src/index.ts"]),
+      globResults: new Map([["src/index.ts", ["src/index.ts"]]]),
+    });
+    const config: ConfigV1 = {
+      conventions: [
+        {
+          must: {
+            exportConstants: [
+              { name: "PORT", type: "number", value: "8080" },
+              { name: "GREETING", value: "'hello world!'" },
+            ],
+          },
+          mustNot: {
+            declareConstants: [{ name: "MODE", value: "'debug'" }],
+          },
+          name: "constant-values-check",
+          paths: "src/index.ts",
+        },
+      ],
+      version: "v1",
+    };
+
+    const { diagnostics } = await run({ config, fileSystem: fs });
+
+    expect(diagnostics).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: 'Constant "PORT" must have value "8080"',
+          predicateName: "exportConstants",
+        }),
+        expect.objectContaining({
+          message: 'Forbidden constant declaration "MODE"',
+          predicateName: "mustNot.declareConstants",
+        }),
+      ])
+    );
+    expect(diagnostics).toHaveLength(2);
+  });
 });

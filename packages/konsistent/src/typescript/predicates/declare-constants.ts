@@ -60,19 +60,18 @@ export function checkDeclareConstants(opts: {
       continue;
     }
 
-    const constraintDiagnostic = checkConstantDefinitionConstraint({
-      context,
-      conventionName,
-      definition,
-      fallbackPosition: symbol.pos,
-      fileStructure,
-      name: resolvedName,
-      predicateName: "declareConstants",
-      severity,
-    });
-    if (constraintDiagnostic) {
-      diagnostics.push(constraintDiagnostic);
-    }
+    diagnostics.push(
+      ...checkConstantDefinitionConstraint({
+        context,
+        conventionName,
+        definition,
+        fallbackPosition: symbol.pos,
+        fileStructure,
+        name: resolvedName,
+        predicateName: "declareConstants",
+        severity,
+      })
+    );
   }
 
   return diagnostics;

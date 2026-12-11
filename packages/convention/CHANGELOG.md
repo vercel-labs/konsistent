@@ -1,5 +1,22 @@
 # @konsistent/convention
 
+## 1.0.0-beta.15
+
+### Patch Changes
+
+- 6c37f17: feat(konsistent): support enforcing specific class methods on `declareClasses` and `exportClasses`
+- e8df57e: feat(konsistent): add `callMethods` predicate
+- 0a3105d: feat(konsistent): add ability to enforce a specific value on constants in `declareConstants` and `exportConstants`
+
+## 1.0.0-beta.14
+
+### Patch Changes
+
+- 286b16b: fix(konsistent): deprecate `areBarrelFiles` predicate name in favor of `beBarrelFiles`
+- be39c40: fix(konsistent): deprecate `callFunction` predicate name in favor of `callFunctions`
+- 506ff7f: chore(konsistent): streamline TS and tsdown config for more appropriate build setup
+- 82d3e94: chore(konsistent): harden against certain problematic security and API design patterns
+
 ## 1.0.0-beta.13
 
 ### Patch Changes

@@ -1,33 +1,15 @@
 import type { PredicateContext } from "../../core/context.js";
 import type { Diagnostic, DiagnosticSeverity } from "../../core/diagnostics.js";
 import { createDiagnostic } from "../../core/diagnostics.js";
-import { normalizeArgumentExpression } from "../syntax-comparison.js";
+import {
+  callArgumentsMatch,
+  parseExpectedArguments,
+} from "../call-arguments.js";
 import type { CallInfo, FileStructure } from "../types.js";
 
 interface CallFunctionDefinition {
   arguments?: string[];
   name: string;
-}
-
-function parseExpectedArguments(opts: {
-  arguments?: string[];
-  context: PredicateContext;
-}): { expressions?: string[]; valid: boolean } {
-  const { arguments: argumentsList, context } = opts;
-  if (argumentsList === undefined) {
-    return { valid: true };
-  }
-
-  const expressions = argumentsList.map((argument) =>
-    normalizeArgumentExpression({
-      session: context.typescriptSession,
-      text: context.resolveTemplate(argument),
-    })
-  );
-  if (expressions.some((expression) => expression === undefined)) {
-    return { valid: false };
-  }
-  return { expressions: expressions as string[], valid: true };
 }
 
 function callMatches(opts: {
@@ -36,27 +18,14 @@ function callMatches(opts: {
   expectedArguments?: string[];
   expectedName: string;
 }): boolean {
-  const { call, expectedArguments, expectedName } = opts;
+  const { call, context, expectedArguments, expectedName } = opts;
   if (call.name !== expectedName) {
     return false;
   }
-  if (expectedArguments === undefined) {
-    return true;
-  }
-  if (call.arguments.length < expectedArguments.length) {
-    return false;
-  }
-
-  return expectedArguments.every((expectedArgument, index) => {
-    const actualArgumentText = call.arguments[index];
-    if (actualArgumentText === undefined) {
-      return false;
-    }
-    const actualArgument = normalizeArgumentExpression({
-      session: opts.context.typescriptSession,
-      text: actualArgumentText,
-    });
-    return actualArgument !== undefined && actualArgument === expectedArgument;
+  return callArgumentsMatch({
+    actualArguments: call.arguments,
+    context,
+    expectedArguments,
   });
 }
 

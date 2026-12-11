@@ -20,6 +20,11 @@ import type { TypeScriptSession } from "../typescript/native-session.js";
 import { createTypeScriptSession } from "../typescript/native-session.js";
 import { checkBeBarrelFiles } from "../typescript/predicates/be-barrel-files.js";
 import { checkCallFunctions } from "../typescript/predicates/call-functions.js";
+import type { CallMethodDefinition } from "../typescript/predicates/call-methods.js";
+import {
+  checkCallMethods,
+  resolveCallMethodEntry,
+} from "../typescript/predicates/call-methods.js";
 import { checkDeclareClasses } from "../typescript/predicates/declare-classes.js";
 import { checkDeclareConstants } from "../typescript/predicates/declare-constants.js";
 import { checkDeclareFunctions } from "../typescript/predicates/declare-functions.js";
@@ -89,6 +94,7 @@ export const TS_PREDICATES = new Set([
   "declareFunctions",
   "callFunctions",
   "callFunction",
+  "callMethods",
   "declareClasses",
   "declareInterfaces",
   "export",
@@ -471,6 +477,16 @@ Object.assign(TS_PREDICATE_HANDLERS, {
           context,
           conventionName,
           expected: must.callFunctions,
+          fileStructure,
+          severity,
+        })
+      : [],
+  callMethods: ({ must, context, fileStructure, conventionName, severity }) =>
+    must.callMethods
+      ? checkCallMethods({
+          context,
+          conventionName,
+          expected: must.callMethods,
           fileStructure,
           severity,
         })
@@ -1096,6 +1112,7 @@ const ITEM_LEVEL_MUST_NOT_PREDICATES = new Set<string>([
   "declareFunctions",
   "callFunctions",
   "callFunction",
+  "callMethods",
   "declareInterfaces",
   "declareClasses",
   "exportValues",
@@ -1198,6 +1215,15 @@ function formatForbiddenMessage(opts: {
     case "callFunctions":
     case "callFunction":
       return `Forbidden call to function "${name}"`;
+    case "callMethods": {
+      const resolved = resolveCallMethodEntry({
+        context,
+        entry: value as string | CallMethodDefinition,
+      });
+      return resolved.on === undefined
+        ? `Forbidden call to method "${resolved.name}"`
+        : `Forbidden call to method "${resolved.name}" on "${resolved.on}"`;
+    }
     case "declareInterfaces":
       return `Forbidden interface declaration "${name}"`;
     case "declareClasses":

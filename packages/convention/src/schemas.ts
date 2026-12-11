@@ -72,9 +72,21 @@ export const FunctionDefinitionV1Schema = z.strictObject({
   returnValueOfType: z.string().optional(),
 });
 
+export const MethodDefinitionV1Schema = z.strictObject({
+  name: z.string(),
+  receiveParamsOfTypes: z.array(z.string()).optional(),
+  returnValueOfType: z.string().optional(),
+});
+
 export const CallFunctionDefinitionV1Schema = z.strictObject({
   arguments: z.array(z.string()).optional(),
   name: z.string(),
+});
+
+export const CallMethodDefinitionV1Schema = z.strictObject({
+  arguments: z.array(z.string()).optional(),
+  name: z.string(),
+  on: z.string().optional(),
 });
 
 const ExtendDefinitionV1Schema = z.union([
@@ -93,11 +105,15 @@ export const InterfaceDefinitionV1Schema = z.strictObject({
 export const ClassDefinitionV1Schema = z.strictObject({
   extend: ExtendDefinitionV1Schema.optional(),
   implement: z.array(ExtendDefinitionV1Schema).optional(),
+  methods: z.array(z.union([z.string(), MethodDefinitionV1Schema])).optional(),
   name: z.string(),
 });
 
 const CallFunctionsPredicateV1Schema = z.array(
   z.union([z.string(), CallFunctionDefinitionV1Schema])
+);
+const CallMethodsPredicateV1Schema = z.array(
+  z.union([z.string(), CallMethodDefinitionV1Schema])
 );
 const ExportValuesPredicateV1Schema = z.array(
   z.union([z.string(), ExportDefinitionV1Schema])
@@ -156,6 +172,7 @@ export const MustPredicatesV1Schema = z.strictObject({
     description: "Use callFunctions instead.",
   }),
   callFunctions: CallFunctionsPredicateV1Schema.optional(),
+  callMethods: CallMethodsPredicateV1Schema.optional(),
   declareClasses: z
     .array(z.union([z.string(), ClassDefinitionV1Schema]))
     .optional(),
@@ -326,8 +343,12 @@ export type IfConditionPredicateV1 = z.infer<
 export type IfConditionSetV1 = z.infer<typeof IfConditionSetV1Schema>;
 export type IfConditionV1 = z.infer<typeof IfConditionV1Schema>;
 export type FunctionDefinitionV1 = z.infer<typeof FunctionDefinitionV1Schema>;
+export type MethodDefinitionV1 = z.infer<typeof MethodDefinitionV1Schema>;
 export type CallFunctionDefinitionV1 = z.infer<
   typeof CallFunctionDefinitionV1Schema
+>;
+export type CallMethodDefinitionV1 = z.infer<
+  typeof CallMethodDefinitionV1Schema
 >;
 export type InterfaceDefinitionV1 = z.infer<typeof InterfaceDefinitionV1Schema>;
 export type ClassDefinitionV1 = z.infer<typeof ClassDefinitionV1Schema>;

@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "constant-value-contracts",
+      "paths": "src/index.ts",
+      "must": {
+        "exportConstants": [
+          { "name": "MAX_RETRIES", "type": "number", "value": "4" },
+          { "name": "GREETING", "value": "'hello world!'" },
+          { "name": "MODE", "value": "'prod'" }
+        ]
+      },
+      "mustNot": {
+        "declareConstants": [{ "name": "DEBUG", "value": "true" }]
+      }
+    }
+  ]
+}

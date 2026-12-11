@@ -80,6 +80,7 @@ export interface InterfaceInfo {
 export interface ClassInfo {
   extends?: string;
   implements: string[];
+  methods: FunctionInfo[];
   name: string;
   pos: SourcePosition;
 }
@@ -100,9 +101,11 @@ export interface CallInfo {
   arguments: string[];
   name: string;
   pos: SourcePosition;
+  receiver?: string;
 }
 
 export interface ConstantInfo {
+  initializer?: string;
   name: string;
   pos: SourcePosition;
   typeInfo?: ConstantTypeInfo;

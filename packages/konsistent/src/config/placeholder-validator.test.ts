@@ -910,6 +910,181 @@ describe("validatePlaceholders", () => {
     }
   });
 
+  it("validates placeholders in callMethods strings, names, receivers, and arguments", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          callMethods: [
+            "${providerId.toCamelCase()}.send",
+            {
+              arguments: ["'${providerId}'"],
+              name: "send${providerId}",
+              on: "${providerId}Client",
+            },
+          ],
+        },
+        name: "call-methods",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["call-methods"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            callMethods: [
+              "${missingShorthand}.send",
+              {
+                arguments: ["'${missingArg}'"],
+                name: "send${missingName}",
+                on: "${missingReceiver}",
+              },
+            ],
+          },
+        },
+      ],
+      identifiers: ["call-methods"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingShorthand}"');
+      expect(invalidResult.error).toContain('"${missingName}"');
+      expect(invalidResult.error).toContain('"${missingReceiver}"');
+      expect(invalidResult.error).toContain('"${missingArg}"');
+      expect(invalidResult.error).toContain("must.callMethods");
+    }
+  });
+
+  it("validates placeholders in declareClasses and exportClasses methods", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          declareClasses: [
+            {
+              methods: [
+                "init${providerId}",
+                {
+                  name: "send${providerId}",
+                  receiveParamsOfTypes: ["${providerId}Input"],
+                  returnValueOfType: "${providerId}Output",
+                },
+              ],
+              name: "Local${providerId}",
+            },
+          ],
+          exportClasses: [
+            {
+              methods: [
+                {
+                  name: "run${providerId}",
+                  receiveParamsOfTypes: ["${providerId}Options"],
+                  returnValueOfType: "Promise<${providerId}Result>",
+                },
+              ],
+              name: "Public${providerId}",
+            },
+          ],
+        },
+        name: "class-methods",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["class-methods"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            exportClasses: [
+              {
+                methods: [
+                  "${missingStringMethod}",
+                  {
+                    name: "run${missingMethodName}",
+                    receiveParamsOfTypes: ["${missingParamType}"],
+                    returnValueOfType: "${missingReturnType}",
+                  },
+                ],
+                name: "Public${providerId}",
+              },
+            ],
+          },
+        },
+      ],
+      identifiers: ["class-methods"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingStringMethod}"');
+      expect(invalidResult.error).toContain('"${missingMethodName}"');
+      expect(invalidResult.error).toContain('"${missingParamType}"');
+      expect(invalidResult.error).toContain('"${missingReturnType}"');
+      expect(invalidResult.error).toContain("must.exportClasses.methods");
+    }
+  });
+
+  it("validates placeholders in declareConstants and exportConstants value fields", () => {
+    const conventions: ConventionV1[] = [
+      {
+        must: {
+          declareConstants: [{ name: "localId", value: "'${providerId}'" }],
+          exportConstants: [{ name: "publicId", value: "'${providerId}'" }],
+        },
+        name: "constant-values",
+        paths: "packages/{providerId}/src/index.ts",
+      },
+    ];
+
+    expect(
+      validatePlaceholders({
+        conventions,
+        identifiers: ["constant-values"],
+      })
+    ).toEqual({ ok: true });
+
+    const invalidResult = validatePlaceholders({
+      conventions: [
+        {
+          ...conventions[0],
+          must: {
+            declareConstants: [
+              { name: "localId", value: "'${missingLocalValue}'" },
+            ],
+            exportConstants: [
+              { name: "publicId", value: "'${missingExportValue}'" },
+            ],
+          },
+        },
+      ],
+      identifiers: ["constant-values"],
+    });
+
+    expect(invalidResult.ok).toBe(false);
+    if (!invalidResult.ok) {
+      expect(invalidResult.error).toContain('"${missingLocalValue}"');
+      expect(invalidResult.error).toContain("must.declareConstants");
+      expect(invalidResult.error).toContain('"${missingExportValue}"');
+      expect(invalidResult.error).toContain("must.exportConstants");
+    }
+  });
+
   it("rejects a name declared in both paths and placeholders", () => {
     const conventions: ConventionV1[] = [
       {

@@ -40,6 +40,7 @@ export {
 } from "./import-source-selector.js";
 export type {
   CallFunctionDefinitionV1,
+  CallMethodDefinitionV1,
   ClassDefinitionV1,
   DeclarationDefinitionV1,
   ExportDefinitionV1,
@@ -49,6 +50,7 @@ export type {
   IfConditionV1,
   ImportDefinitionV1,
   InterfaceDefinitionV1,
+  MethodDefinitionV1,
   MustBlockV1,
   MustPredicatesV1,
   ReusableConventionsPackageV1,
@@ -56,6 +58,7 @@ export type {
 } from "./schemas.js";
 export {
   CallFunctionDefinitionV1Schema,
+  CallMethodDefinitionV1Schema,
   ClassDefinitionV1Schema,
   DeclarationDefinitionV1Schema,
   ExportDefinitionV1Schema,
@@ -65,6 +68,7 @@ export {
   IfConditionV1Schema,
   ImportDefinitionV1Schema,
   InterfaceDefinitionV1Schema,
+  MethodDefinitionV1Schema,
   MustBlockV1Schema,
   MustPredicatesV1Schema,
   ReusableConventionsPackageV1Schema,

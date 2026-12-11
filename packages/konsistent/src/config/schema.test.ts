@@ -240,14 +240,30 @@ describe("ConfigV1Schema", () => {
               "initialize",
               { arguments: ["'email'"], name: "send" },
             ],
+            callMethods: [
+              "validate",
+              "console.log",
+              { arguments: ["'email'"], name: "send", on: "client" },
+            ],
             declareClasses: [
               {
                 extend: "BaseClass",
                 implement: ["Serializable"],
+                methods: [
+                  "connect",
+                  {
+                    name: "send",
+                    receiveParamsOfTypes: ["LocalConfig"],
+                    returnValueOfType: "Promise<void>",
+                  },
+                ],
                 name: "LocalClass",
               },
             ],
-            declareConstants: ["localConstant"],
+            declareConstants: [
+              "localConstant",
+              { name: "localPort", type: "number", value: "3000" },
+            ],
             declareFunctions: [
               {
                 name: "createLocal",
