@@ -490,6 +490,36 @@ describe("ai-toolkit-broken-exports fixture --format markdown", () => {
   });
 });
 
+describe("negation-constrained-placeholder fixture", () => {
+  const cwd = resolve(fixturesDir, "negation-constrained-placeholder");
+
+  it("konsistent check exits 0 when the constrained negation excludes only its matches", async () => {
+    await expect(runCli({ args: ["check"], cwd })).resolves.not.toThrow();
+  });
+});
+
+describe("negation-constrained-placeholder-broken fixture", () => {
+  const cwd = resolve(fixturesDir, "negation-constrained-placeholder-broken");
+
+  it("konsistent check stays active and reports only the non-excluded package (#80)", async () => {
+    try {
+      await runCli({ args: ["check"], cwd });
+      expect.fail("Expected check to exit with code 1");
+    } catch (err: unknown) {
+      const error = err as {
+        stdout: string;
+        code?: number;
+        status: number;
+      };
+      expect(error.code ?? error.status).toBe(1);
+      expect(error.stdout).toContain("packages/temporal");
+      expect(error.stdout).toContain("Missing required file: src/index.ts");
+      expect(error.stdout).not.toContain("packages/excluded-pkg");
+      expect(error.stdout).toContain("Found 1 error.");
+    }
+  });
+});
+
 describe("monorepo-with-negation-broken fixture", () => {
   const cwd = resolve(fixturesDir, "monorepo-with-negation-broken");
 

@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "package-shell",
+      "description": "Every package must ship src/index.ts, except packages excluded by the constrained negation",
+      "paths": [
+        "packages/{packageName}",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}"
+      ],
+      "must": {
+        "haveFiles": ["src/index.ts"],
+        "haveType": "directory"
+      }
+    }
+  ]
+}

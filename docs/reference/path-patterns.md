@@ -145,6 +145,17 @@ Prefix a pattern with `!` to exclude paths matched by other entries. Negation is
 
 Every package barrel must export a function named after the package, except `test-utils`.
 
+Negation entries accept the same placeholders and inline constraints as positive entries. The constraint is evaluated against the captured value, so a negated placeholder excludes only the paths whose value satisfies it:
+
+```json
+"paths": [
+  "packages/{packageName}",
+  "!packages/{packageName:matches(^(excluded-pkg)$)}"
+]
+```
+
+Every package is checked except the ones whose name matches the constraint.
+
 For excluding files based on a sub-pattern within matched paths, see [`excludeFiles`](./configuration.md#excludefiles) on the convention or block.
 
 ## Multiple path entries

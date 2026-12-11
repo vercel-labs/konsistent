@@ -543,6 +543,112 @@ describe("matchPaths", () => {
     expect(results[0].placeholders.name.toString()).toBe("auth");
   });
 
+  it("constrained negation keeps the constraint and only excludes matching values (#80)", async () => {
+    const fs = createMockFileSystem({});
+    const results = await matchPaths({
+      candidatePaths: [
+        "packages/cli",
+        "packages/openai",
+        "packages/excluded-pkg",
+      ],
+      fileSystem: fs,
+      patterns: [
+        "packages/{packageName}",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}",
+      ],
+    });
+
+    expect(results.map((result) => result.path)).toEqual([
+      "packages/cli",
+      "packages/openai",
+    ]);
+  });
+
+  it("constrained negation keeps the constraint on the filesystem glob path (#80)", async () => {
+    const fs = createMockFileSystem({
+      globResults: new Map([
+        [
+          "packages/*",
+          ["packages/cli", "packages/openai", "packages/excluded-pkg"],
+        ],
+      ]),
+    });
+    const results = await matchPaths({
+      fileSystem: fs,
+      patterns: [
+        "packages/{packageName}",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}",
+      ],
+    });
+
+    expect(results.map((result) => result.path)).toEqual([
+      "packages/cli",
+      "packages/openai",
+    ]);
+  });
+
+  it("plain negation control stays unchanged next to a constrained negation (#80)", async () => {
+    const fs = createMockFileSystem({});
+    const results = await matchPaths({
+      candidatePaths: ["packages/cli", "packages/openai", "packages/legacy"],
+      fileSystem: fs,
+      patterns: [
+        "packages/{packageName}",
+        "!packages/legacy",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}",
+      ],
+    });
+
+    expect(results.map((result) => result.path)).toEqual([
+      "packages/cli",
+      "packages/openai",
+    ]);
+  });
+
+  it("constrained negation excludes a subtree through its ancestor on the candidate path (#80)", async () => {
+    const fs = createMockFileSystem({});
+    const results = await matchPaths({
+      candidatePaths: [
+        "packages/good/src/index.ts",
+        "packages/excluded-pkg/src/index.ts",
+      ],
+      fileSystem: fs,
+      patterns: [
+        "packages/{packageName}/src/index.ts",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}",
+      ],
+    });
+
+    expect(results.map((result) => result.path)).toEqual([
+      "packages/good/src/index.ts",
+    ]);
+    expect(results[0].placeholders.packageName.toString()).toBe("good");
+  });
+
+  it("constrained negation excludes a subtree through its ancestor on the filesystem glob path (#80)", async () => {
+    const fs = createMockFileSystem({
+      globResults: new Map([
+        [
+          "packages/*/src/index.ts",
+          ["packages/good/src/index.ts", "packages/excluded-pkg/src/index.ts"],
+        ],
+        ["packages/*", ["packages/good", "packages/excluded-pkg"]],
+      ]),
+    });
+    const results = await matchPaths({
+      fileSystem: fs,
+      patterns: [
+        "packages/{packageName}/src/index.ts",
+        "!packages/{packageName:matches(^(excluded-pkg)$)}",
+      ],
+    });
+
+    expect(results.map((result) => result.path)).toEqual([
+      "packages/good/src/index.ts",
+    ]);
+    expect(results[0].placeholders.packageName.toString()).toBe("good");
+  });
+
   it("a `**` backtracks past a placeholder conflict to reach a later valid split", async () => {
     const fs = createMockFileSystem({
       globResults: new Map([["*/**/*/**/*.ts", ["foo/bar/foo/nested/baz.ts"]]]),
