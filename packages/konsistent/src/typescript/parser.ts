@@ -12,7 +12,7 @@ import type {
   StringLiteral,
   TypeNode,
   VariableStatement,
-} from "typescript/unstable/ast";
+} from "typescript/ast";
 import {
   isAsExpression,
   isCallExpression,
@@ -41,7 +41,7 @@ import {
   isVariableStatement,
   NodeFlags,
   SyntaxKind,
-} from "typescript/unstable/ast";
+} from "typescript/ast";
 import {
   parseInterfaceTypeShape,
   parseTypeShape,
@@ -135,8 +135,11 @@ function extractExtendsFromHeritage(opts: {
   for (const clause of clauses) {
     if (clause.token === kind) {
       for (const type of clause.types) {
+        const name = isTypeReferenceNode(type)
+          ? type.typeName
+          : type.expression;
         result.push({
-          name: parsedSource.getText({ node: type.expression }),
+          name: parsedSource.getText({ node: name }),
           typeArguments: type.typeArguments
             ? type.typeArguments.map((arg) =>
                 parsedSource.getText({ node: arg })

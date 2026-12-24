@@ -19,8 +19,7 @@ export interface ImportSourceSelectorConstraint {
 }
 
 export type ImportSourceConstraint =
-  | ExactImportSourceConstraint
-  | ImportSourceSelectorConstraint;
+  ExactImportSourceConstraint | ImportSourceSelectorConstraint;
 
 export type CompileImportSourceConstraintsResult =
   | { success: true; constraints: ImportSourceConstraint[] }

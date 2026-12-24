@@ -11,8 +11,7 @@ const DECLARATION_REGEX =
   /\{(?<name>[a-zA-Z][a-zA-Z0-9]*)(?::[a-zA-Z][a-zA-Z0-9]*(?:\([^}]*\))?)?\}/gu;
 
 export type ValidatePlaceholdersResult =
-  | { ok: true }
-  | { ok: false; error: string };
+  { ok: true } | { ok: false; error: string };
 
 export function validatePlaceholders(opts: {
   conventions: ConventionV1[];

@@ -6,9 +6,7 @@ import { typeExpressionsMatch } from "../syntax-comparison.js";
 import type { ExtendsClauseInfo, FileStructure } from "../types.js";
 
 type ExtendConfig =
-  | string
-  | { type: string; allowOmissions?: boolean }
-  | undefined;
+  string | { type: string; allowOmissions?: boolean } | undefined;
 
 function resolveExtendConfig(opts: {
   extend: ExtendConfig;

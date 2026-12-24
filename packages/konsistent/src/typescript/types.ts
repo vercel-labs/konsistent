@@ -26,12 +26,7 @@ export interface ImportInfo {
 }
 
 export type DeclarationSymbolKind =
-  | "function"
-  | "class"
-  | "interface"
-  | "type"
-  | "const"
-  | "enum";
+  "function" | "class" | "interface" | "type" | "const" | "enum";
 
 export interface DeclarationSymbolInfo {
   isDefaultExport: boolean;

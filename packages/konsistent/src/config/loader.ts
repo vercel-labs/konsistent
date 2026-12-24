@@ -16,8 +16,7 @@ import { resolveSources } from "./source-resolver.js";
 const CONFIG_FILENAME = "konsistent.json";
 
 export type LoadConfigResult =
-  | { success: true; config: ConfigV1 }
-  | { success: false; error: string };
+  { success: true; config: ConfigV1 } | { success: false; error: string };
 
 export interface LoadConfigOptions {
   cliPlaceholders?: Record<string, string>;
@@ -175,8 +174,7 @@ export async function loadConfig(
 }
 
 type ResolvePackagePathResult =
-  | { success: true; filePath: string }
-  | { success: false; error: string };
+  { success: true; filePath: string } | { success: false; error: string };
 
 async function resolveConfigPackagePath(opts: {
   configPackage: string;

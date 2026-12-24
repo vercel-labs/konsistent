@@ -1,9 +1,8 @@
 import { resolve } from "node:path";
-import type { Node, SourceFile } from "typescript/unstable/ast";
-import { createVirtualFileSystem } from "typescript/unstable/fs";
-import type { UpdateSnapshotParams } from "typescript/unstable/proto";
-import type { Diagnostic, Snapshot } from "typescript/unstable/sync";
-import { API } from "typescript/unstable/sync";
+import type { Node, SourceFile } from "typescript/ast";
+import { createFileSystem } from "typescript/fs";
+import type { Diagnostic, Snapshot } from "typescript/sync";
+import { API } from "typescript/sync";
 import { normalizeSource } from "./source-normalization.js";
 import type { SourcePosition } from "./types.js";
 
@@ -89,10 +88,9 @@ function getExtension(filePath: string | undefined): string {
 export function createTypeScriptSession(): TypeScriptSession {
   const cwd = process.cwd();
   const root = resolve(cwd, "__konsistent_typescript__").replaceAll("\\", "/");
-  const virtualFs = createVirtualFileSystem({});
   let api: API | undefined;
   let batchId = 0;
-  let previousBatch: { configPath: string; paths: string[] } | undefined;
+  let previousConfigPath: string | undefined;
   let closed = false;
 
   function nativeCall<T>(opts: {
@@ -141,45 +139,26 @@ export function createTypeScriptSession(): TypeScriptSession {
       const parsed = nativeCall({
         filePaths,
         run: () => {
-          api ??= new API({
-            cwd,
-            fs: {
-              ...virtualFs,
-              getAccessibleEntries: (path) =>
-                virtualFs.getAccessibleEntries?.(path) ?? {
-                  directories: [],
-                  files: [],
-                },
-              readFile: (path) => virtualFs.readFile?.(path) ?? null,
-            },
+          api ??= new API({ cwd });
+          const config = JSON.stringify({
+            compilerOptions,
+            files: inputs.map((input) => input.name),
           });
-          for (const input of inputs) {
-            virtualFs.writeFile?.(input.virtualPath, input.normalized.text);
-          }
-          virtualFs.writeFile?.(
-            configPath,
-            JSON.stringify({
-              compilerOptions,
-              files: inputs.map((input) => input.name),
-            })
-          );
-          const updateParams: UpdateSnapshotParams = {
+          snapshot = api.createSnapshot({
+            closeProjects: previousConfigPath
+              ? [previousConfigPath]
+              : undefined,
+            // A full file system is total, so nothing is read from disk.
+            fileSystem: createFileSystem([
+              [configPath, config],
+              ...inputs.map(
+                (input) => [input.virtualPath, input.normalized.text] as const
+              ),
+            ]),
             openProjects: [configPath],
-          };
-          if (previousBatch) {
-            updateParams.closeProjects = [previousBatch.configPath];
-          }
-          snapshot = api.updateSnapshot(updateParams);
-          if (previousBatch) {
-            for (const path of previousBatch.paths) {
-              virtualFs.removeFile?.(path);
-            }
-          }
-          previousBatch = {
-            configPath,
-            paths: [configPath, ...inputs.map((input) => input.virtualPath)],
-          };
-          const project = snapshot.getProject(configPath);
+          });
+          previousConfigPath = configPath;
+          const project = snapshot.getConfiguredProject(configPath);
           if (!project) {
             throw new Error("Native parser did not return the virtual project");
           }
@@ -192,10 +171,10 @@ export function createTypeScriptSession(): TypeScriptSession {
             }
             return sourceFile;
           });
-          return { project, sourceFiles };
+          return { printer: api.printer, project, sourceFiles };
         },
       });
-      const { project, sourceFiles } = parsed;
+      const { printer, project, sourceFiles } = parsed;
       return visit(
         inputs.map((input, index): ParsedSource => {
           const sourceFile = sourceFiles[index];
@@ -225,7 +204,7 @@ export function createTypeScriptSession(): TypeScriptSession {
               nativeCall({
                 filePaths: inputFilePaths,
                 run: () =>
-                  project.emitter.printNode(node, {
+                  printer.printNode(node, {
                     preserveSourceNewlines: false,
                   }),
               }),

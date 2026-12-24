@@ -1,7 +1,8 @@
 import { resolve } from "node:path";
 import { runCommand } from "citty";
-import { API } from "typescript/unstable/sync";
+import { API } from "typescript/sync";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { spyOnApiMethod } from "../../test-utils/spy-on-api-method.js";
 import * as runner from "../core/runner.js";
 import * as nativeSession from "../typescript/native-session.js";
 import checkCommand, { resolveFormat } from "./check.js";
@@ -89,7 +90,10 @@ describe("check command", () => {
     const session = nativeSession.createTypeScriptSession();
     const close = vi.spyOn(session, "close");
     vi.spyOn(nativeSession, "createTypeScriptSession").mockReturnValue(session);
-    vi.spyOn(API.prototype, "updateSnapshot").mockImplementation(() => {
+    spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    }).mockImplementation(() => {
       throw new Error("Native executable missing");
     });
     const error = vi.spyOn(console, "error").mockImplementation(vi.fn());

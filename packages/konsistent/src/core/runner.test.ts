@@ -1,5 +1,6 @@
-import { API } from "typescript/unstable/sync";
+import { API } from "typescript/sync";
 import { describe, expect, it, vi } from "vitest";
+import { spyOnApiMethod } from "../../test-utils/spy-on-api-method.js";
 import type {
   ConfigV1,
   IfConditionPredicateV1,
@@ -376,7 +377,10 @@ describe("condition set evaluation", () => {
 
 describe("run", () => {
   it("parses every file of a run with one snapshot update when no import condition gates it", async () => {
-    const updates = vi.spyOn(API.prototype, "updateSnapshot");
+    const updates = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     const fs = createMockFileSystem({
       directories: new Set(["src", "lib"]),
       fileContents: new Map([
@@ -433,12 +437,15 @@ describe("run", () => {
         "src/b.ts",
       ]);
     } finally {
-      updates.mockRestore();
+      vi.restoreAllMocks();
     }
   });
 
   it("parses convention-level import conditions before nested files and never reads gated-off files", async () => {
-    const updates = vi.spyOn(API.prototype, "updateSnapshot");
+    const updates = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     const fs = createMockFileSystem({
       directories: new Set(["src"]),
       fileContents: new Map([
@@ -489,7 +496,7 @@ describe("run", () => {
         "src/a.test.ts",
       ]);
     } finally {
-      updates.mockRestore();
+      vi.restoreAllMocks();
     }
   });
 
@@ -552,7 +559,10 @@ describe("run", () => {
   it("threads a borrowed session through conditions, nested files, and comparisons", async () => {
     const session = createTypeScriptSession();
     const close = vi.spyOn(session, "close");
-    const updates = vi.spyOn(API.prototype, "updateSnapshot");
+    const updates = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     const fs = createMockFileSystem({
       directories: new Set(["src"]),
       fileContents: new Map([
@@ -602,12 +612,12 @@ describe("run", () => {
       ).toBe("next");
     } finally {
       session.close();
-      updates.mockRestore();
+      vi.restoreAllMocks();
     }
   });
 
   it("closes its owned native process if reading a later file fails", async () => {
-    const close = vi.spyOn(API.prototype, "close");
+    const close = spyOnApiMethod({ prototype: API.prototype, name: "close" });
     const error = new Error("Read failed");
     const fs = createMockFileSystem({
       fileContents: new Map([["src/first.ts", "export const value = 1;"]]),
@@ -634,7 +644,7 @@ describe("run", () => {
       ).rejects.toThrow(error);
       expect(close).toHaveBeenCalledTimes(1);
     } finally {
-      close.mockRestore();
+      vi.restoreAllMocks();
     }
   });
 

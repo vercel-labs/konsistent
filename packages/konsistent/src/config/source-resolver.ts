@@ -13,8 +13,7 @@ import {
 export type SourceMap = Map<string, Map<string, ReusableConventionV1>>;
 
 export type ResolveSourcesResult =
-  | { success: true; sourceMap: SourceMap }
-  | { success: false; error: string };
+  { success: true; sourceMap: SourceMap } | { success: false; error: string };
 
 export async function resolveSources(opts: {
   conventionSources: Record<string, string>;

@@ -1,6 +1,5 @@
 export type RepeatedStringOptionResult =
-  | { success: true; values: string[] }
-  | { success: false; error: string };
+  { success: true; values: string[] } | { success: false; error: string };
 
 export function parseRepeatedStringOption(opts: {
   rawArgs: string[];
