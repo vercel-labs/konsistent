@@ -1,4 +1,4 @@
-import { isTypeAliasDeclaration } from "typescript/unstable/ast";
+import { isTypeAliasDeclaration } from "typescript/ast";
 import { describe, expect, it } from "vitest";
 import { withTypeScriptSession } from "./native-session.js";
 import {

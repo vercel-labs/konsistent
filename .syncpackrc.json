@@ -3,7 +3,7 @@
   "source": ["package.json", "packages/*/package.json"],
   "semverGroups": [
     {
-      "label": "Pin the unstable TypeScript API to an exact version",
+      "label": "Pin the TypeScript API to an exact version",
       "range": "",
       "dependencies": ["typescript"],
       "packages": ["**"]

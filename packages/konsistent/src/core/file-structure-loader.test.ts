@@ -1,5 +1,6 @@
-import { API } from "typescript/unstable/sync";
+import { API } from "typescript/sync";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { spyOnApiMethod } from "../../test-utils/spy-on-api-method.js";
 import type { TypeScriptSession } from "../typescript/native-session.js";
 import {
   createTypeScriptSession,
@@ -39,7 +40,10 @@ describe("createFileStructureLoader", () => {
 
   function setup(opts: { contents: Record<string, string> }) {
     session = createTypeScriptSession();
-    const update = vi.spyOn(API.prototype, "updateSnapshot");
+    const update = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     const { fileSystem, readFile } = createFileSystem(opts);
     const loader = createFileStructureLoader({ fileSystem, session });
     return { loader, readFile, update };

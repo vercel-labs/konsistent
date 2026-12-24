@@ -1,5 +1,6 @@
-import { API, Program, Snapshot } from "typescript/unstable/sync";
+import { API, Program, Snapshot } from "typescript/sync";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { spyOnApiMethod } from "../../test-utils/spy-on-api-method.js";
 import {
   createTypeScriptSession,
   TypeScriptRuntimeError,
@@ -11,8 +12,11 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("native TypeScript session", () => {
   it("starts lazily and closes idempotently", () => {
-    const update = vi.spyOn(API.prototype, "updateSnapshot");
-    const close = vi.spyOn(API.prototype, "close");
+    const update = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
+    const close = spyOnApiMethod({ prototype: API.prototype, name: "close" });
     const session = createTypeScriptSession();
     expect(update).not.toHaveBeenCalled();
     session.close();
@@ -24,9 +28,15 @@ describe("native TypeScript session", () => {
   });
 
   it("reuses one process, opens one project per batch, and closes the previous batch project", () => {
-    const update = vi.spyOn(API.prototype, "updateSnapshot");
-    const close = vi.spyOn(API.prototype, "close");
-    const dispose = vi.spyOn(Snapshot.prototype, "dispose");
+    const update = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
+    const close = spyOnApiMethod({ prototype: API.prototype, name: "close" });
+    const dispose = spyOnApiMethod({
+      prototype: Snapshot.prototype,
+      name: "dispose",
+    });
     const clear = vi.spyOn(API.prototype, "clearSourceFileCache");
     const session = createTypeScriptSession();
     try {
@@ -60,7 +70,10 @@ describe("native TypeScript session", () => {
   });
 
   it("parses many sources with one snapshot update and keeps input order", () => {
-    const update = vi.spyOn(API.prototype, "updateSnapshot");
+    const update = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     withTypeScriptSession({
       run(session) {
         const structures = parseFileStructures({
@@ -81,7 +94,10 @@ describe("native TypeScript session", () => {
   });
 
   it("returns an empty batch without starting the native process", () => {
-    const update = vi.spyOn(API.prototype, "updateSnapshot");
+    const update = spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    });
     const session = createTypeScriptSession();
     expect(
       session.withSourceFiles({
@@ -97,7 +113,10 @@ describe("native TypeScript session", () => {
   });
 
   it("names the first file and counts the others when a batch fails", () => {
-    vi.spyOn(API.prototype, "updateSnapshot").mockImplementation(() => {
+    spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    }).mockImplementation(() => {
       throw new Error("Native executable is unavailable");
     });
     expect(() =>
@@ -139,7 +158,10 @@ describe("native TypeScript session", () => {
   });
 
   it("disposes snapshots when a visitor throws without disguising the exception", () => {
-    const dispose = vi.spyOn(Snapshot.prototype, "dispose");
+    const dispose = spyOnApiMethod({
+      prototype: Snapshot.prototype,
+      name: "dispose",
+    });
     const error = new Error("Visitor failed");
     expect(() =>
       withTypeScriptSession({
@@ -157,8 +179,11 @@ describe("native TypeScript session", () => {
 
   it("closes owned sessions after runtime failures but leaves borrowed sessions open", () => {
     const failure = new Error("Native executable is unavailable");
-    const close = vi.spyOn(API.prototype, "close");
-    vi.spyOn(API.prototype, "updateSnapshot").mockImplementation(() => {
+    const close = spyOnApiMethod({ prototype: API.prototype, name: "close" });
+    spyOnApiMethod({
+      prototype: API.prototype,
+      name: "createSnapshot",
+    }).mockImplementation(() => {
       throw failure;
     });
     expect(() =>
@@ -227,7 +252,10 @@ describe("native TypeScript session", () => {
   );
 
   it("reports syntax diagnostics without requesting semantic diagnostics", () => {
-    const semantic = vi.spyOn(Program.prototype, "getSemanticDiagnostics");
+    const semantic = spyOnApiMethod({
+      prototype: Program.prototype,
+      name: "getSemanticDiagnostics",
+    });
     withTypeScriptSession({
       run: (session) =>
         session.withSourceFile({

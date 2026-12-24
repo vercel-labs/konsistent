@@ -10,7 +10,7 @@ import type {
   PropertyName,
   TypeElement,
   TypeNode,
-} from "typescript/unstable/ast";
+} from "typescript/ast";
 import {
   isArrayTypeNode,
   isIdentifier,
@@ -24,7 +24,7 @@ import {
   isTypeReferenceNode,
   isUnionTypeNode,
   SyntaxKind,
-} from "typescript/unstable/ast";
+} from "typescript/ast";
 import type { ParsedSource, TypeScriptSession } from "./native-session.js";
 import { typeExpressionsMatch } from "./syntax-comparison.js";
 
