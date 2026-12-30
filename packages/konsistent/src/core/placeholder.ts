@@ -1,10 +1,23 @@
 import {
+  splitWords,
   toCamelCase,
   toConstantCase,
   toKebabCase,
   toPascalCase,
   toSnakeCase,
 } from "./case-utils.js";
+
+/**
+ * Look up one word in a map with kebab-case keys. A word split out of a
+ * camelCase or PascalCase value may be capitalized, unlike the key.
+ */
+function lookUpSegment(opts: {
+  map?: Record<string, string>;
+  segment: string;
+}): string | undefined {
+  const { map, segment } = opts;
+  return map?.[segment] ?? map?.[segment.toLowerCase()];
+}
 
 export class PlaceholderValue {
   readonly raw: string;
@@ -94,8 +107,7 @@ export class PlaceholderValue {
   }
 
   toNthSegment(n: number): string {
-    const segments = this.raw.split("-");
-    return n < segments.length ? segments[n] : "";
+    return splitWords(this.raw)[n] ?? "";
   }
 
   toNthSegmentPascalCase(n: number): string {
@@ -103,7 +115,7 @@ export class PlaceholderValue {
     if (segment === "") {
       return "";
     }
-    const mapped = this.kebabToPascalMap?.[segment];
+    const mapped = lookUpSegment({ map: this.kebabToPascalMap, segment });
     if (mapped) {
       return mapped;
     }
@@ -116,11 +128,11 @@ export class PlaceholderValue {
     if (segment === "") {
       return "";
     }
-    const mapped = this.kebabToCamelMap?.[segment];
+    const mapped = lookUpSegment({ map: this.kebabToCamelMap, segment });
     if (mapped) {
       return mapped;
     }
-    const pascalMapped = this.kebabToPascalMap?.[segment];
+    const pascalMapped = lookUpSegment({ map: this.kebabToPascalMap, segment });
     if (pascalMapped) {
       return pascalMapped.charAt(0).toLowerCase() + pascalMapped.slice(1);
     }

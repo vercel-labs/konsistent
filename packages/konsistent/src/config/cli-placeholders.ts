@@ -1,5 +1,5 @@
 const NAME_REGEX = /^[a-zA-Z][a-zA-Z0-9]*$/u;
-const VALUE_REGEX = /^[a-zA-Z0-9_-]+$/u;
+const VALUE_REGEX = /^[a-zA-Z0-9 _-]+$/u;
 
 export type ParseCliPlaceholdersResult =
   | { success: true; placeholders: Record<string, string> }
@@ -27,7 +27,7 @@ export function parseCliPlaceholders(opts: {
     }
     if (!VALUE_REGEX.test(value)) {
       return {
-        error: `Invalid --placeholder "${entry}": value "${value}" must match [a-zA-Z0-9_-]+.`,
+        error: `Invalid --placeholder "${entry}": value "${value}" must match [a-zA-Z0-9 _-]+.`,
         success: false,
       };
     }

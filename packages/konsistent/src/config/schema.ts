@@ -73,7 +73,7 @@ const PlaceholdersMapSchema = z.record(
     ),
   z
     .string()
-    .regex(/^[a-zA-Z0-9_-]+$/u, "Placeholder value must match [a-zA-Z0-9_-]+")
+    .regex(/^[a-zA-Z0-9 _-]+$/u, "Placeholder value must match [a-zA-Z0-9 _-]+")
 );
 
 const ForSchema = z.strictObject({

@@ -49,7 +49,7 @@ describe("parseCliPlaceholders", () => {
   });
 
   it("rejects an invalid value", () => {
-    const result = parseCliPlaceholders({ raw: ["name:bad value"] });
+    const result = parseCliPlaceholders({ raw: ["name:bad.value"] });
     expect(result.success).toBe(false);
   });
 });

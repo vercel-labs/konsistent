@@ -50,7 +50,7 @@ The base rule (`src/index.ts` required) applies to every package. The conditiona
 
 ## `segments(n)`
 
-The placeholder value must split into exactly `n` word segments. Splitting is on `-`, `_`, or camelCase boundaries.
+The placeholder value must split into exactly `n` word segments. Splitting is on `-`, `_`, spaces, or camelCase boundaries.
 
 ```
 chat                    → 1 segment
@@ -58,6 +58,7 @@ chat-language           → 2 segments
 chat-language-model     → 3 segments
 chatLanguage            → 2 segments
 chat_language           → 2 segments
+chat language           → 2 segments
 ```
 
 ### Inline use

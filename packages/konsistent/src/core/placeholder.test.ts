@@ -365,6 +365,15 @@ describe("PlaceholderValue", () => {
       ).toBe("Openai");
     });
 
+    it("uses kebabToPascalMap for a capitalized segment", () => {
+      expect(
+        new PlaceholderValue({
+          kebabToPascalMap: { openai: "OpenAI" },
+          value: "chatOpenai",
+        }).toNthSegmentPascalCase(1)
+      ).toBe("OpenAI");
+    });
+
     it("returns empty string when out of bounds", () => {
       expect(
         new PlaceholderValue({ value: "foo-bar" }).toNthSegmentPascalCase(5)
@@ -393,6 +402,24 @@ describe("PlaceholderValue", () => {
         new PlaceholderValue({
           kebabToPascalMap: { graphql: "GraphQL" },
           value: "openai-graphql",
+        }).toNthSegmentCamelCase(1)
+      ).toBe("graphQL");
+    });
+
+    it("uses kebabToCamelMap for a capitalized segment", () => {
+      expect(
+        new PlaceholderValue({
+          kebabToCamelMap: { openai: "openAI" },
+          value: "chatOpenai",
+        }).toNthSegmentCamelCase(1)
+      ).toBe("openAI");
+    });
+
+    it("falls back to kebabToPascalMap for a capitalized segment", () => {
+      expect(
+        new PlaceholderValue({
+          kebabToPascalMap: { graphql: "GraphQL" },
+          value: "chatGraphql",
         }).toNthSegmentCamelCase(1)
       ).toBe("graphQL");
     });
