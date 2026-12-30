@@ -1095,6 +1095,22 @@ describe("nth-segment fixture", () => {
   });
 });
 
+describe("word-boundaries fixture", () => {
+  const cwd = resolve(fixturesDir, "word-boundaries");
+
+  it("konsistent check exits 0 when camelCase, underscore and space values split into words", async () => {
+    await expect(runCli({ args: ["check"], cwd })).resolves.not.toThrow();
+  });
+
+  it("konsistent check applies a --placeholder value that contains a space", async () => {
+    await expect(
+      runCli({ args: ["check", "--placeholder", "label:profile user"], cwd })
+    ).rejects.toMatchObject({
+      stdout: expect.stringContaining("ProfileUser"),
+    });
+  });
+});
+
 describe("case-maps-broken fixture", () => {
   const cwd = resolve(fixturesDir, "case-maps-broken");
 

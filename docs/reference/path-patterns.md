@@ -69,7 +69,7 @@ A name may not appear in both a `{name}` placeholder in `paths` and in `placehol
 
 You can also inject placeholder values from the command line via the `--placeholder name:value` flag (repeatable). CLI-supplied placeholders are merged into every convention's `placeholders` map and override any existing entries there, which lets you reuse a `konsistent.json` written by someone else without forking it. CLI placeholders may not collide with names captured from `paths` — that's an error.
 
-Values must match the same `[a-zA-Z0-9_-]+` charset as values extracted from paths. All template helpers (`toPascalCase()`, `toCamelCase()`, etc.) work the same way as for captured placeholders.
+Values must match `[a-zA-Z0-9 _-]+`. That is the charset of values extracted from paths, plus spaces. All template helpers (`toPascalCase()`, `toCamelCase()`, etc.) work the same way as for captured placeholders.
 
 ## Case transformations
 
@@ -84,10 +84,12 @@ Inside `${...}` template substitutions, methods transform the captured value:
 | `${name.toSnakeCase()}`             | `MyThing` → `my_thing`                               |
 | `${name.toConstantCase()}`          | `my-thing` → `MY_THING` (uppercase snake case)       |
 | `${name.toFlatCase()}`              | `my-thing` → `mything`                               |
-| `${name.toNthSegment(0)}`           | `my-thing` → `my` (split by `-`, return nth segment) |
+| `${name.toNthSegment(0)}`           | `my-thing` → `my` (split into words, return nth one) |
 | `${name.toNthSegmentPascalCase(1)}` | `my-thing` → `Thing`                                 |
 | `${name.toNthSegmentCamelCase(1)}`  | `my-thing` → `thing`                                 |
 | `${name.extract(regex)}`            | `openai` with `^([a-z]+)ai$` → `open`                |
+
+Words are split on `-`, `_`, spaces and camelCase boundaries, the same way for case transformations, `toNthSegment*` and the [`segments(n)`](./constraints.md#segmentsn) constraint. `toNthSegment` keeps the casing of the segment: `authSession` with `toNthSegment(1)` returns `Session`.
 
 `extract` returns the first capture group when the regex has groups; otherwise it returns the full match. An empty string is returned when the regex does not match.
 The regex is compiled in Unicode (`u`) mode.

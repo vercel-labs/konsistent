@@ -1,6 +1,10 @@
 const CAMEL_BOUNDARY = /(?<lower>[a-z])(?<upper>[A-Z])/gu;
-const SEPARATORS = /[-_]/u;
+const SEPARATORS = /[-_ ]/u;
 
+/**
+ * Split a name into words on hyphens, underscores, spaces and lower-to-upper
+ * case transitions. Every segment and case helper goes through this function.
+ */
 export function splitWords(value: string): string[] {
   return value
     .replace(CAMEL_BOUNDARY, "$<lower>-$<upper>")

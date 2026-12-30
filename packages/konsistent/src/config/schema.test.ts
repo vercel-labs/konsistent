@@ -1308,7 +1308,7 @@ describe("ConfigV1Schema", () => {
         {
           must: {},
           paths: "src/index.ts",
-          placeholders: { name: "bad value" },
+          placeholders: { name: "bad.value" },
         },
       ],
       version: "v1",

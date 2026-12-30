@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "conventions": [
+    {
+      "name": "camel-case-path-value",
+      "paths": "src/{scopedName:segments(2)}.ts",
+      "must": {
+        "exportTypes": [
+          "${scopedName.toNthSegmentPascalCase(1)}${scopedName.toNthSegmentPascalCase(0)}"
+        ]
+      }
+    },
+    {
+      "name": "static-value-with-spaces",
+      "paths": "src/authSession.ts",
+      "placeholders": { "label": "session auth" },
+      "must": {
+        "exportTypes": ["${label.toPascalCase()}"],
+        "exportConstants": ["${label.toNthSegment(0)}"]
+      }
+    }
+  ]
+}
